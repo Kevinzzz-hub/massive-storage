@@ -1,0 +1,1820 @@
+{
+  "limit_micro_rmb": 60000000,
+  "prior_spend_micro_rmb": 292536,
+  "charged_or_reserved_micro_rmb": 53598408,
+  "events": [
+    {
+      "id": "call_0001",
+      "state": "completed",
+      "reserved_micro_rmb": 1328916,
+      "estimated_cost_micro_rmb": 177804
+    },
+    {
+      "id": "call_0002",
+      "state": "completed",
+      "reserved_micro_rmb": 1632912,
+      "estimated_cost_micro_rmb": 276132
+    },
+    {
+      "id": "call_0003",
+      "state": "completed",
+      "reserved_micro_rmb": 1214160,
+      "estimated_cost_micro_rmb": 163224
+    },
+    {
+      "id": "call_0004",
+      "state": "completed",
+      "reserved_micro_rmb": 1125060,
+      "estimated_cost_micro_rmb": 149868
+    },
+    {
+      "id": "call_0005",
+      "state": "completed",
+      "reserved_micro_rmb": 721464,
+      "estimated_cost_micro_rmb": 125184
+    },
+    {
+      "id": "call_0006",
+      "state": "completed",
+      "reserved_micro_rmb": 945864,
+      "estimated_cost_micro_rmb": 129252
+    },
+    {
+      "id": "call_0007",
+      "state": "completed",
+      "reserved_micro_rmb": 938592,
+      "estimated_cost_micro_rmb": 160092
+    },
+    {
+      "id": "call_0008",
+      "state": "completed",
+      "reserved_micro_rmb": 990492,
+      "estimated_cost_micro_rmb": 170040
+    },
+    {
+      "id": "call_0009",
+      "state": "completed",
+      "reserved_micro_rmb": 1480812,
+      "estimated_cost_micro_rmb": 195696
+    },
+    {
+      "id": "call_0010",
+      "state": "completed",
+      "reserved_micro_rmb": 1035792,
+      "estimated_cost_micro_rmb": 129408
+    },
+    {
+      "id": "call_0011",
+      "state": "completed",
+      "reserved_micro_rmb": 1461732,
+      "estimated_cost_micro_rmb": 173148
+    },
+    {
+      "id": "call_0012",
+      "state": "completed",
+      "reserved_micro_rmb": 1164084,
+      "estimated_cost_micro_rmb": 154500
+    },
+    {
+      "id": "call_0013",
+      "state": "completed",
+      "reserved_micro_rmb": 1027212,
+      "estimated_cost_micro_rmb": 174528
+    },
+    {
+      "id": "call_0014",
+      "state": "completed",
+      "reserved_micro_rmb": 1166076,
+      "estimated_cost_micro_rmb": 127968
+    },
+    {
+      "id": "call_0015",
+      "state": "completed",
+      "reserved_micro_rmb": 1314732,
+      "estimated_cost_micro_rmb": 155424
+    },
+    {
+      "id": "call_0016",
+      "state": "completed",
+      "reserved_micro_rmb": 1314144,
+      "estimated_cost_micro_rmb": 141864
+    },
+    {
+      "id": "call_0017",
+      "state": "completed",
+      "reserved_micro_rmb": 892692,
+      "estimated_cost_micro_rmb": 128160
+    },
+    {
+      "id": "call_0018",
+      "state": "completed",
+      "reserved_micro_rmb": 1413156,
+      "estimated_cost_micro_rmb": 174804
+    },
+    {
+      "id": "call_0019",
+      "state": "completed",
+      "reserved_micro_rmb": 1433532,
+      "estimated_cost_micro_rmb": 217632
+    },
+    {
+      "id": "call_0020",
+      "state": "completed",
+      "reserved_micro_rmb": 1384308,
+      "estimated_cost_micro_rmb": 182424
+    },
+    {
+      "id": "call_0021",
+      "state": "completed",
+      "reserved_micro_rmb": 1430328,
+      "estimated_cost_micro_rmb": 189012
+    },
+    {
+      "id": "call_0022",
+      "state": "completed",
+      "reserved_micro_rmb": 1452816,
+      "estimated_cost_micro_rmb": 196560
+    },
+    {
+      "id": "call_0023",
+      "state": "completed",
+      "reserved_micro_rmb": 1389384,
+      "estimated_cost_micro_rmb": 152868
+    },
+    {
+      "id": "call_0024",
+      "state": "completed",
+      "reserved_micro_rmb": 1369176,
+      "estimated_cost_micro_rmb": 169608
+    },
+    {
+      "id": "call_0025",
+      "state": "completed",
+      "reserved_micro_rmb": 783768,
+      "estimated_cost_micro_rmb": 288180
+    },
+    {
+      "id": "call_0026",
+      "state": "completed",
+      "reserved_micro_rmb": 907704,
+      "estimated_cost_micro_rmb": 197652
+    },
+    {
+      "id": "call_0027",
+      "state": "completed",
+      "reserved_micro_rmb": 985320,
+      "estimated_cost_micro_rmb": 276828
+    },
+    {
+      "id": "call_0028",
+      "state": "completed",
+      "reserved_micro_rmb": 872736,
+      "estimated_cost_micro_rmb": 156936
+    },
+    {
+      "id": "call_0029",
+      "state": "completed",
+      "reserved_micro_rmb": 848688,
+      "estimated_cost_micro_rmb": 143988
+    },
+    {
+      "id": "call_0030",
+      "state": "completed",
+      "reserved_micro_rmb": 888240,
+      "estimated_cost_micro_rmb": 158184
+    },
+    {
+      "id": "call_0031",
+      "state": "completed",
+      "reserved_micro_rmb": 750780,
+      "estimated_cost_micro_rmb": 128100
+    },
+    {
+      "id": "call_0032",
+      "state": "completed",
+      "reserved_micro_rmb": 764556,
+      "estimated_cost_micro_rmb": 149592
+    },
+    {
+      "id": "call_0033",
+      "state": "completed",
+      "reserved_micro_rmb": 761544,
+      "estimated_cost_micro_rmb": 152316
+    },
+    {
+      "id": "call_0034",
+      "state": "completed",
+      "reserved_micro_rmb": 943680,
+      "estimated_cost_micro_rmb": 187320
+    },
+    {
+      "id": "call_0035",
+      "state": "completed",
+      "reserved_micro_rmb": 806208,
+      "estimated_cost_micro_rmb": 147672
+    },
+    {
+      "id": "call_0036",
+      "state": "completed",
+      "reserved_micro_rmb": 963936,
+      "estimated_cost_micro_rmb": 178500
+    },
+    {
+      "id": "call_0037",
+      "state": "completed",
+      "reserved_micro_rmb": 842532,
+      "estimated_cost_micro_rmb": 162600
+    },
+    {
+      "id": "call_0038",
+      "state": "completed",
+      "reserved_micro_rmb": 834864,
+      "estimated_cost_micro_rmb": 171156
+    },
+    {
+      "id": "call_0039",
+      "state": "completed",
+      "reserved_micro_rmb": 841464,
+      "estimated_cost_micro_rmb": 132804
+    },
+    {
+      "id": "call_0040",
+      "state": "completed",
+      "reserved_micro_rmb": 864060,
+      "estimated_cost_micro_rmb": 171132
+    },
+    {
+      "id": "call_0041",
+      "state": "completed",
+      "reserved_micro_rmb": 845844,
+      "estimated_cost_micro_rmb": 144624
+    },
+    {
+      "id": "call_0042",
+      "state": "completed",
+      "reserved_micro_rmb": 745740,
+      "estimated_cost_micro_rmb": 132180
+    },
+    {
+      "id": "call_0043",
+      "state": "completed",
+      "reserved_micro_rmb": 958524,
+      "estimated_cost_micro_rmb": 176052
+    },
+    {
+      "id": "call_0044",
+      "state": "completed",
+      "reserved_micro_rmb": 938064,
+      "estimated_cost_micro_rmb": 213468
+    },
+    {
+      "id": "call_0045",
+      "state": "completed",
+      "reserved_micro_rmb": 890664,
+      "estimated_cost_micro_rmb": 139920
+    },
+    {
+      "id": "call_0046",
+      "state": "completed",
+      "reserved_micro_rmb": 881016,
+      "estimated_cost_micro_rmb": 178128
+    },
+    {
+      "id": "call_0047",
+      "state": "completed",
+      "reserved_micro_rmb": 960204,
+      "estimated_cost_micro_rmb": 198744
+    },
+    {
+      "id": "call_0048",
+      "state": "completed",
+      "reserved_micro_rmb": 953196,
+      "estimated_cost_micro_rmb": 159684
+    },
+    {
+      "id": "call_0049",
+      "state": "completed",
+      "reserved_micro_rmb": 816876,
+      "estimated_cost_micro_rmb": 160968
+    },
+    {
+      "id": "call_0050",
+      "state": "completed",
+      "reserved_micro_rmb": 614436,
+      "estimated_cost_micro_rmb": 94440
+    },
+    {
+      "id": "call_0051",
+      "state": "completed",
+      "reserved_micro_rmb": 590904,
+      "estimated_cost_micro_rmb": 99252
+    },
+    {
+      "id": "call_0052",
+      "state": "completed",
+      "reserved_micro_rmb": 738720,
+      "estimated_cost_micro_rmb": 171036
+    },
+    {
+      "id": "call_0053",
+      "state": "completed",
+      "reserved_micro_rmb": 624096,
+      "estimated_cost_micro_rmb": 94236
+    },
+    {
+      "id": "call_0054",
+      "state": "completed",
+      "reserved_micro_rmb": 597444,
+      "estimated_cost_micro_rmb": 115728
+    },
+    {
+      "id": "call_0055",
+      "state": "completed",
+      "reserved_micro_rmb": 746880,
+      "estimated_cost_micro_rmb": 180120
+    },
+    {
+      "id": "call_0056",
+      "state": "completed",
+      "reserved_micro_rmb": 599424,
+      "estimated_cost_micro_rmb": 104832
+    },
+    {
+      "id": "call_0057",
+      "state": "completed",
+      "reserved_micro_rmb": 319536,
+      "estimated_cost_micro_rmb": 152208
+    },
+    {
+      "id": "call_0058",
+      "state": "completed",
+      "reserved_micro_rmb": 305196,
+      "estimated_cost_micro_rmb": 110688
+    },
+    {
+      "id": "call_0059",
+      "state": "error_cost_unknown",
+      "reserved_micro_rmb": 175224
+    },
+    {
+      "id": "call_0060",
+      "state": "completed",
+      "reserved_micro_rmb": 630588,
+      "estimated_cost_micro_rmb": 96768
+    },
+    {
+      "id": "call_0061",
+      "state": "completed",
+      "reserved_micro_rmb": 601428,
+      "estimated_cost_micro_rmb": 103860
+    },
+    {
+      "id": "call_0062",
+      "state": "completed",
+      "reserved_micro_rmb": 631488,
+      "estimated_cost_micro_rmb": 93924
+    },
+    {
+      "id": "call_0063",
+      "state": "completed",
+      "reserved_micro_rmb": 602328,
+      "estimated_cost_micro_rmb": 104976
+    },
+    {
+      "id": "call_0064",
+      "state": "completed",
+      "reserved_micro_rmb": 277728,
+      "estimated_cost_micro_rmb": 37248
+    },
+    {
+      "id": "call_0065",
+      "state": "completed",
+      "reserved_micro_rmb": 907704,
+      "estimated_cost_micro_rmb": 197940
+    },
+    {
+      "id": "call_0066",
+      "state": "completed",
+      "reserved_micro_rmb": 985320,
+      "estimated_cost_micro_rmb": 274848
+    },
+    {
+      "id": "call_0067",
+      "state": "completed",
+      "reserved_micro_rmb": 872736,
+      "estimated_cost_micro_rmb": 155496
+    },
+    {
+      "id": "call_0068",
+      "state": "completed",
+      "reserved_micro_rmb": 631488,
+      "estimated_cost_micro_rmb": 94500
+    },
+    {
+      "id": "call_0069",
+      "state": "completed",
+      "reserved_micro_rmb": 888240,
+      "estimated_cost_micro_rmb": 167436
+    },
+    {
+      "id": "call_0070",
+      "state": "completed",
+      "reserved_micro_rmb": 750780,
+      "estimated_cost_micro_rmb": 123852
+    },
+    {
+      "id": "call_0071",
+      "state": "completed",
+      "reserved_micro_rmb": 764556,
+      "estimated_cost_micro_rmb": 151356
+    },
+    {
+      "id": "call_0072",
+      "state": "completed",
+      "reserved_micro_rmb": 761544,
+      "estimated_cost_micro_rmb": 151344
+    },
+    {
+      "id": "call_0073",
+      "state": "completed",
+      "reserved_micro_rmb": 943680,
+      "estimated_cost_micro_rmb": 178284
+    },
+    {
+      "id": "call_0074",
+      "state": "completed",
+      "reserved_micro_rmb": 602328,
+      "estimated_cost_micro_rmb": 108396
+    },
+    {
+      "id": "call_0075",
+      "state": "completed",
+      "reserved_micro_rmb": 963936,
+      "estimated_cost_micro_rmb": 175944
+    },
+    {
+      "id": "call_0076",
+      "state": "completed",
+      "reserved_micro_rmb": 842532,
+      "estimated_cost_micro_rmb": 159288
+    },
+    {
+      "id": "call_0077",
+      "state": "completed",
+      "reserved_micro_rmb": 834864,
+      "estimated_cost_micro_rmb": 170904
+    },
+    {
+      "id": "call_0078",
+      "state": "completed",
+      "reserved_micro_rmb": 841464,
+      "estimated_cost_micro_rmb": 125784
+    },
+    {
+      "id": "call_0079",
+      "state": "completed",
+      "reserved_micro_rmb": 864060,
+      "estimated_cost_micro_rmb": 166092
+    },
+    {
+      "id": "call_0080",
+      "state": "completed",
+      "reserved_micro_rmb": 845844,
+      "estimated_cost_micro_rmb": 139152
+    },
+    {
+      "id": "call_0081",
+      "state": "completed",
+      "reserved_micro_rmb": 745740,
+      "estimated_cost_micro_rmb": 134412
+    },
+    {
+      "id": "call_0082",
+      "state": "completed",
+      "reserved_micro_rmb": 958524,
+      "estimated_cost_micro_rmb": 181452
+    },
+    {
+      "id": "call_0083",
+      "state": "completed",
+      "reserved_micro_rmb": 751764,
+      "estimated_cost_micro_rmb": 179196
+    },
+    {
+      "id": "call_0084",
+      "state": "completed",
+      "reserved_micro_rmb": 890664,
+      "estimated_cost_micro_rmb": 137004
+    },
+    {
+      "id": "call_0085",
+      "state": "completed",
+      "reserved_micro_rmb": 881016,
+      "estimated_cost_micro_rmb": 176544
+    },
+    {
+      "id": "call_0086",
+      "state": "completed",
+      "reserved_micro_rmb": 960204,
+      "estimated_cost_micro_rmb": 187584
+    },
+    {
+      "id": "call_0087",
+      "state": "completed",
+      "reserved_micro_rmb": 953196,
+      "estimated_cost_micro_rmb": 159828
+    },
+    {
+      "id": "call_0088",
+      "state": "completed",
+      "reserved_micro_rmb": 816876,
+      "estimated_cost_micro_rmb": 158520
+    },
+    {
+      "id": "call_0089",
+      "state": "completed",
+      "reserved_micro_rmb": 453120,
+      "estimated_cost_micro_rmb": 151728
+    },
+    {
+      "id": "call_0090",
+      "state": "completed",
+      "reserved_micro_rmb": 453420,
+      "estimated_cost_micro_rmb": 127344
+    },
+    {
+      "id": "call_0091",
+      "state": "completed",
+      "reserved_micro_rmb": 923904,
+      "estimated_cost_micro_rmb": 189852
+    },
+    {
+      "id": "call_0092",
+      "state": "completed",
+      "reserved_micro_rmb": 961032,
+      "estimated_cost_micro_rmb": 159768
+    },
+    {
+      "id": "call_0093",
+      "state": "completed",
+      "reserved_micro_rmb": 817200,
+      "estimated_cost_micro_rmb": 147072
+    },
+    {
+      "id": "call_0094",
+      "state": "completed",
+      "reserved_micro_rmb": 938076,
+      "estimated_cost_micro_rmb": 213852
+    },
+    {
+      "id": "call_0095",
+      "state": "completed",
+      "reserved_micro_rmb": 949080,
+      "estimated_cost_micro_rmb": 171456
+    },
+    {
+      "id": "call_0096",
+      "state": "completed",
+      "reserved_micro_rmb": 918384,
+      "estimated_cost_micro_rmb": 216240
+    },
+    {
+      "id": "call_0097",
+      "state": "completed",
+      "reserved_micro_rmb": 273384,
+      "estimated_cost_micro_rmb": 22440
+    },
+    {
+      "id": "call_0098",
+      "state": "completed",
+      "reserved_micro_rmb": 683400,
+      "estimated_cost_micro_rmb": 98604
+    },
+    {
+      "id": "call_0099",
+      "state": "completed",
+      "reserved_micro_rmb": 979428,
+      "estimated_cost_micro_rmb": 239604
+    },
+    {
+      "id": "call_0100",
+      "state": "completed",
+      "reserved_micro_rmb": 830100,
+      "estimated_cost_micro_rmb": 148800
+    },
+    {
+      "id": "call_0101",
+      "state": "completed",
+      "reserved_micro_rmb": 902172,
+      "estimated_cost_micro_rmb": 151512
+    },
+    {
+      "id": "call_0102",
+      "state": "completed",
+      "reserved_micro_rmb": 309072,
+      "estimated_cost_micro_rmb": 107724
+    },
+    {
+      "id": "call_0103",
+      "state": "completed",
+      "reserved_micro_rmb": 932004,
+      "estimated_cost_micro_rmb": 191712
+    },
+    {
+      "id": "call_0104",
+      "state": "completed",
+      "reserved_micro_rmb": 969132,
+      "estimated_cost_micro_rmb": 156120
+    },
+    {
+      "id": "call_0105",
+      "state": "completed",
+      "reserved_micro_rmb": 825300,
+      "estimated_cost_micro_rmb": 152856
+    },
+    {
+      "id": "call_0106",
+      "state": "completed",
+      "reserved_micro_rmb": 946176,
+      "estimated_cost_micro_rmb": 222840
+    },
+    {
+      "id": "call_0107",
+      "state": "completed",
+      "reserved_micro_rmb": 957180,
+      "estimated_cost_micro_rmb": 172236
+    },
+    {
+      "id": "call_0108",
+      "state": "completed",
+      "reserved_micro_rmb": 926484,
+      "estimated_cost_micro_rmb": 204384
+    },
+    {
+      "id": "call_0109",
+      "state": "completed",
+      "reserved_micro_rmb": 271608,
+      "estimated_cost_micro_rmb": 25764
+    },
+    {
+      "id": "call_0110",
+      "state": "completed",
+      "reserved_micro_rmb": 683400,
+      "estimated_cost_micro_rmb": 101160
+    },
+    {
+      "id": "call_0111",
+      "state": "completed",
+      "reserved_micro_rmb": 987528,
+      "estimated_cost_micro_rmb": 217452
+    },
+    {
+      "id": "call_0112",
+      "state": "completed",
+      "reserved_micro_rmb": 838200,
+      "estimated_cost_micro_rmb": 150804
+    },
+    {
+      "id": "call_0113",
+      "state": "completed",
+      "reserved_micro_rmb": 910272,
+      "estimated_cost_micro_rmb": 152112
+    },
+    {
+      "id": "call_0114",
+      "state": "completed",
+      "reserved_micro_rmb": 315504,
+      "estimated_cost_micro_rmb": 112404
+    },
+    {
+      "id": "call_0115",
+      "state": "completed",
+      "reserved_micro_rmb": 790560,
+      "estimated_cost_micro_rmb": 128208
+    },
+    {
+      "id": "call_0116",
+      "state": "completed",
+      "reserved_micro_rmb": 951120,
+      "estimated_cost_micro_rmb": 174444
+    },
+    {
+      "id": "call_0117",
+      "state": "completed",
+      "reserved_micro_rmb": 917580,
+      "estimated_cost_micro_rmb": 139596
+    },
+    {
+      "id": "call_0118",
+      "state": "completed",
+      "reserved_micro_rmb": 738828,
+      "estimated_cost_micro_rmb": 112440
+    },
+    {
+      "id": "call_0119",
+      "state": "completed",
+      "reserved_micro_rmb": 906480,
+      "estimated_cost_micro_rmb": 170940
+    },
+    {
+      "id": "call_0120",
+      "state": "completed",
+      "reserved_micro_rmb": 273072,
+      "estimated_cost_micro_rmb": 17988
+    },
+    {
+      "id": "call_0121",
+      "state": "completed",
+      "reserved_micro_rmb": 969084,
+      "estimated_cost_micro_rmb": 194304
+    },
+    {
+      "id": "call_0122",
+      "state": "completed",
+      "reserved_micro_rmb": 927744,
+      "estimated_cost_micro_rmb": 168468
+    },
+    {
+      "id": "call_0123",
+      "state": "completed",
+      "reserved_micro_rmb": 893472,
+      "estimated_cost_micro_rmb": 207612
+    },
+    {
+      "id": "call_0124",
+      "state": "completed",
+      "reserved_micro_rmb": 794904,
+      "estimated_cost_micro_rmb": 149748
+    },
+    {
+      "id": "call_0125",
+      "state": "completed",
+      "reserved_micro_rmb": 919860,
+      "estimated_cost_micro_rmb": 155916
+    },
+    {
+      "id": "call_0126",
+      "state": "completed",
+      "reserved_micro_rmb": 864672,
+      "estimated_cost_micro_rmb": 152256
+    },
+    {
+      "id": "call_0127",
+      "state": "completed",
+      "reserved_micro_rmb": 829776,
+      "estimated_cost_micro_rmb": 130632
+    },
+    {
+      "id": "call_0128",
+      "state": "completed",
+      "reserved_micro_rmb": 797988,
+      "estimated_cost_micro_rmb": 148968
+    },
+    {
+      "id": "call_0129",
+      "state": "completed",
+      "reserved_micro_rmb": 932796,
+      "estimated_cost_micro_rmb": 195948
+    },
+    {
+      "id": "call_0130",
+      "state": "completed",
+      "reserved_micro_rmb": 835584,
+      "estimated_cost_micro_rmb": 179592
+    },
+    {
+      "id": "call_0131",
+      "state": "completed",
+      "reserved_micro_rmb": 912288,
+      "estimated_cost_micro_rmb": 194472
+    },
+    {
+      "id": "call_0132",
+      "state": "completed",
+      "reserved_micro_rmb": 972456,
+      "estimated_cost_micro_rmb": 220356
+    },
+    {
+      "id": "call_0133",
+      "state": "completed",
+      "reserved_micro_rmb": 948840,
+      "estimated_cost_micro_rmb": 202404
+    },
+    {
+      "id": "call_0134",
+      "state": "completed",
+      "reserved_micro_rmb": 839460,
+      "estimated_cost_micro_rmb": 150348
+    },
+    {
+      "id": "call_0135",
+      "state": "completed",
+      "reserved_micro_rmb": 846552,
+      "estimated_cost_micro_rmb": 176544
+    },
+    {
+      "id": "call_0136",
+      "state": "completed",
+      "reserved_micro_rmb": 896340,
+      "estimated_cost_micro_rmb": 168144
+    },
+    {
+      "id": "call_0137",
+      "state": "completed",
+      "reserved_micro_rmb": 631488,
+      "estimated_cost_micro_rmb": 95256
+    },
+    {
+      "id": "call_0138",
+      "state": "completed",
+      "reserved_micro_rmb": 602328,
+      "estimated_cost_micro_rmb": 103140
+    },
+    {
+      "id": "call_0139",
+      "state": "completed",
+      "reserved_micro_rmb": 751764,
+      "estimated_cost_micro_rmb": 173040
+    },
+    {
+      "id": "call_0140",
+      "state": "completed",
+      "reserved_micro_rmb": 898764,
+      "estimated_cost_micro_rmb": 140988
+    },
+    {
+      "id": "call_0141",
+      "state": "completed",
+      "reserved_micro_rmb": 842964,
+      "estimated_cost_micro_rmb": 167868
+    },
+    {
+      "id": "call_0142",
+      "state": "completed",
+      "reserved_micro_rmb": 318468,
+      "estimated_cost_micro_rmb": 97476
+    },
+    {
+      "id": "call_0143",
+      "state": "completed",
+      "reserved_micro_rmb": 334080,
+      "estimated_cost_micro_rmb": 124812
+    },
+    {
+      "id": "call_0144",
+      "state": "completed",
+      "reserved_micro_rmb": 266976,
+      "estimated_cost_micro_rmb": 81468
+    },
+    {
+      "id": "call_0145",
+      "state": "completed",
+      "reserved_micro_rmb": 808008,
+      "estimated_cost_micro_rmb": 151308
+    },
+    {
+      "id": "call_0146",
+      "state": "completed",
+      "reserved_micro_rmb": 836448,
+      "estimated_cost_micro_rmb": 175380
+    },
+    {
+      "id": "call_0147",
+      "state": "completed",
+      "reserved_micro_rmb": 811392,
+      "estimated_cost_micro_rmb": 165360
+    },
+    {
+      "id": "call_0148",
+      "state": "completed",
+      "reserved_micro_rmb": 812040,
+      "estimated_cost_micro_rmb": 156792
+    },
+    {
+      "id": "call_0149",
+      "state": "completed",
+      "reserved_micro_rmb": 722112,
+      "estimated_cost_micro_rmb": 144420
+    },
+    {
+      "id": "call_0150",
+      "state": "completed",
+      "reserved_micro_rmb": 769068,
+      "estimated_cost_micro_rmb": 193608
+    },
+    {
+      "id": "call_0151",
+      "state": "completed",
+      "reserved_micro_rmb": 274500,
+      "estimated_cost_micro_rmb": 78984
+    },
+    {
+      "id": "call_0152",
+      "state": "completed",
+      "reserved_micro_rmb": 852756,
+      "estimated_cost_micro_rmb": 215184
+    },
+    {
+      "id": "call_0153",
+      "state": "completed",
+      "reserved_micro_rmb": 769236,
+      "estimated_cost_micro_rmb": 173376
+    },
+    {
+      "id": "call_0154",
+      "state": "completed",
+      "reserved_micro_rmb": 214920,
+      "estimated_cost_micro_rmb": 49620
+    },
+    {
+      "id": "call_0155",
+      "state": "completed",
+      "reserved_micro_rmb": 877404,
+      "estimated_cost_micro_rmb": 167616
+    },
+    {
+      "id": "call_0156",
+      "state": "completed",
+      "reserved_micro_rmb": 901140,
+      "estimated_cost_micro_rmb": 164184
+    },
+    {
+      "id": "call_0157",
+      "state": "completed",
+      "reserved_micro_rmb": 881976,
+      "estimated_cost_micro_rmb": 178428
+    },
+    {
+      "id": "call_0158",
+      "state": "completed",
+      "reserved_micro_rmb": 875412,
+      "estimated_cost_micro_rmb": 172920
+    },
+    {
+      "id": "call_0159",
+      "state": "completed",
+      "reserved_micro_rmb": 780096,
+      "estimated_cost_micro_rmb": 161340
+    },
+    {
+      "id": "call_0160",
+      "state": "completed",
+      "reserved_micro_rmb": 799752,
+      "estimated_cost_micro_rmb": 187416
+    },
+    {
+      "id": "call_0161",
+      "state": "completed",
+      "reserved_micro_rmb": 276036,
+      "estimated_cost_micro_rmb": 115512
+    },
+    {
+      "id": "call_0162",
+      "state": "completed",
+      "reserved_micro_rmb": 982368,
+      "estimated_cost_micro_rmb": 172140
+    },
+    {
+      "id": "call_0163",
+      "state": "completed",
+      "reserved_micro_rmb": 999036,
+      "estimated_cost_micro_rmb": 189324
+    },
+    {
+      "id": "call_0164",
+      "state": "completed",
+      "reserved_micro_rmb": 974868,
+      "estimated_cost_micro_rmb": 164184
+    },
+    {
+      "id": "call_0165",
+      "state": "completed",
+      "reserved_micro_rmb": 991368,
+      "estimated_cost_micro_rmb": 171528
+    },
+    {
+      "id": "call_0166",
+      "state": "completed",
+      "reserved_micro_rmb": 1137144,
+      "estimated_cost_micro_rmb": 237840
+    },
+    {
+      "id": "call_0167",
+      "state": "completed",
+      "reserved_micro_rmb": 1158756,
+      "estimated_cost_micro_rmb": 248136
+    },
+    {
+      "id": "call_0168",
+      "state": "completed",
+      "reserved_micro_rmb": 949140,
+      "estimated_cost_micro_rmb": 170868
+    },
+    {
+      "id": "call_0169",
+      "state": "completed",
+      "reserved_micro_rmb": 972024,
+      "estimated_cost_micro_rmb": 180516
+    },
+    {
+      "id": "call_0170",
+      "state": "completed",
+      "reserved_micro_rmb": 953388,
+      "estimated_cost_micro_rmb": 178704
+    },
+    {
+      "id": "call_0171",
+      "state": "completed",
+      "reserved_micro_rmb": 975204,
+      "estimated_cost_micro_rmb": 186444
+    },
+    {
+      "id": "call_0172",
+      "state": "completed",
+      "reserved_micro_rmb": 949044,
+      "estimated_cost_micro_rmb": 199356
+    },
+    {
+      "id": "call_0173",
+      "state": "completed",
+      "reserved_micro_rmb": 972204,
+      "estimated_cost_micro_rmb": 220116
+    },
+    {
+      "id": "call_0174",
+      "state": "completed",
+      "reserved_micro_rmb": 284268,
+      "estimated_cost_micro_rmb": 170412
+    },
+    {
+      "id": "call_0175",
+      "state": "completed",
+      "reserved_micro_rmb": 934032,
+      "estimated_cost_micro_rmb": 153876
+    },
+    {
+      "id": "call_0176",
+      "state": "completed",
+      "reserved_micro_rmb": 958512,
+      "estimated_cost_micro_rmb": 171360
+    },
+    {
+      "id": "call_0177",
+      "state": "completed",
+      "reserved_micro_rmb": 1191516,
+      "estimated_cost_micro_rmb": 252264
+    },
+    {
+      "id": "call_0178",
+      "state": "completed",
+      "reserved_micro_rmb": 1204452,
+      "estimated_cost_micro_rmb": 257388
+    },
+    {
+      "id": "call_0179",
+      "state": "completed",
+      "reserved_micro_rmb": 953376,
+      "estimated_cost_micro_rmb": 229020
+    },
+    {
+      "id": "call_0180",
+      "state": "completed",
+      "reserved_micro_rmb": 968208,
+      "estimated_cost_micro_rmb": 246132
+    },
+    {
+      "id": "call_0181",
+      "state": "completed",
+      "reserved_micro_rmb": 1047888,
+      "estimated_cost_micro_rmb": 170604
+    },
+    {
+      "id": "call_0182",
+      "state": "completed",
+      "reserved_micro_rmb": 1072320,
+      "estimated_cost_micro_rmb": 183180
+    },
+    {
+      "id": "call_0183",
+      "state": "completed",
+      "reserved_micro_rmb": 974364,
+      "estimated_cost_micro_rmb": 178248
+    },
+    {
+      "id": "call_0184",
+      "state": "completed",
+      "reserved_micro_rmb": 987336,
+      "estimated_cost_micro_rmb": 181968
+    },
+    {
+      "id": "call_0185",
+      "state": "completed",
+      "reserved_micro_rmb": 1099800,
+      "estimated_cost_micro_rmb": 204756
+    },
+    {
+      "id": "call_0186",
+      "state": "completed",
+      "reserved_micro_rmb": 1119264,
+      "estimated_cost_micro_rmb": 209232
+    },
+    {
+      "id": "call_0187",
+      "state": "completed",
+      "reserved_micro_rmb": 987456,
+      "estimated_cost_micro_rmb": 189108
+    },
+    {
+      "id": "call_0188",
+      "state": "completed",
+      "reserved_micro_rmb": 1008468,
+      "estimated_cost_micro_rmb": 192948
+    },
+    {
+      "id": "call_0189",
+      "state": "completed",
+      "reserved_micro_rmb": 963132,
+      "estimated_cost_micro_rmb": 185880
+    },
+    {
+      "id": "call_0190",
+      "state": "completed",
+      "reserved_micro_rmb": 976956,
+      "estimated_cost_micro_rmb": 193848
+    },
+    {
+      "id": "call_0191",
+      "state": "completed",
+      "reserved_micro_rmb": 1095000,
+      "estimated_cost_micro_rmb": 222144
+    },
+    {
+      "id": "call_0192",
+      "state": "completed",
+      "reserved_micro_rmb": 1109292,
+      "estimated_cost_micro_rmb": 225384
+    },
+    {
+      "id": "call_0193",
+      "state": "completed",
+      "reserved_micro_rmb": 1026948,
+      "estimated_cost_micro_rmb": 191124
+    },
+    {
+      "id": "call_0194",
+      "state": "completed",
+      "reserved_micro_rmb": 1040616,
+      "estimated_cost_micro_rmb": 196752
+    },
+    {
+      "id": "call_0195",
+      "state": "completed",
+      "reserved_micro_rmb": 314520,
+      "estimated_cost_micro_rmb": 131388
+    },
+    {
+      "id": "call_0196",
+      "state": "error_cost_unknown",
+      "reserved_micro_rmb": 937800
+    },
+    {
+      "id": "call_0197",
+      "state": "error_cost_unknown",
+      "reserved_micro_rmb": 937800,
+      "provider_error_code": "Arrearage",
+      "provider_error_message": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment"
+    },
+    {
+      "id": "call_0198",
+      "state": "completed",
+      "reserved_micro_rmb": 937800,
+      "estimated_cost_micro_rmb": 152016
+    },
+    {
+      "id": "call_0199",
+      "state": "completed",
+      "reserved_micro_rmb": 962592,
+      "estimated_cost_micro_rmb": 174444
+    },
+    {
+      "id": "call_0200",
+      "state": "completed",
+      "reserved_micro_rmb": 1195284,
+      "estimated_cost_micro_rmb": 256056
+    },
+    {
+      "id": "call_0201",
+      "state": "completed",
+      "reserved_micro_rmb": 1214244,
+      "estimated_cost_micro_rmb": 264252
+    },
+    {
+      "id": "call_0202",
+      "state": "completed",
+      "reserved_micro_rmb": 957144,
+      "estimated_cost_micro_rmb": 232164
+    },
+    {
+      "id": "call_0203",
+      "state": "completed",
+      "reserved_micro_rmb": 977988,
+      "estimated_cost_micro_rmb": 241824
+    },
+    {
+      "id": "call_0204",
+      "state": "completed",
+      "reserved_micro_rmb": 1051656,
+      "estimated_cost_micro_rmb": 167016
+    },
+    {
+      "id": "call_0205",
+      "state": "completed",
+      "reserved_micro_rmb": 1078044,
+      "estimated_cost_micro_rmb": 189132
+    },
+    {
+      "id": "call_0206",
+      "state": "completed",
+      "reserved_micro_rmb": 978132,
+      "estimated_cost_micro_rmb": 178116
+    },
+    {
+      "id": "call_0207",
+      "state": "completed",
+      "reserved_micro_rmb": 992988,
+      "estimated_cost_micro_rmb": 185880
+    },
+    {
+      "id": "call_0208",
+      "state": "completed",
+      "reserved_micro_rmb": 1103568,
+      "estimated_cost_micro_rmb": 206964
+    },
+    {
+      "id": "call_0209",
+      "state": "completed",
+      "reserved_micro_rmb": 1126356,
+      "estimated_cost_micro_rmb": 222228
+    },
+    {
+      "id": "call_0210",
+      "state": "completed",
+      "reserved_micro_rmb": 991224,
+      "estimated_cost_micro_rmb": 191568
+    },
+    {
+      "id": "call_0211",
+      "state": "completed",
+      "reserved_micro_rmb": 1017420,
+      "estimated_cost_micro_rmb": 205896
+    },
+    {
+      "id": "call_0212",
+      "state": "completed",
+      "reserved_micro_rmb": 966900,
+      "estimated_cost_micro_rmb": 185208
+    },
+    {
+      "id": "call_0213",
+      "state": "completed",
+      "reserved_micro_rmb": 980940,
+      "estimated_cost_micro_rmb": 191832
+    },
+    {
+      "id": "call_0214",
+      "state": "completed",
+      "reserved_micro_rmb": 1098768,
+      "estimated_cost_micro_rmb": 223380
+    },
+    {
+      "id": "call_0215",
+      "state": "completed",
+      "reserved_micro_rmb": 1115808,
+      "estimated_cost_micro_rmb": 234432
+    },
+    {
+      "id": "call_0216",
+      "state": "completed",
+      "reserved_micro_rmb": 1030716,
+      "estimated_cost_micro_rmb": 190164
+    },
+    {
+      "id": "call_0217",
+      "state": "completed",
+      "reserved_micro_rmb": 1047780,
+      "estimated_cost_micro_rmb": 202632
+    },
+    {
+      "id": "call_0218",
+      "state": "completed",
+      "reserved_micro_rmb": 330336,
+      "estimated_cost_micro_rmb": 109740
+    },
+    {
+      "id": "call_0219",
+      "state": "completed",
+      "reserved_micro_rmb": 1104504,
+      "estimated_cost_micro_rmb": 267396
+    },
+    {
+      "id": "call_0220",
+      "state": "completed",
+      "reserved_micro_rmb": 1123800,
+      "estimated_cost_micro_rmb": 280980
+    },
+    {
+      "id": "call_0221",
+      "state": "completed",
+      "reserved_micro_rmb": 184092,
+      "estimated_cost_micro_rmb": 22512
+    },
+    {
+      "id": "call_0222",
+      "state": "completed",
+      "reserved_micro_rmb": 1110684,
+      "estimated_cost_micro_rmb": 276696
+    },
+    {
+      "id": "call_0223",
+      "state": "completed",
+      "reserved_micro_rmb": 1140336,
+      "estimated_cost_micro_rmb": 303168
+    },
+    {
+      "id": "call_0224",
+      "state": "completed",
+      "reserved_micro_rmb": 190416,
+      "estimated_cost_micro_rmb": 29268
+    },
+    {
+      "id": "call_0225",
+      "state": "completed",
+      "reserved_micro_rmb": 1037328,
+      "estimated_cost_micro_rmb": 190176
+    },
+    {
+      "id": "call_0226",
+      "state": "completed",
+      "reserved_micro_rmb": 1058460,
+      "estimated_cost_micro_rmb": 204300
+    },
+    {
+      "id": "call_0227",
+      "state": "completed",
+      "reserved_micro_rmb": 900000,
+      "estimated_cost_micro_rmb": 172968
+    },
+    {
+      "id": "call_0228",
+      "state": "completed",
+      "reserved_micro_rmb": 923604,
+      "estimated_cost_micro_rmb": 200004
+    },
+    {
+      "id": "call_0229",
+      "state": "completed",
+      "reserved_micro_rmb": 999492,
+      "estimated_cost_micro_rmb": 196248
+    },
+    {
+      "id": "call_0230",
+      "state": "completed",
+      "reserved_micro_rmb": 1025424,
+      "estimated_cost_micro_rmb": 217836
+    },
+    {
+      "id": "call_0231",
+      "state": "completed",
+      "reserved_micro_rmb": 989832,
+      "estimated_cost_micro_rmb": 190788
+    },
+    {
+      "id": "call_0232",
+      "state": "completed",
+      "reserved_micro_rmb": 1012848,
+      "estimated_cost_micro_rmb": 209856
+    },
+    {
+      "id": "call_0233",
+      "state": "completed",
+      "reserved_micro_rmb": 848028,
+      "estimated_cost_micro_rmb": 180228
+    },
+    {
+      "id": "call_0234",
+      "state": "completed",
+      "reserved_micro_rmb": 868596,
+      "estimated_cost_micro_rmb": 189732
+    },
+    {
+      "id": "call_0235",
+      "state": "completed",
+      "reserved_micro_rmb": 980640,
+      "estimated_cost_micro_rmb": 164160
+    },
+    {
+      "id": "call_0236",
+      "state": "completed",
+      "reserved_micro_rmb": 1007700,
+      "estimated_cost_micro_rmb": 180156
+    },
+    {
+      "id": "call_0237",
+      "state": "completed",
+      "reserved_micro_rmb": 263628,
+      "estimated_cost_micro_rmb": 63360
+    },
+    {
+      "id": "call_0238",
+      "state": "completed",
+      "reserved_micro_rmb": 984996,
+      "estimated_cost_micro_rmb": 188184
+    },
+    {
+      "id": "call_0239",
+      "state": "completed",
+      "reserved_micro_rmb": 1019352,
+      "estimated_cost_micro_rmb": 239388
+    },
+    {
+      "id": "call_0240",
+      "state": "completed",
+      "reserved_micro_rmb": 984108,
+      "estimated_cost_micro_rmb": 171168
+    },
+    {
+      "id": "call_0241",
+      "state": "completed",
+      "reserved_micro_rmb": 1014552,
+      "estimated_cost_micro_rmb": 184788
+    },
+    {
+      "id": "call_0242",
+      "state": "completed",
+      "reserved_micro_rmb": 988692,
+      "estimated_cost_micro_rmb": 200088
+    },
+    {
+      "id": "call_0243",
+      "state": "completed",
+      "reserved_micro_rmb": 1011204,
+      "estimated_cost_micro_rmb": 210948
+    },
+    {
+      "id": "call_0244",
+      "state": "completed",
+      "reserved_micro_rmb": 981504,
+      "estimated_cost_micro_rmb": 216672
+    },
+    {
+      "id": "call_0245",
+      "state": "completed",
+      "reserved_micro_rmb": 1003860,
+      "estimated_cost_micro_rmb": 223812
+    },
+    {
+      "id": "call_0246",
+      "state": "completed",
+      "reserved_micro_rmb": 256008,
+      "estimated_cost_micro_rmb": 61836
+    },
+    {
+      "id": "call_0247",
+      "state": "completed",
+      "reserved_micro_rmb": 976032,
+      "estimated_cost_micro_rmb": 219708
+    },
+    {
+      "id": "call_0248",
+      "state": "completed",
+      "reserved_micro_rmb": 999696,
+      "estimated_cost_micro_rmb": 231156
+    },
+    {
+      "id": "call_0249",
+      "state": "completed",
+      "reserved_micro_rmb": 1140624,
+      "estimated_cost_micro_rmb": 386988
+    },
+    {
+      "id": "call_0250",
+      "state": "completed",
+      "reserved_micro_rmb": 1167564,
+      "estimated_cost_micro_rmb": 413964
+    },
+    {
+      "id": "call_0251",
+      "state": "completed",
+      "reserved_micro_rmb": 994260,
+      "estimated_cost_micro_rmb": 183504
+    },
+    {
+      "id": "call_0252",
+      "state": "completed",
+      "reserved_micro_rmb": 1021224,
+      "estimated_cost_micro_rmb": 202068
+    },
+    {
+      "id": "call_0253",
+      "state": "completed",
+      "reserved_micro_rmb": 803496,
+      "estimated_cost_micro_rmb": 125880
+    },
+    {
+      "id": "call_0254",
+      "state": "completed",
+      "reserved_micro_rmb": 832992,
+      "estimated_cost_micro_rmb": 144384
+    },
+    {
+      "id": "call_0255",
+      "state": "completed",
+      "reserved_micro_rmb": 1003704,
+      "estimated_cost_micro_rmb": 180408
+    },
+    {
+      "id": "call_0256",
+      "state": "completed",
+      "reserved_micro_rmb": 1026384,
+      "estimated_cost_micro_rmb": 194376
+    },
+    {
+      "id": "call_0257",
+      "state": "completed",
+      "reserved_micro_rmb": 924540,
+      "estimated_cost_micro_rmb": 156264
+    },
+    {
+      "id": "call_0258",
+      "state": "completed",
+      "reserved_micro_rmb": 947280,
+      "estimated_cost_micro_rmb": 170316
+    },
+    {
+      "id": "call_0259",
+      "state": "completed",
+      "reserved_micro_rmb": 1031004,
+      "estimated_cost_micro_rmb": 235404
+    },
+    {
+      "id": "call_0260",
+      "state": "completed",
+      "reserved_micro_rmb": 1053864,
+      "estimated_cost_micro_rmb": 246132
+    },
+    {
+      "id": "call_0261",
+      "state": "completed",
+      "reserved_micro_rmb": 951420,
+      "estimated_cost_micro_rmb": 187488
+    },
+    {
+      "id": "call_0262",
+      "state": "completed",
+      "reserved_micro_rmb": 974784,
+      "estimated_cost_micro_rmb": 201252
+    },
+    {
+      "id": "call_0263",
+      "state": "completed",
+      "reserved_micro_rmb": 1027308,
+      "estimated_cost_micro_rmb": 203232
+    },
+    {
+      "id": "call_0264",
+      "state": "completed",
+      "reserved_micro_rmb": 1055340,
+      "estimated_cost_micro_rmb": 222816
+    },
+    {
+      "id": "call_0265",
+      "state": "completed",
+      "reserved_micro_rmb": 907872,
+      "estimated_cost_micro_rmb": 185592
+    },
+    {
+      "id": "call_0266",
+      "state": "completed",
+      "reserved_micro_rmb": 925860,
+      "estimated_cost_micro_rmb": 190212
+    },
+    {
+      "id": "call_0267",
+      "state": "completed",
+      "reserved_micro_rmb": 1051764,
+      "estimated_cost_micro_rmb": 194544
+    },
+    {
+      "id": "call_0268",
+      "state": "completed",
+      "reserved_micro_rmb": 1072884,
+      "estimated_cost_micro_rmb": 206808
+    },
+    {
+      "id": "call_0269",
+      "state": "completed",
+      "reserved_micro_rmb": 997320,
+      "estimated_cost_micro_rmb": 207516
+    },
+    {
+      "id": "call_0270",
+      "state": "completed",
+      "reserved_micro_rmb": 1014384,
+      "estimated_cost_micro_rmb": 214740
+    },
+    {
+      "id": "call_0271",
+      "state": "completed",
+      "reserved_micro_rmb": 958968,
+      "estimated_cost_micro_rmb": 195060
+    },
+    {
+      "id": "call_0272",
+      "state": "completed",
+      "reserved_micro_rmb": 958968,
+      "estimated_cost_micro_rmb": 194844
+    },
+    {
+      "id": "call_0273",
+      "state": "completed",
+      "reserved_micro_rmb": 991572,
+      "estimated_cost_micro_rmb": 199848
+    },
+    {
+      "id": "call_0274",
+      "state": "completed",
+      "reserved_micro_rmb": 981588,
+      "estimated_cost_micro_rmb": 153876
+    },
+    {
+      "id": "call_0275",
+      "state": "completed",
+      "reserved_micro_rmb": 1008036,
+      "estimated_cost_micro_rmb": 165456
+    },
+    {
+      "id": "call_0276",
+      "state": "completed",
+      "reserved_micro_rmb": 932424,
+      "estimated_cost_micro_rmb": 184332
+    },
+    {
+      "id": "call_0277",
+      "state": "completed",
+      "reserved_micro_rmb": 956412,
+      "estimated_cost_micro_rmb": 196104
+    },
+    {
+      "id": "call_0278",
+      "state": "completed",
+      "reserved_micro_rmb": 1045008,
+      "estimated_cost_micro_rmb": 165660
+    },
+    {
+      "id": "call_0279",
+      "state": "completed",
+      "reserved_micro_rmb": 1066776,
+      "estimated_cost_micro_rmb": 177504
+    },
+    {
+      "id": "call_0280",
+      "state": "completed",
+      "reserved_micro_rmb": 974412,
+      "estimated_cost_micro_rmb": 178116
+    },
+    {
+      "id": "call_0281",
+      "state": "completed",
+      "reserved_micro_rmb": 996012,
+      "estimated_cost_micro_rmb": 194724
+    },
+    {
+      "id": "call_0282",
+      "state": "completed",
+      "reserved_micro_rmb": 1079832,
+      "estimated_cost_micro_rmb": 213084
+    },
+    {
+      "id": "call_0283",
+      "state": "completed",
+      "reserved_micro_rmb": 1104780,
+      "estimated_cost_micro_rmb": 228432
+    },
+    {
+      "id": "call_0284",
+      "state": "completed",
+      "reserved_micro_rmb": 846120,
+      "estimated_cost_micro_rmb": 198204
+    },
+    {
+      "id": "call_0285",
+      "state": "completed",
+      "reserved_micro_rmb": 873024,
+      "estimated_cost_micro_rmb": 211488
+    },
+    {
+      "id": "call_0286",
+      "state": "completed",
+      "reserved_micro_rmb": 997956,
+      "estimated_cost_micro_rmb": 162492
+    },
+    {
+      "id": "call_0287",
+      "state": "completed",
+      "reserved_micro_rmb": 1021536,
+      "estimated_cost_micro_rmb": 171216
+    },
+    {
+      "id": "call_0288",
+      "state": "completed",
+      "reserved_micro_rmb": 943164,
+      "estimated_cost_micro_rmb": 187656
+    },
+    {
+      "id": "call_0289",
+      "state": "completed",
+      "reserved_micro_rmb": 967896,
+      "estimated_cost_micro_rmb": 200796
+    },
+    {
+      "id": "call_0290",
+      "state": "completed",
+      "reserved_micro_rmb": 1088760,
+      "estimated_cost_micro_rmb": 243636
+    },
+    {
+      "id": "call_0291",
+      "state": "completed",
+      "reserved_micro_rmb": 1121232,
+      "estimated_cost_micro_rmb": 263508
+    },
+    {
+      "id": "call_0292",
+      "state": "completed",
+      "reserved_micro_rmb": 1015284,
+      "estimated_cost_micro_rmb": 166356
+    },
+    {
+      "id": "call_0293",
+      "state": "completed",
+      "reserved_micro_rmb": 1037220,
+      "estimated_cost_micro_rmb": 178296
+    },
+    {
+      "id": "call_0294",
+      "state": "completed",
+      "reserved_micro_rmb": 929664,
+      "estimated_cost_micro_rmb": 182736
+    },
+    {
+      "id": "call_0295",
+      "state": "completed",
+      "reserved_micro_rmb": 959052,
+      "estimated_cost_micro_rmb": 194604
+    },
+    {
+      "id": "call_0296",
+      "state": "completed",
+      "reserved_micro_rmb": 331260,
+      "estimated_cost_micro_rmb": 123492
+    },
+    {
+      "id": "call_0297",
+      "state": "completed",
+      "reserved_micro_rmb": 309000,
+      "estimated_cost_micro_rmb": 81804
+    },
+    {
+      "id": "call_0298",
+      "state": "completed",
+      "reserved_micro_rmb": 334284,
+      "estimated_cost_micro_rmb": 122076
+    }
+  ],
+  "authorizations": [
+    {
+      "time_utc": "2026-10-05T14:37:49.378079+00:00",
+      "previous_limit_micro_rmb": 10000000,
+      "new_limit_micro_rmb": 25000000,
+      "user_instruction": "提升到25元",
+      "historical_charged_or_reserved_micro_rmb": 9912228
+    }
+  ],
+  "authorization_history": [
+    {
+      "date": "2026-10-06",
+      "old_limit_micro_rmb": 25000000,
+      "new_limit_micro_rmb": 50000000,
+      "source": "Explicit human authorization in current chat",
+      "spent_plus_reserved_micro_rmb_at_authorization": 24237408
+    },
+    {
+      "time_utc": "2026-10-06T17:55:34.169083+00:00",
+      "old_limit_micro_rmb": 50000000,
+      "new_limit_micro_rmb": 60000000,
+      "source": "Explicit human authorization in current chat",
+      "spent_plus_reserved_micro_rmb_at_authorization": 48658068,
+      "user_instruction": "提高累计上限至60元，完成回归"
+    }
+  ]
+}

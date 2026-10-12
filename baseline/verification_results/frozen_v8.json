@@ -1,0 +1,24 @@
+{
+  "status": "v8 frozen before fresh-four generation and public regression",
+  "date": "2026-10-07",
+  "profile_sha256": "fec0d9b8c70cbdb2ebf1f8b53ef5c71d46371e6edb6c7b546eacc02bd5844224",
+  "code_sha256": {
+    "raganything/query.py": "442d7431d92fb8560c9e1319f2a42ec940b224cc110ca55360e2fcaf493ee952",
+    "raganything/evidence_selection.py": "f57b6f84872f0e5b8749f0438505264653f8f919945cfcb5e35df565fba4d700",
+    "raganything/visual_recall.py": "570de21ecbed15e3c88a1b6d58eb062e446d7ef12ec28fb69a0b5c3ae9939fc0",
+    "raganything/page_evidence.py": "f05f525a73e4ac7ccef346f3ed850d01521c5f6bf74949651b9a77bb64bb2c72",
+    "local_services/cloud_generation.py": "ff9f6fdf07ef4f3128aabd5161430b1a3efacd91b7e8945d6760a9baf653549e",
+    "rag-anything-experiments/rag_scripts/rag_uvicorn_server_vllm.py": "063eb9945d71f527fa1b08ab09337562e39c58f054c2fcc70a83e0424bf2efb2",
+    "requirements-page-evidence.txt": "feb33d7bb571afeeffd6792b4be1c0ece6dd831e7788af7d757299232dc0ca10"
+  },
+  "offline_tests": {
+    "count": 139,
+    "result": "PASS"
+  },
+  "model": "qwen3.8-max-0902",
+  "authorized_cumulative_cap_rmb": 50,
+  "verification_questions_sha256": "dba99d1db2cf173ad6b55e429ba24504217f5f2085077157e54c30d200d4b34e",
+  "verification_references_sha256": "433f36edc309b1148b0f1ef7f6821c57aa94144f92f69981761f9e124f7dae91",
+  "public_questions_sha256": "96d146f118f0c2aa2e95fa2e9374a7b7ce92eef86154bf20225a8c5a7d048698",
+  "public_references_sha256": "990ddfe67d2c274265bc7062cd10d3dbf8018cca8d10fc3e5d5f98c93c4e4354"
+}

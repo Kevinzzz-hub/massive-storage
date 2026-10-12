@@ -1,0 +1,12 @@
+**/__pycache__/
+*.pyc
+.venv/
+.reranker-venv/
+.env
+baseline/.env
+baseline/RAG_STORAGE/
+baseline/mineru-parsed/
+**/credentials.json
+**/cloud_calls/
+**/all_logs/
+*.zip
