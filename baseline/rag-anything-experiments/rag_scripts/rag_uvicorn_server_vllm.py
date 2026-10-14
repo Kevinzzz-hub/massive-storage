@@ -24,6 +24,7 @@ import time
 import httpx
 import uvicorn
 from startup_config import load_startup_config, log_effective_lightrag
+from index_profiles import env_enabled, load_chunks_only_profile
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
@@ -398,6 +399,7 @@ async def init_rag(
             working_dir=working_dir or "./rag_storage_unidocbench_27_file",
             parser=parser,
             parser_output_dir=os.getenv("DOC_FILE_PATH", "./mineru-parsed"),
+            raw_modal_indexing=load_chunks_only_profile(working_dir or "./rag_storage") == "raw",
             parse_method="auto",
             enable_image_processing=True,
             enable_table_processing=True,
@@ -547,11 +549,10 @@ async def init_rag(
 async def lifespan(app: FastAPI):
     # The index is large; initialize it once and reuse the same RAG instance.
     storage_dir = os.getenv("RAG_STORAGE", "./rag_storage")
-    light_marker = Path(storage_dir) / "chunks_only_index.json"
-    if light_marker.exists():
-        marker = json.loads(light_marker.read_text(encoding="utf-8"))
-        if marker != {"schema": 1, "mode": "chunks_only", "query_mode": "naive"}:
-            raise RuntimeError(f"Unsupported chunks-only index marker: {light_marker}")
+    profile = load_chunks_only_profile(storage_dir)
+    if env_enabled("BUILD_RAW_EVIDENCE_ONLY") and profile != "raw":
+        raise RuntimeError("Raw-evidence configuration requires an index built with BUILD_RAW_EVIDENCE_ONLY=1")
+    if profile is not None:
         if QUERY_MODE != "naive":
             raise RuntimeError(
                 f"Chunks-only index requires QUERY_MODE=naive; got {QUERY_MODE!r}"
@@ -586,11 +587,15 @@ async def lifespan(app: FastAPI):
     app.state.rag = rag
     app.state.rag_services = [rag]
     app.state.service_pool = cycle(app.state.rag_services)
+    # Gallery/visual assembly uses per-instance request state. Keep raw-index
+    # requests isolated until that state is made local to each query.
+    app.state.raw_query_lock = asyncio.Lock() if profile == "raw" else None
     try:
         yield
     finally:
         app.state.rag = None
         app.state.rag_services = None
+        app.state.raw_query_lock = None
 
 
 app = FastAPI(lifespan=lifespan)
@@ -609,25 +614,32 @@ async def query_endp(q: Query, request: Request):
 
     start_time = time.perf_counter()
     try:
-        # res = await rag.lightrag.aquery(
-        res = await rag.aquery(
-            q.question,
-            mode=QUERY_MODE,
-            top_k=ENTITY_TOPK,
-            chunk_top_k=CHUNK_TOPK,
-            max_entity_tokens=QUERY_MAX_ENTITY_TOKENS,
-            max_relation_tokens=QUERY_MAX_RELATION_TOKENS,
-            max_total_tokens=QUERY_MAX_TOTAL_TOKENS,
-            response_type=QUERY_RESPONSE_TYPE,
-            user_prompt=QUERY_USER_PROMPT or None,
-            enable_rerank=QUERY_ENABLE_RERANK,
-            strip_generated_modal_analysis=QUERY_STRIP_GENERATED_MODAL_ANALYSIS,
-            structured_evidence_top_k=QUERY_STRUCTURED_EVIDENCE_TOP_K,
-            structured_evidence_max_chars=QUERY_STRUCTURED_EVIDENCE_MAX_CHARS,
-            structured_single_image=QUERY_STRUCTURED_SINGLE_IMAGE,
-            max_vlm_images=QUERY_MAX_VLM_IMAGES,
-            vlm_enhanced=QUERY_VLM_ENHANCED,
-        )
+        async def execute_query():
+            return await rag.aquery(
+                q.question,
+                mode=QUERY_MODE,
+                top_k=ENTITY_TOPK,
+                chunk_top_k=CHUNK_TOPK,
+                max_entity_tokens=QUERY_MAX_ENTITY_TOKENS,
+                max_relation_tokens=QUERY_MAX_RELATION_TOKENS,
+                max_total_tokens=QUERY_MAX_TOTAL_TOKENS,
+                response_type=QUERY_RESPONSE_TYPE,
+                user_prompt=QUERY_USER_PROMPT or None,
+                enable_rerank=QUERY_ENABLE_RERANK,
+                strip_generated_modal_analysis=QUERY_STRIP_GENERATED_MODAL_ANALYSIS,
+                structured_evidence_top_k=QUERY_STRUCTURED_EVIDENCE_TOP_K,
+                structured_evidence_max_chars=QUERY_STRUCTURED_EVIDENCE_MAX_CHARS,
+                structured_single_image=QUERY_STRUCTURED_SINGLE_IMAGE,
+                max_vlm_images=QUERY_MAX_VLM_IMAGES,
+                vlm_enhanced=QUERY_VLM_ENHANCED,
+            )
+
+        query_lock = getattr(app.state, "raw_query_lock", None)
+        if query_lock is not None:
+            async with query_lock:
+                res = await execute_query()
+        else:
+            res = await execute_query()
         elapsed = time.perf_counter() - start_time
         _query_times.append(elapsed)
         _total_queries += 1

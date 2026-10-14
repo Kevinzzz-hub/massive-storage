@@ -10,6 +10,8 @@ import hashlib
 import html
 import json
 import re
+import inspect
+from datetime import datetime, timezone
 from typing import Dict, List, Any, Tuple, Optional
 from pathlib import Path
 
@@ -29,6 +31,274 @@ from lightrag.utils import compute_mdhash_id
 class ProcessorMixin:
     """ProcessorMixin class containing document processing functionality for RAGAnything"""
 
+    def _require_raw_modal_graph_free(self):
+        if getattr(self.config, "raw_modal_indexing", False) and not getattr(
+            self, "_chunks_only_index", False
+        ):
+            raise RuntimeError(
+                "BUILD_RAW_EVIDENCE_ONLY requires chunks-only initialization before insertion"
+            )
+
+    def _generate_raw_source_doc_id(self, content_list, file_path):
+        """Keep identical evidence from different source files independently addressable."""
+        identity = json.dumps(
+            [self._get_file_reference(file_path), content_list],
+            ensure_ascii=False, sort_keys=True,
+        )
+        return compute_mdhash_id(identity, prefix="doc-")
+
+    async def _make_raw_text_chunks(
+        self, text_content, file_ref, doc_id, split_by_character=None,
+        split_by_character_only=False,
+    ):
+        chunks = {}
+        if not text_content.strip():
+            return chunks
+        result = self.lightrag.chunking_func(
+            self.lightrag.tokenizer, text_content, split_by_character,
+            split_by_character_only, self.lightrag.chunk_overlap_token_size,
+            self.lightrag.chunk_token_size,
+        )
+        if inspect.isawaitable(result):
+            result = await result
+        if not isinstance(result, (list, tuple)):
+            raise TypeError("Raw chunking_func must return a list or tuple of chunks")
+        for position, chunk in enumerate(result):
+            if not isinstance(chunk, dict) or not isinstance(chunk.get("content"), str):
+                raise TypeError("Raw chunking_func must return chunks with string content")
+            identity = json.dumps([doc_id, file_ref, position, chunk["content"]], ensure_ascii=False)
+            chunks[compute_mdhash_id(identity, prefix="chunk-")] = {
+                **chunk, "full_doc_id": doc_id, "file_path": file_ref,
+                "chunk_order_index": position, "llm_cache_list": [],
+            }
+        return chunks
+
+    async def _prepare_raw_bulk_document(
+        self, content_list, file_path, doc_id=None, split_by_character=None,
+        split_by_character_only=False,
+    ):
+        """Prepare identical raw chunks for a later native cross-document upsert."""
+        if not getattr(self.config, "raw_modal_indexing", False):
+            raise RuntimeError("Bulk raw preparation requires BUILD_RAW_EVIDENCE_ONLY=1")
+        await self._ensure_lightrag_initialized()
+        self._require_raw_modal_graph_free()
+        file_ref = self._get_file_reference(file_path)
+        doc_id = doc_id or self._generate_raw_source_doc_id(content_list, file_path)
+        text_content, modal_items = separate_content(content_list)
+        self._prepare_raw_modal_context(content_list, doc_id)
+        # Keep a document-local snapshot even if an async chunker yields control.
+        page_context = dict(self._raw_modal_page_context)
+        chunks = await self._make_raw_text_chunks(
+            text_content, file_ref, doc_id, split_by_character, split_by_character_only,
+        )
+        text_count = len(chunks)
+        modal_data = []
+        for index, item in enumerate(modal_items):
+            content_type = item.get("type", "unknown")
+            description, entity_info = self._build_modal_fallback(item, content_type, index)
+            if content_type == "image":
+                context = page_context.get(int(item.get("page_idx", 0)), "")
+                if context:
+                    description += f"\nNearby source text:\n{context}"
+            modal_data.append({
+                "index": index, "content_type": content_type,
+                "description": description, "entity_info": entity_info,
+                "original_item": item,
+                "item_info": {"page_idx": item.get("page_idx", 0), "index": index, "type": content_type},
+                "chunk_order_index": text_count + index,
+                "processor": None, "file_path": file_ref,
+            })
+        modal_chunks = self._convert_to_lightrag_chunks_type_aware(modal_data, file_ref, doc_id)
+        if len(modal_chunks) != len(modal_items) or set(chunks) & set(modal_chunks):
+            raise RuntimeError("Bulk raw preparation lost a source chunk identity")
+        chunks.update(modal_chunks)
+        return {
+            "doc_id": doc_id, "file_ref": file_ref,
+            "raw_content": json.dumps(content_list, ensure_ascii=False, sort_keys=True),
+            "text_content": text_content, "chunks": chunks,
+            "text_count": text_count, "modal_count": len(modal_items),
+        }
+
+    async def _commit_raw_bulk_documents(self, documents):
+        """Commit prepared raw evidence using only public native storage methods."""
+        if not getattr(self.config, "raw_modal_indexing", False):
+            raise RuntimeError("Bulk raw insertion requires BUILD_RAW_EVIDENCE_ONLY=1")
+        self._require_raw_modal_graph_free()
+        pending, statuses, all_chunks = [], {}, {}
+        seen_ids = set()
+        skipped = 0
+        for document in documents:
+            doc_id, file_ref = document["doc_id"], document["file_ref"]
+            if doc_id in seen_ids:
+                raise RuntimeError("Bulk raw insertion received a repeated source document")
+            seen_ids.add(doc_id)
+            existing = await self.lightrag.doc_status.get_by_id(doc_id)
+            if existing and existing.get("file_path") not in (None, file_ref):
+                raise RuntimeError("Raw document ID belongs to a different source file")
+            if existing and getattr(existing.get("status"), "value", existing.get("status")) == "processed":
+                skipped += 1
+                continue
+            if set(all_chunks) & set(document["chunks"]):
+                raise RuntimeError("Bulk raw insertion received overlapping source chunk IDs")
+            now = datetime.now(timezone.utc).isoformat()
+            statuses[doc_id] = {
+                "status": DocStatus.PROCESSING,
+                "content_summary": (document["text_content"] or document["raw_content"])[:200],
+                "content_length": len(document["raw_content"]),
+                "created_at": existing.get("created_at", now) if existing else now,
+                "updated_at": now, "file_path": file_ref,
+                "track_id": existing.get("track_id", f"raw-{doc_id}") if existing else f"raw-{doc_id}",
+                "chunks_list": [], "chunks_count": 0,
+            }
+            pending.append(document)
+            all_chunks.update(document["chunks"])
+        if not pending:
+            return {"total": len(documents), "success": 0, "skipped": skipped, "failed": 0}
+        try:
+            await self.lightrag.full_docs.upsert({document["doc_id"]: {
+                "content": document["raw_content"], "file_path": document["file_ref"],
+            } for document in pending})
+            await self.lightrag.doc_status.upsert(statuses)
+            if any(not document["chunks"] for document in pending):
+                raise RuntimeError("Bulk raw insertion requires searchable chunks in every source")
+            await self.lightrag.text_chunks.upsert(all_chunks)
+            # NanoVectorDBStorage handles batch size, concurrency, metadata and compression.
+            await self.lightrag.chunks_vdb.upsert(all_chunks)
+            chunk_ids = list(all_chunks)
+            stored_chunks = await self.lightrag.text_chunks.get_by_ids(chunk_ids)
+            vectors = await self.lightrag.chunks_vdb.get_by_ids(chunk_ids)
+            if len(stored_chunks) != len(chunk_ids) or len(vectors) != len(chunk_ids):
+                raise RuntimeError("Bulk raw insertion is missing searchable source chunks")
+            for chunk_id, stored, vector in zip(chunk_ids, stored_chunks, vectors):
+                expected = all_chunks[chunk_id]
+                if not stored or not vector or any(
+                    stored.get(key) != expected.get(key) for key in (
+                        "content", "full_doc_id", "file_path", "chunk_order_index",
+                    )
+                ) or any(vector.get(key) != expected.get(key) for key in ("full_doc_id", "file_path")):
+                    raise RuntimeError(f"Bulk raw insertion lost a source chunk or vector: {chunk_id}")
+            completed_at = datetime.now(timezone.utc).isoformat()
+            await self.lightrag.doc_status.upsert({document["doc_id"]: {
+                **statuses[document["doc_id"]], "status": DocStatus.PROCESSED,
+                "chunks_list": list(document["chunks"]), "chunks_count": len(document["chunks"]),
+                "updated_at": completed_at,
+            } for document in pending})
+            await self.lightrag._insert_done()
+        except Exception as exc:
+            await self.lightrag.doc_status.upsert({doc_id: {
+                **status, "status": DocStatus.FAILED, "chunks_list": [], "chunks_count": 0,
+                "error_msg": str(exc), "updated_at": datetime.now(timezone.utc).isoformat(),
+            } for doc_id, status in statuses.items()})
+            await self.lightrag.doc_status.index_done_callback()
+            raise
+        return {"total": len(documents), "success": len(pending), "skipped": skipped, "failed": 0}
+
+    async def _insert_raw_content_list(
+        self, content_list, text_content, multimodal_items, file_ref, doc_id,
+        split_by_character=None, split_by_character_only=False, telemetry=None,
+    ):
+        """Insert source-scoped raw chunks without the graph extraction pipeline."""
+        self._require_raw_modal_graph_free()
+        existing = await self.lightrag.doc_status.get_by_id(doc_id)
+        if existing and existing.get("file_path") not in (None, file_ref):
+            raise RuntimeError("Raw document ID belongs to a different source file")
+        if existing and getattr(existing.get("status"), "value", existing.get("status")) == "processed":
+            return
+        now = datetime.now(timezone.utc).isoformat()
+        raw_content = json.dumps(content_list, ensure_ascii=False, sort_keys=True)
+        status = {
+            "status": DocStatus.PROCESSING,
+            "content_summary": (text_content or raw_content)[:200],
+            "content_length": len(raw_content),
+            "created_at": existing.get("created_at", now) if existing else now,
+            "updated_at": now,
+            "file_path": file_ref,
+            "track_id": existing.get("track_id", f"raw-{doc_id}") if existing else f"raw-{doc_id}",
+            "chunks_list": [], "chunks_count": 0,
+        }
+        try:
+            await self.lightrag.full_docs.upsert({doc_id: {
+                "content": raw_content, "file_path": file_ref,
+            }})
+            await self.lightrag.doc_status.upsert({doc_id: status})
+            text_chunks = {}
+            if text_content.strip():
+                text_chunks = await self._make_raw_text_chunks(
+                    text_content, file_ref, doc_id, split_by_character, split_by_character_only,
+                )
+                await self.lightrag.text_chunks.upsert(text_chunks)
+                await self.lightrag.chunks_vdb.upsert(text_chunks)
+                status.update(chunks_list=list(text_chunks), chunks_count=len(text_chunks))
+                await self.lightrag.doc_status.upsert({doc_id: status})
+            if multimodal_items:
+                await self._process_multimodal_content(
+                    multimodal_items, file_ref, doc_id, telemetry=telemetry,
+                )
+            completed = await self.lightrag.doc_status.get_by_id(doc_id)
+            expected_count = len(text_chunks) + len(multimodal_items)
+            chunk_ids = completed.get("chunks_list", []) if completed else []
+            if (not expected_count or len(chunk_ids) != expected_count
+                    or len(set(chunk_ids)) != expected_count
+                    or completed.get("chunks_count") != expected_count):
+                raise RuntimeError("Raw insertion did not retain every searchable source chunk")
+            for chunk_id in chunk_ids:
+                chunk = await self.lightrag.text_chunks.get_by_id(chunk_id)
+                if not chunk or chunk.get("full_doc_id") != doc_id or chunk.get("file_path") != file_ref:
+                    raise RuntimeError(f"Raw insertion lost source identity for {chunk_id}")
+            if hasattr(self.lightrag.chunks_vdb, "get_by_ids"):
+                vectors = await self.lightrag.chunks_vdb.get_by_ids(chunk_ids)
+                if len(vectors) != expected_count or any(vector is None for vector in vectors):
+                    raise RuntimeError("Raw insertion is missing searchable chunk vectors")
+            await self.lightrag.doc_status.upsert({doc_id: {
+                **completed, "status": DocStatus.PROCESSED,
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            }})
+            await self.lightrag._insert_done()
+        except Exception as exc:
+            await self.lightrag.doc_status.upsert({doc_id: {
+                **status, "status": DocStatus.FAILED,
+                "chunks_list": [], "chunks_count": 0,
+                "error_msg": str(exc), "updated_at": datetime.now(timezone.utc).isoformat(),
+            }})
+            await self.lightrag.doc_status.index_done_callback()
+            raise
+
+    def _prepare_raw_modal_context(self, content_list: List[Dict[str, Any]], doc_id: str):
+        """Cache bounded source text around each image page without any generation."""
+        self._raw_modal_context_doc_id = doc_id
+        self._raw_modal_page_context = {}
+        limit = min(1000, max(0, int(self.config.max_context_tokens)))
+        if not limit:
+            return
+        pages = {}
+        image_pages = set()
+        for item in content_list:
+            if not isinstance(item, dict):
+                continue
+            try:
+                page = int(item.get("page_idx", 0))
+            except (TypeError, ValueError):
+                continue
+            if item.get("type") == "text" and isinstance(item.get("text"), str):
+                text = item["text"].strip()
+                if text:
+                    pages.setdefault(page, []).append(text)
+            elif item.get("type") == "image":
+                image_pages.add(page)
+        window = max(0, int(self.config.context_window))
+        for page in image_pages:
+            context = "\n".join(
+                f"[Page {nearby + 1}] {text}"
+                for nearby in sorted(pages, key=lambda nearby: (abs(nearby - page), nearby))
+                if abs(nearby - page) <= window
+                for text in pages[nearby]
+            )
+            if context:
+                tokens = self.lightrag.tokenizer.encode(context)
+                self._raw_modal_page_context[page] = self.lightrag.tokenizer.decode(
+                    tokens[:limit]
+                )
+
     def _build_modal_fallback(
         self, item: Dict[str, Any], content_type: str, index: int
     ) -> Tuple[str, Dict[str, str]]:
@@ -36,7 +306,7 @@ class ProcessorMixin:
 
         page_number = int(item.get("page_idx", 0)) + 1
         if content_type == "table":
-            captions = item.get("table_caption", [])
+            captions = item.get("table_caption", []) or []
             if isinstance(captions, str):
                 captions = [captions]
             caption = " ".join(str(value) for value in captions if value)
@@ -56,8 +326,8 @@ class ProcessorMixin:
             )
             name_basis = caption or f"Table page {page_number} item {index + 1}"
         elif content_type == "image":
-            captions = item.get("image_caption", item.get("img_caption", []))
-            footnotes = item.get("image_footnote", item.get("img_footnote", []))
+            captions = item.get("image_caption", item.get("img_caption", [])) or []
+            footnotes = item.get("image_footnote", item.get("img_footnote", [])) or []
             if isinstance(captions, str):
                 captions = [captions]
             if isinstance(footnotes, str):
@@ -75,7 +345,7 @@ class ProcessorMixin:
             )
             name_basis = caption or f"Image page {page_number} item {index + 1}"
         elif content_type == "equation":
-            equation = str(item.get("text", ""))
+            equation = str(item.get("text", item.get("latex", "")))
             description = f"Equation on page {page_number}: {equation}"
             name_basis = f"Equation page {page_number} item {index + 1}"
         else:
@@ -548,6 +818,8 @@ class ProcessorMixin:
             self.logger.debug("No multimodal content to process")
             return {"input_count": 0, "success_count": 0, "failed_count": 0, "fallback_count": 0}
 
+        self._require_raw_modal_graph_free()
+
         telemetry = telemetry or StageTelemetry(self.logger, "index")
         telemetry.emit("modality_input", "ok", input_count=len(multimodal_items),
                        image_count=sum(item.get("type") == "image" for item in multimodal_items),
@@ -625,6 +897,9 @@ class ProcessorMixin:
         except Exception as e:
             self.logger.error(f"Error in multimodal processing: {e}")
             telemetry.emit("modality_batch", "error", input_count=len(multimodal_items))
+            if getattr(self.config, "raw_modal_indexing", False):
+                # The legacy individual fallback can call generation and extract a graph.
+                raise
             # Fallback to individual processing if batch processing fails
             self.logger.warning("Falling back to individual multimodal processing")
             with telemetry.stage("modality_individual_fallback"):
@@ -652,6 +927,8 @@ class ProcessorMixin:
             file_path: File path (for reference)
             doc_id: Document ID for proper chunk association
         """
+        if getattr(self.config, "raw_modal_indexing", False):
+            raise RuntimeError("Raw evidence indexing does not use generation-based individual fallback")
         success_count = 0
         failed_count = 0
         # Use full path or basename based on config
@@ -819,7 +1096,9 @@ class ProcessorMixin:
         if not multimodal_items:
             self.logger.debug("No multimodal content to process")
             return {"input_count": 0, "success_count": 0, "failed_count": 0, "fallback_count": 0}
+        self._require_raw_modal_graph_free()
         telemetry = telemetry or StageTelemetry(self.logger, "index")
+        raw_modal_indexing = getattr(self.config, "raw_modal_indexing", False)
 
         # Get existing chunks count for proper order indexing
         try:
@@ -852,17 +1131,28 @@ class ProcessorMixin:
                 processor = None
                 try:
                     # Select the correct processor based on content type
-                    processor = get_processor_for_type(
-                        self.modal_processors, content_type
+                    processor = (
+                        None if raw_modal_indexing else get_processor_for_type(
+                            self.modal_processors, content_type
+                        )
                     )
 
                     if not processor:
-                        self.logger.warning(
-                            f"No processor found for type: {content_type}"
-                        )
+                        if not raw_modal_indexing:
+                            self.logger.warning(
+                                f"No processor found for type: {content_type}"
+                            )
                         description, entity_info = self._build_modal_fallback(
                             item, content_type, index
                         )
+                        if (
+                            raw_modal_indexing
+                            and content_type == "image"
+                            and getattr(self, "_raw_modal_context_doc_id", None) == doc_id
+                        ):
+                            context = self._raw_modal_page_context.get(int(item.get("page_idx", 0)), "")
+                            if context:
+                                description += f"\nNearby source text:\n{context}"
                     elif (
                         content_type == "table"
                         and self.config.deterministic_table_indexing
@@ -914,12 +1204,14 @@ class ProcessorMixin:
                         "chunk_order_index": existing_chunks_count + index,
                         "processor": processor,  # Keep reference to the processor used
                         "file_path": file_path,  # Add file_path to the result
-                        "used_fallback": not processor or (
+                        "used_fallback": not raw_modal_indexing and (not processor or (
                             content_type == "table" and self.config.deterministic_table_indexing
-                        ),
+                        )),
                     }
 
                 except Exception as e:
+                    if raw_modal_indexing:
+                        raise
                     # Update progress even on error (non-blocking)
                     async with progress_lock:
                         completed_count += 1
@@ -970,6 +1262,8 @@ class ProcessorMixin:
         multimodal_data_list = []
         for result in results:
             if isinstance(result, Exception):
+                if raw_modal_indexing:
+                    raise result
                 self.logger.error(f"Task failed: {result}")
                 continue
             if result is not None:
@@ -1062,13 +1356,34 @@ class ProcessorMixin:
             content_type = data["content_type"]
             original_item = data["original_item"]
 
+            if getattr(self.config, "raw_modal_indexing", False):
+                original_item = dict(original_item)
+                for caption_key in (
+                    "image_caption", "img_caption", "image_footnote", "img_footnote",
+                    "table_caption", "table_footnote",
+                ):
+                    if caption_key in original_item:
+                        value = original_item[caption_key]
+                        original_item[caption_key] = (
+                            [value] if isinstance(value, str) else (value or [])
+                        )
+                if content_type == "equation" and not original_item.get("text"):
+                    original_item["text"] = original_item.get("latex", "")
+
             # Apply the appropriate chunk template based on content type
             formatted_chunk_content = self._apply_chunk_template(
                 content_type, original_item, description
             )
 
             # Generate chunk_id
-            chunk_id = compute_mdhash_id(formatted_chunk_content, prefix="chunk-")
+            chunk_identity = formatted_chunk_content
+            if getattr(self.config, "raw_modal_indexing", False):
+                # Equal uncaptained images/tables remain separate source evidence.
+                chunk_identity = json.dumps(
+                    [doc_id, file_path, data["index"], original_item.get("page_idx", 0),
+                     content_type, formatted_chunk_content], ensure_ascii=False
+                )
+            chunk_id = compute_mdhash_id(chunk_identity, prefix="chunk-")
 
             # Calculate tokens
             tokens = len(self.lightrag.tokenizer.encode(formatted_chunk_content))
@@ -1636,6 +1951,7 @@ class ProcessorMixin:
         """
         # Ensure LightRAG is initialized
         await self._ensure_lightrag_initialized()
+        self._require_raw_modal_graph_free()
 
         # Use config defaults if not provided
         if output_dir is None:
@@ -1652,9 +1968,20 @@ class ProcessorMixin:
             file_path, output_dir, parse_method, display_stats, **kwargs
         )
 
+        if getattr(self.config, "raw_modal_indexing", False):
+            return await self.insert_content_list(
+                content_list, file_path=file_name or file_path,
+                split_by_character=split_by_character,
+                split_by_character_only=split_by_character_only,
+                doc_id=doc_id, display_stats=display_stats,
+            )
+
         # Use provided doc_id or fall back to content-based doc_id
         if doc_id is None:
             doc_id = content_based_doc_id
+
+        if getattr(self.config, "raw_modal_indexing", False):
+            self._prepare_raw_modal_context(content_list, doc_id)
 
         # Step 2: Separate text and multimodal content
         text_content, multimodal_items = separate_content(content_list)
@@ -1725,6 +2052,11 @@ class ProcessorMixin:
             doc_id: Optional document ID, if not provided will be generated from content
             **kwargs: Additional parameters for parser (e.g., lang, device, start_page, end_page, formula, table, backend, source)
         """
+        if getattr(self.config, "raw_modal_indexing", False):
+            raise RuntimeError(
+                "Raw evidence indexing requires insert_content_list or process_document_complete "
+                "with chunks-only initialization"
+            )
         # Use full path or basename based on config
         file_name = self._get_file_reference(file_path)
         doc_pre_id = f"doc-pre-{file_name}"
@@ -1960,6 +2292,7 @@ class ProcessorMixin:
         """
         # Ensure LightRAG is initialized
         await self._ensure_lightrag_initialized()
+        self._require_raw_modal_graph_free()
 
         # Use config defaults if not provided
         if display_stats is None:
@@ -1971,7 +2304,14 @@ class ProcessorMixin:
 
         # Generate doc_id based on content if not provided
         if doc_id is None:
-            doc_id = self._generate_content_based_doc_id(content_list)
+            doc_id = (
+                self._generate_raw_source_doc_id(content_list, file_path)
+                if getattr(self.config, "raw_modal_indexing", False)
+                else self._generate_content_based_doc_id(content_list)
+            )
+
+        if getattr(self.config, "raw_modal_indexing", False):
+            self._prepare_raw_modal_context(content_list, doc_id)
 
         # Display content statistics if requested
         if display_stats:
@@ -2005,6 +2345,16 @@ class ProcessorMixin:
         telemetry = StageTelemetry(self.logger, "index")
         telemetry.emit("content_input", "ok", input_count=len(content_list),
                        modality_input_count=len(multimodal_items))
+
+        if getattr(self.config, "raw_modal_indexing", False):
+            with telemetry.stage("raw_source_insert", includes="chunking,storage,modality,status"):
+                await self._insert_raw_content_list(
+                    content_list, text_content, multimodal_items,
+                    self._get_file_reference(file_path), doc_id,
+                    split_by_character=split_by_character,
+                    split_by_character_only=split_by_character_only, telemetry=telemetry,
+                )
+            return
 
         # Step 2: Insert pure text content with all parameters
         if text_content.strip():

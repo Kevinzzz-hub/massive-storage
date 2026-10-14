@@ -39,6 +39,7 @@ import uuid
 import asyncio
 from typing import List, Dict, Optional
 from startup_config import load_startup_config, log_effective_lightrag
+from index_profiles import env_enabled, chunks_only_marker, validate_build_profile
 from openai import AsyncOpenAI
 import logging
 import logging.config
@@ -78,6 +79,7 @@ OLLAMA_REASONING_EFFORT = os.getenv("OLLAMA_REASONING_EFFORT", "none")
 max_concurrent_files = os.getenv("MAX_CONCURRENT_FILES", 1)
 workers = int(os.getenv("WORKERS", 2))
 doc_file_path = os.getenv("DOC_FILE_PATH", "/home/RAG-Anything/UniDoc-Bench/test_stucked_files")
+BUILD_EMBEDDING_METRICS = {"requests": 0, "texts": 0, "seconds": 0.0}
 
 def configure_logging():
     """Configure logging for the application"""
@@ -221,12 +223,18 @@ async def vllm_embedding_async(texts: List[str]) -> List[List[float]]:
     """
     from lightrag.llm.openai import openai_embed
 
-    embeddings = await openai_embed.func(
-        texts=texts,
-        model=LLM_EMBED_MODEL,
-        base_url=LLM_EMBED_BASE_URL,
-        api_key=LLM_EMBED_API_KEY,
-    )
+    BUILD_EMBEDDING_METRICS["requests"] += 1
+    BUILD_EMBEDDING_METRICS["texts"] += len(texts)
+    start = time.perf_counter()
+    try:
+        embeddings = await openai_embed.func(
+            texts=texts,
+            model=LLM_EMBED_MODEL,
+            base_url=LLM_EMBED_BASE_URL,
+            api_key=LLM_EMBED_API_KEY,
+        )
+    finally:
+        BUILD_EMBEDDING_METRICS["seconds"] += time.perf_counter() - start
     return embeddings
 
 
@@ -234,6 +242,12 @@ class VLLMRAGIntegration:
     """Integration class for vLLM with RAG-Anything."""
 
     def __init__(self):
+        self.raw_evidence = env_enabled("BUILD_RAW_EVIDENCE_ONLY")
+        self.chunks_only = self.raw_evidence or env_enabled("LIGHT_BUILD_CHUNKS_ONLY")
+        self.raw_bulk_insert = env_enabled("BUILD_RAW_BULK_INSERT")
+        if self.raw_bulk_insert and not self.raw_evidence:
+            raise RuntimeError("Raw bulk insertion requires BUILD_RAW_EVIDENCE_ONLY=1")
+        self.generation_calls = 0
         # vLLM configuration using standard LLM_BINDING variables
         self.base_url = os.getenv("VLLM_BINDING_HOST", "http://10.246.98.82:22000/v1")
         self.api_key = os.getenv("VLLM_BINDING_API_KEY", "token-abc123")
@@ -254,23 +268,17 @@ class VLLMRAGIntegration:
             enable_image_processing=True,
             enable_table_processing=True,
             enable_equation_processing=True,
+            raw_modal_indexing=self.raw_evidence,
             max_concurrent_files=max_concurrent_files,
         )
         print(f"📁 Using working_dir: {self.config.working_dir}")
-        self.chunks_only = os.getenv("LIGHT_BUILD_CHUNKS_ONLY", "0") == "1"
         self.light_marker = Path(self.config.working_dir) / "chunks_only_index.json"
-        if self.chunks_only:
-            storage = Path(self.config.working_dir)
-            if storage.exists() and any(storage.iterdir()) and not self.light_marker.exists():
-                raise RuntimeError(
-                    "Chunks-only build requires a fresh storage directory or its own marked index"
-                )
-        elif self.light_marker.exists():
-            raise RuntimeError(
-                "Storage is a chunks-only index; set LIGHT_BUILD_CHUNKS_ONLY=1 for further insertion"
-            )
+        validate_build_profile(
+            self.config.working_dir, chunks_only=self.chunks_only,
+            raw_modal=self.raw_evidence,
+        )
 
-        self.compact_graph = os.getenv("BUILD_COMPACT_GRAPH_DESCRIPTIONS", "0") == "1"
+        self.compact_graph = env_enabled("BUILD_COMPACT_GRAPH_DESCRIPTIONS")
         self.compact_marker = Path(self.config.working_dir) / "compact_graph_extraction.json"
         if self.compact_graph and self.chunks_only:
             raise RuntimeError("Compact graph and chunks-only build profiles are mutually exclusive")
@@ -341,6 +349,10 @@ class VLLMRAGIntegration:
         print("Initializing RAG-Anything with vLLM...")
 
         try:
+            async def forbid_build_generation(*args, **kwargs):
+                self.generation_calls += 1
+                raise RuntimeError("Raw-evidence build must not call an LLM or vision model")
+
             compact_profile = (
                 activate_compact_graph_extraction() if self.compact_graph else None
             )
@@ -350,12 +362,13 @@ class VLLMRAGIntegration:
                     raise RuntimeError("Compact graph storage marker does not match this profile")
             self.rag = RAGAnything(
                 config=self.config,
-                llm_model_func=llm_model_func,
-                vision_model_func=vision_model_func,
+                llm_model_func=forbid_build_generation if self.raw_evidence else llm_model_func,
+                vision_model_func=forbid_build_generation if self.raw_evidence else vision_model_func,
                 embedding_func=self.embedding_func_factory(),
                 lightrag_kwargs={
                     "llm_model_max_async": int(os.getenv("BUILD_LLM_MAX_ASYNC", os.getenv("MAX_ASYNC", "4"))),
-                    "embedding_batch_num": int(os.getenv("BUILD_EMBEDDING_BATCH_NUM", os.getenv("EMBEDDING_BATCH_NUM", "10"))),
+                    "embedding_batch_num": int(os.getenv("BUILD_EMBEDDING_BATCH_NUM", os.getenv("EMBEDDING_BATCH_NUM", "32" if self.raw_evidence else "10"))),
+                    "embedding_func_max_async": int(os.getenv("BUILD_EMBEDDING_MAX_ASYNC", os.getenv("EMBEDDING_FUNC_MAX_ASYNC", "8"))),
                 },
             )
 
@@ -387,10 +400,12 @@ class VLLMRAGIntegration:
                 self.rag._chunks_only_index = True
                 self.light_marker.parent.mkdir(parents=True, exist_ok=True)
                 self.light_marker.write_text(
-                    json.dumps({"schema": 1, "mode": "chunks_only", "query_mode": "naive"}),
+                    json.dumps(chunks_only_marker(raw_modal=self.raw_evidence)),
                     encoding="utf-8",
                 )
                 print("🧩 Chunks-only index enabled; graph extraction skipped, use QUERY_MODE=naive")
+                if self.raw_evidence:
+                    print("⚡ Raw-evidence build enabled; all LLM/VLM generation is forbidden")
             if compact_profile is not None:
                 self.compact_marker.parent.mkdir(parents=True, exist_ok=True)
                 self.compact_marker.write_text(
@@ -406,6 +421,32 @@ class VLLMRAGIntegration:
             print(f"❌ RAG initialization failed: {str(e)}")
             return False
 
+    async def _insert_raw_bulk(self, json_files, processed_file_set):
+        """Build the same raw evidence with one native cross-document upsert."""
+        prepared = []
+        skipped = 0
+        try:
+            for number, json_file in enumerate(json_files, 1):
+                file_ref = json_file.stem.replace("_content_list", "") + ".pdf"
+                if file_ref in processed_file_set:
+                    skipped += 1
+                    continue
+                content_list = json.loads(json_file.read_text(encoding="utf-8"))
+                document = await self.rag._prepare_raw_bulk_document(content_list, file_ref)
+                prepared.append(document)
+                print(f"🧩 Prepared [{number}/{len(json_files)}] {file_ref}: {len(document['chunks'])} chunks")
+            committed = await self.rag._commit_raw_bulk_documents(prepared)
+            result = {
+                "total": len(json_files), "success": committed["success"],
+                "skipped": skipped + committed["skipped"], "failed": committed["failed"],
+            }
+            print(f"🧩 Raw bulk summary: {result}")
+            return result
+        except Exception as exc:
+            print(f"❌ Raw bulk build incomplete: {exc}")
+            return {"total": len(json_files), "success": 0,
+                    "skipped": skipped, "failed": len(json_files) - skipped}
+
     async def insert_content_list_debug_v1(self, path):
         if not self.rag:
             print("❌ RAG not initialized")
@@ -418,7 +459,19 @@ class VLLMRAGIntegration:
                 print(f"⚠️ No *_content_list.json files found under: {path}")
                 return {"total": 0, "success": 0, "skipped": 0, "failed": 0}
 
+            if self.raw_evidence:
+                source_names = Counter(json_file.stem for json_file in json_files)
+                duplicate_names = sorted(name for name, count in source_names.items() if count > 1)
+                if duplicate_names:
+                    raise ValueError(
+                        "Raw source filenames must be unique across input directories: "
+                        + ", ".join(duplicate_names)
+                    )
+
             processed_file_set = self._build_processed_file_set()
+
+            if self.raw_bulk_insert:
+                return await self._insert_raw_bulk(json_files, processed_file_set)
 
             total_files = len(json_files)
             success_count = 0
@@ -469,8 +522,11 @@ class VLLMRAGIntegration:
                         print(f"   - {t:<12}: {c}")
 
                     doc_id = (
-                        self.rag._generate_content_based_doc_id(content_list)
-                        if self.chunks_only else None
+                        self.rag._generate_raw_source_doc_id(content_list, pdf_file_name)
+                        if self.raw_evidence else (
+                            self.rag._generate_content_based_doc_id(content_list)
+                            if self.chunks_only else None
+                        )
                     )
                     await self.rag.insert_content_list(
                         content_list=content_list,
@@ -488,6 +544,11 @@ class VLLMRAGIntegration:
                             chunk = await self.rag.lightrag.text_chunks.get_by_id(chunk_id)
                             if not chunk:
                                 raise RuntimeError(f"Chunks-only insertion missing text chunk {chunk_id}")
+                            if self.raw_evidence and (
+                                chunk.get("file_path") != pdf_file_name or
+                                chunk.get("full_doc_id") != doc_id
+                            ):
+                                raise RuntimeError(f"Raw chunk source mismatch: {chunk_id}")
                             chunks.append(chunk)
                         _, modal_items = separate_content(content_list)
                         modal_chunks = sum(bool(chunk.get("is_multimodal")) for chunk in chunks)
@@ -580,6 +641,9 @@ async def main():
             "timing was not updated."
         )
         return False
+    if integration.raw_evidence and integration.generation_calls:
+        print("❌ Raw build attempted model generation; timing was not updated.")
+        return False
 
     cache_start = time.perf_counter()
     integration.rag._structured_evidence_index = None
@@ -598,6 +662,22 @@ async def main():
 
     # Calculate and save build time
     build_time = time.time() - build_start_time
+    build_metrics = {
+        "schema": 1,
+        "profile": "raw_evidence" if integration.raw_evidence else ("chunks_only" if integration.chunks_only else "full_graph"),
+        "build_seconds": build_time,
+        "generation_calls": integration.generation_calls if integration.raw_evidence else None,
+        "raw_bulk_insert": integration.raw_bulk_insert,
+        "embedding": dict(BUILD_EMBEDDING_METRICS),
+        "embedding_seconds_kind": "sum_of_request_durations_not_wall_time",
+        "documents": build_summary,
+        "structured_candidates": len(evidence_index["candidates"]),
+        "raw_text_candidates": len(evidence_index["text_candidates"]),
+        "source_images": len(evidence_index.get("image_gallery", [])),
+    }
+    (Path(integration.config.working_dir) / "build_metrics.json").write_text(
+        json.dumps(build_metrics, indent=2), encoding="utf-8",
+    )
 
     # Ensure results directory exists
     os.makedirs(BENCHMARK_RESULTS_DIR, exist_ok=True)

@@ -78,7 +78,7 @@ def _flatten_table_html(table_body: str) -> str:
 
 
 _STRUCTURED_EVIDENCE_END_MARKER = "End of additional structured source evidence."
-_STRUCTURED_EVIDENCE_CACHE_VERSION = 1
+_STRUCTURED_EVIDENCE_CACHE_VERSION = 2
 _STRUCTURED_EVIDENCE_CACHE_FILENAME = "structured_evidence_index_v1.json.gz"
 
 _DENSE_FIGURE_QUERY_PATTERN = re.compile(
@@ -1331,6 +1331,8 @@ class QueryMixin:
             kwargs.pop("structured_single_image", True)
         )
         max_vlm_images = int(kwargs.pop("max_vlm_images", 0))
+        raw_image_gallery = self._raw_image_gallery_enabled()
+        self._current_retrieved_sources = []
         early_structured_single_image = bool(
             kwargs.pop(
                 "early_structured_single_image",
@@ -1361,7 +1363,7 @@ class QueryMixin:
 
         use_single_structured_image = False
         early_processed_image = None
-        if structured_single_image and early_structured_single_image:
+        if structured_single_image and early_structured_single_image and not raw_image_gallery:
             with telemetry.stage("structured_supplement"):
                 raw_prompt, use_single_structured_image = (
                     self._augment_prompt_with_structured_evidence(
@@ -1401,7 +1403,15 @@ class QueryMixin:
             # select the single-image answer path.
             query_param = QueryParam(mode=mode, only_need_prompt=True, **kwargs)
             with telemetry.stage("retrieval", includes="rerank"):
-                raw_prompt = await self.lightrag.aquery(query, param=query_param)
+                if raw_image_gallery and hasattr(self.lightrag, "aquery_llm"):
+                    # The public API returns the prompt and its actual chunk sources
+                    # in one retrieval. Citation reference IDs never identify a source.
+                    retrieval = await self.lightrag.aquery_llm(query, param=query_param)
+                    raw_prompt = retrieval.get("llm_response", {}).get("content", "")
+                    chunks = retrieval.get("data", {}).get("chunks", [])
+                    self._current_retrieved_sources = await self._raw_retrieved_sources(chunks)
+                else:
+                    raw_prompt = await self.lightrag.aquery(query, param=query_param)
 
             self.logger.debug("Retrieved raw prompt from LightRAG")
 
@@ -1423,6 +1433,7 @@ class QueryMixin:
                         query,
                         top_k=structured_evidence_top_k,
                         max_chars=structured_evidence_max_chars,
+                        raw_gallery_max_images=max_vlm_images,
                     )
                 )
         matrix_axis_answer = getattr(self, "_current_matrix_axis_answer", "")
@@ -1556,6 +1567,124 @@ class QueryMixin:
         self.logger.info("VLM enhanced query completed")
         return result
 
+    def _raw_image_gallery_enabled(self) -> bool:
+        """Use source galleries for an explicit raw profile or its index marker."""
+
+        enabled = ("1", "true", "yes", "on")
+        if any(os.getenv(name, "false").lower() in enabled for name in (
+            "BUILD_RAW_EVIDENCE_ONLY", "QUERY_RAW_IMAGE_GALLERY"
+        )) or bool(getattr(getattr(self, "config", None), "raw_modal_indexing", False)):
+            return True
+        working_dir = str(getattr(getattr(self, "config", None), "working_dir", "") or "")
+        if not working_dir:
+            return False
+        try:
+            marker = json.loads((Path(working_dir) / "chunks_only_index.json").read_text(encoding="utf-8"))
+            return (marker.get("schema") == 1 and marker.get("mode") == "chunks_only"
+                    and marker.get("query_mode") == "naive"
+                    and marker.get("modal_description_mode") == "raw")
+        except (OSError, ValueError, TypeError, AttributeError):
+            return False
+
+    async def _raw_retrieved_sources(self, chunks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Recover source metadata from actual public retrieval chunk results."""
+
+        rows = [dict(chunk) for chunk in chunks if isinstance(chunk, dict)]
+        chunk_ids = [row["chunk_id"] for row in rows if row.get("chunk_id")]
+        storage = getattr(getattr(self, "lightrag", None), "text_chunks", None)
+        if chunk_ids and storage is not None and hasattr(storage, "get_by_ids"):
+            stored_rows = await storage.get_by_ids(chunk_ids)
+            metadata = {chunk_id: row for chunk_id, row in zip(chunk_ids, stored_rows) if isinstance(row, dict)}
+            rows = [{**metadata.get(row.get("chunk_id"), {}), **row} for row in rows]
+        return [{**row, "file_ref": str(row.get("file_path", "")).replace("\\", "/").rsplit("/", 1)[-1]}
+                for row in rows if row.get("file_path")]
+
+    def _select_raw_image_gallery(
+        self, prompt: str, ranked_text: List[Dict[str, Any]], *, max_images: int = 0,
+    ) -> tuple[List[Dict[str, Any]], set[str]]:
+        """Expand only real retrieved source documents, nearest source pages first."""
+
+        index = self._load_structured_evidence_index()
+        gallery = index.get("image_gallery", [])
+        sources = list(getattr(self, "_current_retrieved_sources", []))
+        known_documents = {row["file_ref"] for key in ("image_gallery", "source_pages", "text_candidates", "candidates")
+                           for row in index.get(key, [])}
+        actual_documents = {str(row.get("file_ref", "")) for row in sources} & known_documents
+        # Exact retrieved asset paths also work with older retrieval APIs. A bare
+        # filename or citation/reference number in the prompt never anchors a file.
+        retrieved_paths = {str(Path(match.strip()).resolve()) for match in re.findall(
+            r"Image Path:\s*([^\r\n]*?\.(?:jpg|jpeg|png|gif|bmp|webp|tiff|tif))",
+            prompt, flags=re.IGNORECASE,
+        )}
+        direct = set()
+        path_matches = {path: [] for path in retrieved_paths}
+        have_actual_sources = bool(sources)
+        # Resolving asset paths can cross a mounted filesystem. No asset-path
+        # anchors need matching when retrieval returned text alone, and real
+        # chunk sources restrict matching to those documents before any I/O.
+        for row in gallery if retrieved_paths else ():
+            if have_actual_sources and row["file_ref"] not in actual_documents:
+                continue
+            paths = {str(Path(str(row[field])).resolve()) for field in ("image_path", "resolved_image_path") if row.get(field)}
+            for path in paths & retrieved_paths:
+                path_matches[path].append((row, paths))
+        for matches in path_matches.values():
+            if have_actual_sources:
+                # A shared asset never widens the actual chunk source set.
+                matches = [(row, paths) for row, paths in matches if row["file_ref"] in actual_documents]
+            elif len({row["file_ref"] for row, _ in matches}) != 1:
+                # Older prompt-only APIs cannot disambiguate a shared image path.
+                continue
+            for row, paths in matches:
+                sources.append(row)
+                direct.update(paths)
+        documents = {str(row.get("file_ref", "")) for row in sources} & known_documents
+        if not documents:
+            return [], set()
+
+        cap = max(0, min(16, int(os.getenv("QUERY_RAW_GALLERY_MAX_IMAGES", "4"))))
+        if max_images > 0:
+            cap = min(cap, max_images)
+        if not cap:
+            return [], documents
+        pages: Dict[str, List[int]] = {}
+        for row in sources:
+            page = row.get("page_idx")
+            if row.get("file_ref") in documents and isinstance(page, int) and page >= 0:
+                pages.setdefault(row["file_ref"], []).append(page)
+        text_pages: Dict[str, List[int]] = {}
+        min_score = float(os.getenv("QUERY_RAW_TEXT_MIN_SCORE", "10"))
+        for row in ranked_text:
+            if row.get("file_ref") in documents and row.get("score", 0) >= min_score:
+                text_pages.setdefault(row["file_ref"], []).append(row["page_idx"])
+        source_order = list(dict.fromkeys(str(row.get("file_ref", "")) for row in sources if row.get("file_ref") in documents))
+        options = []
+        for position, row in enumerate(gallery):
+            file_ref = row["file_ref"]
+            if file_ref not in documents:
+                continue
+            image_path = str(row.get("resolved_image_path") or row.get("image_path") or "")
+            if not image_path or not Path(image_path).is_file():
+                continue
+            canonical = str(Path(image_path).resolve())
+            page = row["page_idx"]
+            actual_pages = pages.get(file_ref, [])
+            lexical_pages = text_pages.get(file_ref, [])
+            anchors = actual_pages or lexical_pages
+            priority = (0 if canonical in direct else 1 if page in actual_pages
+                        else 2 if page in lexical_pages else 3)
+            distance = min((abs(page - anchor) for anchor in anchors), default=0)
+            options.append(((priority, distance, source_order.index(file_ref), position), canonical, row))
+        selected, seen = [], set()
+        for _, canonical, row in sorted(options, key=lambda item: item[0]):
+            if canonical in seen:
+                continue
+            seen.add(canonical)
+            selected.append({**row, "score": 8.0, "selection_reason": "raw_source_gallery_image"})
+            if len(selected) >= cap:
+                break
+        return selected, documents
+
     def _load_structured_evidence_index(self) -> Dict[str, Any]:
         """Load parsed table/image evidence once for query-time lexical recovery."""
 
@@ -1572,6 +1701,8 @@ class QueryMixin:
         text_candidates = []
         text_document_frequency = Counter()
         text_total_length = 0
+        image_gallery = []
+        source_pages = []
 
         if not parser_output_dir.is_dir():
             self.logger.warning(
@@ -1585,6 +1716,8 @@ class QueryMixin:
                 "text_candidates": [],
                 "text_document_frequency": text_document_frequency,
                 "text_average_length": 1.0,
+                "image_gallery": [],
+                "source_pages": [],
             }
             self._structured_evidence_index = cached_index
             return cached_index
@@ -1619,6 +1752,13 @@ class QueryMixin:
                 continue
 
             file_ref = content_file.name.replace("_content_list.json", ".pdf")
+            pages: Dict[int, List[int]] = {}
+            for item_index, item in enumerate(content_list):
+                if isinstance(item, dict):
+                    pages.setdefault(item.get("page_idx", 0), []).append(item_index)
+            source_pages.extend({"file_ref": file_ref, "page_idx": page,
+                                 "item_indices": item_indices, "content_file": str(content_file)}
+                                for page, item_indices in pages.items())
             page_texts: Dict[int, List[str]] = {}
             for item in content_list:
                 if isinstance(item, dict) and item.get("type") == "text":
@@ -1656,8 +1796,8 @@ class QueryMixin:
                 caption_list = (
                     item.get("table_caption", [])
                     if content_type == "table"
-                    else item.get("image_caption", [])
-                )
+                    else item.get("image_caption", item.get("img_caption", []))
+                ) or []
                 if isinstance(caption_list, str):
                     caption_list = [caption_list]
                 caption = " ".join(str(value) for value in caption_list if value)
@@ -1718,17 +1858,11 @@ class QueryMixin:
                     part for part in (caption, *nearby_text, core_text) if part
                 )
                 tokens = _structured_search_tokens(searchable_text)
-                if not tokens:
-                    continue
-
                 token_counts = Counter(tokens)
                 core_token_counts = Counter(
                     _structured_search_tokens(f"{caption} {core_text}")
                 )
-                document_frequency.update(token_counts.keys())
-                total_length += len(tokens)
-                candidates.append(
-                    {
+                candidate = {
                         "file_ref": file_ref,
                         "page_idx": page_idx,
                         "content_type": content_type,
@@ -1745,8 +1879,18 @@ class QueryMixin:
                         "token_counts": token_counts,
                         "core_token_counts": core_token_counts,
                         "token_length": len(tokens),
+                        "item_index": index,
+                        "bbox": item.get("bbox"),
+                        "content_file": str(content_file),
                     }
-                )
+                if content_type == "image" or (content_type == "table" and candidate["image_path"]):
+                    # Registration is independent of caption/OCR quality and asset
+                    # availability; query-time selection checks whether it exists.
+                    image_gallery.append(candidate)
+                if tokens:
+                    document_frequency.update(token_counts.keys())
+                    total_length += len(tokens)
+                    candidates.append(candidate)
 
         cached_index = {
             "candidates": candidates,
@@ -1756,6 +1900,8 @@ class QueryMixin:
             "text_document_frequency": text_document_frequency,
             "text_average_length": text_total_length
             / max(1, len(text_candidates)),
+            "image_gallery": image_gallery,
+            "source_pages": source_pages,
         }
         self._structured_evidence_index = cached_index
         self._save_persistent_structured_evidence_index(
@@ -1808,6 +1954,8 @@ class QueryMixin:
         try:
             with gzip.open(cache_path, "rt", encoding="utf-8") as cache_file:
                 payload = json.load(cache_file)
+            if not isinstance(payload, dict):
+                return None
             if payload.get("version") != _STRUCTURED_EVIDENCE_CACHE_VERSION:
                 return None
             if payload.get("parser_output_dir") != str(
@@ -1818,6 +1966,8 @@ class QueryMixin:
                 "storage_signature"
             ) != self._structured_evidence_storage_signature():
                 return None
+            if payload.get("parser_signature") != self._structured_evidence_parser_signature(parser_output_dir):
+                return None
             index = payload.get("index")
             if not isinstance(index, dict):
                 return None
@@ -1826,6 +1976,8 @@ class QueryMixin:
                 "document_frequency": dict,
                 "text_candidates": list,
                 "text_document_frequency": dict,
+                "image_gallery": list,
+                "source_pages": list,
             }
             if any(
                 not isinstance(index.get(key), expected_type)
@@ -1840,6 +1992,19 @@ class QueryMixin:
                 exc,
             )
             return None
+
+    def _structured_evidence_parser_signature(self, parser_output_dir: Path) -> str:
+        """Invalidate stale source/path associations when parsed inputs change."""
+
+        digest = hashlib.sha256()
+        for content_file in sorted(parser_output_dir.rglob("*_content_list.json")):
+            try:
+                stat = content_file.stat()
+            except OSError:
+                continue
+            record = [str(content_file.relative_to(parser_output_dir)), stat.st_size, stat.st_mtime_ns]
+            digest.update(json.dumps(record, ensure_ascii=False).encode("utf-8"))
+        return digest.hexdigest()
 
     def _save_persistent_structured_evidence_index(
         self, parser_output_dir: Path, index: Dict[str, Any]
@@ -1856,6 +2021,7 @@ class QueryMixin:
             "version": _STRUCTURED_EVIDENCE_CACHE_VERSION,
             "parser_output_dir": str(parser_output_dir.resolve()),
             "storage_signature": self._structured_evidence_storage_signature(),
+            "parser_signature": self._structured_evidence_parser_signature(parser_output_dir),
             "index": index,
         }
         try:
@@ -2111,6 +2277,7 @@ class QueryMixin:
     def _augment_prompt_with_structured_evidence(
         self, prompt: str, query: str, top_k: int = 3, max_chars: int = 9000,
         independent_single_image_only: bool = False,
+        raw_gallery_max_images: int = 0,
     ) -> tuple[str, bool]:
         """Prepend raw structured evidence and identify safe single-image cases."""
 
@@ -2121,7 +2288,8 @@ class QueryMixin:
         self._current_dense_image_paths = set()
         self._current_rating_glyph_matrix = ""
         self._current_single_image_path = ""
-        scoped_visuals = os.getenv("QUERY_SCOPE_VISUAL_EVIDENCE", "false").lower() in (
+        raw_gallery = self._raw_image_gallery_enabled()
+        scoped_visuals = not raw_gallery and os.getenv("QUERY_SCOPE_VISUAL_EVIDENCE", "false").lower() in (
             "1", "true", "yes", "on"
         )
         self._current_selected_image_paths = None
@@ -2140,7 +2308,29 @@ class QueryMixin:
         original_ranked_text_candidates = list(ranked_text_candidates)
         source_anchor = ""
         confident_source = False
-        expand_visuals = os.getenv("QUERY_EXPAND_VISUAL_EVIDENCE", "false").lower() in (
+        if raw_gallery:
+            gallery_candidates, source_documents = self._select_raw_image_gallery(
+                prompt, ranked_text_candidates, max_images=raw_gallery_max_images,
+            )
+            # Caption ranking can recover table rows inside the actual source;
+            # images come exclusively from the bounded source gallery.
+            gallery_keys = {(item["file_ref"], item["page_idx"], item.get("item_index")) for item in gallery_candidates}
+            ranked_candidates = gallery_candidates + [
+                {**candidate, "image_path": "", "resolved_image_path": ""}
+                for candidate in ranked_candidates
+                if candidate.get("file_ref") in source_documents and candidate.get("content_type") != "image"
+                and (candidate["file_ref"], candidate["page_idx"], candidate.get("item_index")) not in gallery_keys
+            ]
+            ranked_text_candidates = [candidate for candidate in ranked_text_candidates
+                                      if candidate.get("file_ref") in source_documents]
+            original_ranked_text_candidates = list(ranked_text_candidates)
+            self._current_selected_image_paths = set()
+            self._current_evidence_selection = {
+                "strategy": "raw_retrieved_source_gallery", "source_documents": sorted(source_documents),
+                "candidates": [{key: item.get(key) for key in ("file_ref", "page_idx", "item_index", "selection_reason")}
+                               for item in gallery_candidates],
+            }
+        expand_visuals = not raw_gallery and os.getenv("QUERY_EXPAND_VISUAL_EVIDENCE", "false").lower() in (
             "1", "true", "yes", "on"
         )
         if expand_visuals and not scoped_visuals:
@@ -2334,13 +2524,16 @@ class QueryMixin:
                 f"Source: {candidate['file_ref']}, page {candidate['page_idx'] + 1}",
             ]
             if candidate["caption"]:
-                details.append(f"Caption: {candidate['caption']}")
+                caption = candidate["caption"][:512] if raw_gallery else candidate["caption"]
+                details.append(f"Caption: {caption}")
             if candidate["image_path"]:
                 prompt_image_path = (
                     candidate.get("resolved_image_path")
                     or candidate["image_path"]
                 )
                 details.append(f"Image Path: {prompt_image_path}")
+                if raw_gallery and len("\n".join(details)) > min(3000, remaining_chars):
+                    continue
                 rating_matrix = _extract_rating_glyph_matrix(
                     candidate.get("resolved_image_path") or candidate["image_path"],
                     query,
@@ -2397,6 +2590,12 @@ class QueryMixin:
 
         if not included_candidates and not included_text_candidates:
             return prompt, False
+
+        if raw_gallery:
+            self._current_selected_image_paths = {
+                str(Path(item.get("resolved_image_path") or item["image_path"]).resolve())
+                for item in included_candidates if item.get("image_path")
+            }
 
         if scoped_visuals:
             remaining_chars += reserved_page_chars
@@ -2616,6 +2815,10 @@ class QueryMixin:
                 )
             )
         )
+        if raw_gallery:
+            # Gallery expansion establishes source membership, not enough visual
+            # confidence to discard other retrieved chunks via the single route.
+            use_single_image = False
         if expand_visuals and len([c for c in included_candidates if c.get("image_path")]) > 1:
             use_single_image = False
         if scoped_visuals and (
@@ -2893,6 +3096,11 @@ class QueryMixin:
         Returns:
             tuple: (processed prompt, image count)
         """
+        raw_gallery = self._raw_image_gallery_enabled()
+        if raw_gallery and max_images <= 0:
+            max_images = max(0, min(16, int(os.getenv("QUERY_RAW_GALLERY_MAX_IMAGES", "4"))))
+            if max_images == 0:
+                self._current_selected_image_paths = set()
         if os.getenv("QUERY_RESTORE_RETRIEVED_IMAGE_PATHS", "false").lower() in (
             "1", "true", "yes", "on"
         ):
@@ -2961,6 +3169,8 @@ class QueryMixin:
 
             if not is_valid:
                 self.logger.warning(f"Image validation failed for: {image_path}")
+                if raw_gallery:
+                    return match.group(0) + "\n[Retrieved path only: image asset is unavailable or invalid; this image is not supplied.]"
                 return match.group(0)  # Keep original if validation fails
 
             selected_paths = getattr(self, "_current_selected_image_paths", None)
@@ -2969,7 +3179,7 @@ class QueryMixin:
             if image_path in seen_image_paths:
                 return match.group(0)
             if max_images > 0 and source_images_processed >= max_images:
-                if os.getenv("QUERY_SCOPE_VISUAL_EVIDENCE", "false").lower() in ("1", "true", "yes", "on"):
+                if raw_gallery or os.getenv("QUERY_SCOPE_VISUAL_EVIDENCE", "false").lower() in ("1", "true", "yes", "on"):
                     return match.group(0) + "\n[Retrieved path only: image limit reached; this image is not supplied.]"
                 return match.group(0)
 
@@ -3147,7 +3357,7 @@ class QueryMixin:
             + rating_matrix_instruction
         )
 
-        if os.getenv("QUERY_SCOPE_VISUAL_EVIDENCE", "false").lower() in ("1", "true", "yes", "on"):
+        if self._raw_image_gallery_enabled() or os.getenv("QUERY_SCOPE_VISUAL_EVIDENCE", "false").lower() in ("1", "true", "yes", "on"):
             base_system_prompt += (
                 " Figure numbers apply only within their source document. Match each "
                 "requested item to its source title, page and caption. A retrieved path "
