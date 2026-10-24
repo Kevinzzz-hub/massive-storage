@@ -6,27 +6,33 @@
   "rows": [
     {
       "sample_id": "confirm_crm_0222_491b3fcb",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly states that HB scores and Individual-Level Logit scores fall nearly on the 45-degree line, indicating strong correlation, matching the ground truth."
     },
     {
       "sample_id": "confirm_commerce_manufacturing_0055_2cfbcf7d",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly states that net earnings excluding non-cash adjustments decreased from $6,850 thousand to $2,447 thousand, matching the ground truth."
     },
     {
       "sample_id": "confirm_education_0017_3e7dd1a0",
-      "score": 0
+      "score": 0,
+      "reason": "The ground truth states both groups are centered around zero with no significant difference, but the prediction claims the error group was considerably more positive than the accurate group, directly contradicting the ground truth."
     },
     {
       "sample_id": "confirm_education_0193_fef43c92",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly identifies that the sinusoidally-forced oscillator has symmetric pairs of coexisting limit cycles while the van der Pol oscillator has a single limit cycle acting as a global attractor, matching the ground truth."
     },
     {
       "sample_id": "confirm_finance_0056_e5a10f15",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly states the net book value increased from HK$61,727,000 to HK$87,441,000, matching the ground truth exactly."
     },
     {
       "sample_id": "confirm_construction_0021_838b8aa7",
-      "score": 0
+      "score": 0,
+      "reason": "The ground truth states sales has the highest frequency of very unsatisfactory ratings, followed by administrators, others, and professionals. The prediction claims Others and Professionals contribute the largest segments, contradicting the ground truth."
     }
   ],
   "judge_model": "qwen3.8-max-0902",
@@ -36,6 +42,5 @@
   "grading_only_no_generation": true,
   "cloud_call_ids": [
     "call_0237"
-  ],
-  "score_reasons_omitted_for_submission": true
+  ]
 }

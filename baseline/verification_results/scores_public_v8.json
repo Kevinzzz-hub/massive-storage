@@ -6,123 +6,153 @@
   "rows": [
     {
       "sample_id": "finance_image_only_0200",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly states the BDC rate increased from 161.6 NGN/USD in Q1-12 to 167.9 NGN/USD in Q4-13, matching the ground truth exactly."
     },
     {
       "sample_id": "construction_table_required_0061",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly lists all misclassification rates: S-DH→TH=6, S-DH→MFH=3, TH→S-DH=6, TH→MFH=4, MFH→S-DH=1, MFH→TH=4, matching the ground truth."
     },
     {
       "sample_id": "education_image_only_0120",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction provides all z-scores correctly for each model and class, matching the ground truth values exactly (0.65; 0.35/0.76; 0.30/0.38/0.75; 0.29/0.36/0.75/0.47)."
     },
     {
       "sample_id": "finance_text_only_0236",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly explains that silicon filament formation creates a low-resistance state (value 1) and its absence creates a high-resistance state (value 0), with voltage controlling the process, matching the ground truth."
     },
     {
       "sample_id": "construction_text_only_0079",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction covers all key drivers (earthquake safety, natural disasters, export to Japan) and main uses (multi-family housing, I-joists), consistent with the ground truth."
     },
     {
       "sample_id": "finance_table_required_0225",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction lists all η2 values in the correct order: 9.669 (8.757, 10.665) for ω2, and 4.434, 3.827, 14.412, 5.720 with their confidence intervals for β2, matching the ground truth."
     },
     {
       "sample_id": "crm_image_only_0085",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly identifies water flowing from the Container Shrubs area toward the wetlands/water purification section, matching the ground truth's description of the flow direction."
     },
     {
       "sample_id": "education_image_plus_text_as_answer_0131",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly identifies the stages as Plan, Action, Observe, Reflect, and Revise Plan, which is semantically equivalent to the ground truth."
     },
     {
       "sample_id": "energy_image_plus_text_as_answer_0175",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly states the nanometer-scale dimensions as 30 nm, 40 nm, and 50 nm from the silicon surface outward, which are the exact dimensions asked for in the question."
     },
     {
       "sample_id": "construction_image_only_0046",
-      "score": 1
+      "score": 1,
+      "reason": "The prediction correctly states flexibility ratings (RC=Fair, SRC=Good, S=Excellent, CFT=Excellent) and fire resistance ratings (RC=Excellent, SRC=Excellent, S=Fair, CFT=Good), matching the ground truth."
     },
     {
       "sample_id": "education_table_required_0147",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly identifies dense flint glass with disparity of 0.0491 vs crown glass with 0.0170, matching the ground truth."
     },
     {
       "sample_id": "energy_image_only_0166",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly lists 500 kV, 220 kV, and 110 kV as the voltage dataset categories, matching the ground truth."
     },
     {
       "sample_id": "healthcare_image_plus_text_as_answer_0254",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly states Species A has lower fluidity than Species C, with variances narrowing as genome count increases, consistent with the ground truth."
     },
     {
       "sample_id": "construction_image_only_0047",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction identifies snow blower/loader and dump truck/snow-plow truck, which matches the ground truth's description of snowplow truck, snow blower, and dump truck."
     },
     {
       "sample_id": "energy_text_only_0195",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly states 1062 TWh, matching the ground truth exactly."
     },
     {
       "sample_id": "education_table_required_0148",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly identifies ft²/s as the unit for kinematic viscosity in the English system, matching the ground truth."
     },
     {
       "sample_id": "healthcare_table_required_0266",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly states ≥2 weeks prior to conditioning chemotherapy (pre-HSCT) and >3 months post-HSCT, matching the ground truth's timing guidance."
     },
     {
       "sample_id": "crm_image_only_0088",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly states 93% automation success rate and 150 customers, matching the ground truth."
     },
     {
       "sample_id": "legal_text_only_0313",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly identifies that asbestos removal and demolition of the building was taking place at 400 NH RT 45, matching the ground truth."
     },
     {
       "sample_id": "crm_table_required_0105",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly states that a blinking FAULT light indicates a system fault that must be acknowledged, matching the ground truth."
     },
     {
       "sample_id": "finance_image_plus_text_as_answer_0210",
-      "score": 1
+      "score": 1,
+      "reason": "All soft caps and min/max contribution limits match the ground truth exactly for all three tokens."
     },
     {
       "sample_id": "healthcare_image_plus_text_as_answer_0253",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction provides values consistent with ground truth (~9, ~6, ~6, ~7 ng/mL) and correctly notes significant reduction in treatment groups."
     },
     {
       "sample_id": "legal_image_plus_text_as_answer_0294",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly describes high spike showing clearer signals and low spike showing cocaine/heroin mappable while THC has no image, consistent with ground truth."
     },
     {
       "sample_id": "legal_image_only_0288",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly identifies 'no smoke detection' and 'no fire detection system' as the weaknesses connected to absence of fire detection mechanisms."
     },
     {
       "sample_id": "commerce_manufacturing_image_plus_text_as_answer_0018",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly describes the VAP rate decreasing from around 4-5 to near 0 over the period, consistent with ground truth."
     },
     {
       "sample_id": "crm_text_only_0118",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly states affinity has a stronger and more positively sloped correlation with tweet similarity than ASP distance, matching the ground truth."
     },
     {
       "sample_id": "energy_table_required_0186",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction exactly matches ground truth: decrease from €(38,811,449) to €(40,846,516), a decline of €2,035,067."
     },
     {
       "sample_id": "healthcare_text_only_0273",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction correctly states maximum deflection reduced from 4.6 Å to 3.7 Å due to quantum Maxwell stress, matching ground truth exactly."
     },
     {
       "sample_id": "commerce_manufacturing_text_only_0037",
-      "score": 1
+      "score": 1,
+      "reason": "Prediction lists all four key steps matching ground truth: selecting a product family, drawing current-state map, drawing future-state map, and planning/implementing the action plan."
     },
     {
       "sample_id": "commerce_manufacturing_table_required_0028",
-      "score": 1
+      "score": 1,
+      "reason": "All four tax figures match exactly: HK 2014 $6,289,000, HK 2013 $11,926,000, outside HK 2014 $1,228,000, outside HK 2013 $4,831,000."
     }
   ],
   "judge_model": "qwen3.8-max-0902",
@@ -134,6 +164,5 @@
     "call_0296",
     "call_0297",
     "call_0298"
-  ],
-  "score_reasons_omitted_for_submission": true
+  ]
 }

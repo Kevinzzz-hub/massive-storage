@@ -3,7 +3,6 @@ local_services/cloud_generation.py
 local_services/ollama_bridge.py
 local_services/reranker_server.py
 rag-anything-experiments/rag_scripts/compact_graph_extraction.py
-rag-anything-experiments/rag_scripts/index_profiles.py
 rag-anything-experiments/rag_scripts/rag_build_index_vllm.py
 rag-anything-experiments/rag_scripts/rag_uvicorn_server_vllm.py
 rag-anything-experiments/rag_scripts/startup_config.py
@@ -44,13 +43,6 @@ tests/test_query_scope_integration.py
 tests/test_query_source_fact_repair.py
 tests/test_rag_server_rerank.py
 tests/test_rag_server_warmup.py
-tests/test_raw_build_integration.py
-tests/test_raw_build_profiles.py
-tests/test_raw_bulk_indexing.py
-tests/test_raw_image_gallery.py
-tests/test_raw_modal_indexing.py
-tests/test_raw_server_guard.py
-tests/test_raw_source_identity_integration.py
 tests/test_stage_telemetry.py
 tests/test_startup_config.py
 tests/test_visual_recall.py

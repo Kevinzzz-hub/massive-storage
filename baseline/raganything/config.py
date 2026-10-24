@@ -56,11 +56,6 @@ class RAGAnythingConfig:
     )
     """Always index raw table structure without an additional LLM description call."""
 
-    raw_modal_indexing: bool = field(
-        default=get_env_value("BUILD_RAW_EVIDENCE_ONLY", False, bool)
-    )
-    """Index raw modal evidence without generation; requires a chunks-only index."""
-
     # Batch Processing Configuration
     # ---
     max_concurrent_files: int = field(
