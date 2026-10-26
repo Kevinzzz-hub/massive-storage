@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-07",
+  "model": "qwen3.8-max-0902",
+  "frozen_version": "v8",
+  "production_and_profile_hashes_match": true,
+  "original_questions_references_and_judge_unchanged": true,
+  "results_by_cohort": {
+    "verification_v8": {
+      "correct": 4,
+      "total": 4,
+      "kind": "fresh_independent",
+      "actual_generation_calls": 8,
+      "no_cloud_call_pipeline_cases": 0,
+      "generation_estimate_rmb": 1.635048,
+      "judge_estimate_rmb": 0.061836,
+      "all_stopped_normally": true
+    },
+    "public_v8": {
+      "correct": 30,
+      "total": 30,
+      "kind": "public_regression",
+      "actual_generation_calls": 48,
+      "no_cloud_call_pipeline_cases": 6,
+      "generation_estimate_rmb": 9.71772,
+      "judge_estimate_rmb": 0.327372,
+      "all_stopped_normally": true
+    }
+  },
+  "initial_independent_holdout_v3_retained": {
+    "correct": 9,
+    "total": 10
+  },
+  "budget": {
+    "limit_rmb": 60,
+    "completed_estimate_rmb": 51.547584,
+    "unknown_reserve_rmb": 2.050824,
+    "total_rmb": 53.598408,
+    "remaining_rmb": 6.401592
+  },
+  "arbitrary_unseen_accuracy_guaranteed": false,
+  "earlier_confirmation_v7_retained": {
+    "correct": 4,
+    "total": 6
+  },
+  "targeted_hierarchy_v7_retained": {
+    "correct": 1,
+    "total": 1
+  },
+  "runtime_budget_extension_only": {
+    "from_rmb": 50,
+    "to_rmb": 60,
+    "original_generation_system_and_parameters_unchanged": true
+  }
+}

@@ -49,6 +49,8 @@ from compact_graph_extraction import activate_compact_graph_extraction
 # Load environment variables
 import time
 CONFIG_SOURCE = load_startup_config()
+from grouped_graph_extraction import enable_grouped_extraction
+from structural_graph import enable_structural_build
 
 # RAG-Anything imports
 from raganything import RAGAnything, RAGAnythingConfig
@@ -287,6 +289,35 @@ class VLLMRAGIntegration:
         elif self.compact_marker.exists():
             raise RuntimeError("Storage uses compact graph extraction; enable its build flag to continue")
 
+        self.grouped_graph = os.getenv("BUILD_GROUPED_GRAPH_EXTRACTION", "0") == "1"
+        self.group_marker = Path(self.config.working_dir) / "grouped_graph_extraction.json"
+        self.group_max_chunks = int(os.getenv("BUILD_GRAPH_GROUP_MAX_CHUNKS", "4"))
+        self.group_max_tokens = int(os.getenv("BUILD_GRAPH_GROUP_MAX_TOKENS", "1200"))
+        if self.grouped_graph and (self.chunks_only or self.compact_graph):
+            raise RuntimeError("Grouped graph cannot share another extraction profile")
+        if self.group_marker.exists():
+            existing = json.loads(self.group_marker.read_text(encoding="utf-8"))
+            expected = dict(schema=1, mode="grouped_text_graph",
+                            max_chunks=self.group_max_chunks, max_tokens=self.group_max_tokens)
+            if not self.grouped_graph or any(existing.get(k) != v for k, v in expected.items()):
+                raise RuntimeError("Grouped graph index profile mismatch")
+        elif self.grouped_graph:
+            storage = Path(self.config.working_dir)
+            if storage.exists() and any(storage.iterdir()):
+                raise RuntimeError("Grouped graph requires a fresh or matching marked index")
+        self.group_profile, self.group_stats = None, None
+
+        self.structural_graph = os.getenv("BUILD_STRUCTURAL_GRAPH", "0") == "1"
+        self.structural_marker = Path(self.config.working_dir) / "structural_graph.json"
+        if self.structural_graph and (self.grouped_graph or self.chunks_only or self.compact_graph):
+            raise RuntimeError("Structural graph cannot share another extraction mode")
+        if self.structural_marker.exists() and not self.structural_graph:
+            raise RuntimeError("Storage is an experimental structural graph")
+        if self.structural_graph and not self.structural_marker.exists():
+            storage = Path(self.config.working_dir)
+            if storage.exists() and any(storage.iterdir()):
+                raise RuntimeError("Structural graph requires a fresh experimental index")
+        self.structural_profile = None
         self.rag = None
 
     def _build_processed_file_set(self) -> set:
@@ -399,6 +430,17 @@ class VLLMRAGIntegration:
                     encoding="utf-8",
                 )
                 print("Compact graph description extraction enabled")
+            if self.grouped_graph:
+                self.group_profile, self.group_stats = enable_grouped_extraction(
+                    self.rag.lightrag, max_chunks=self.group_max_chunks,
+                    max_tokens=self.group_max_tokens, fallback=True)
+                self.group_marker.parent.mkdir(parents=True, exist_ok=True)
+                self.group_marker.write_text(json.dumps(self.group_profile, ensure_ascii=False, indent=2), encoding="utf-8")
+                print("Experimental grouped text graph enabled; retrieval chunks preserved")
+            if self.structural_graph:
+                self.structural_profile = enable_structural_build(self.rag)
+                self.structural_marker.write_text(json.dumps(self.structural_profile, indent=2), encoding="utf-8")
+                print("Experimental deterministic structural graph enabled; no build generation")
             log_effective_lightrag(self.rag, CONFIG_SOURCE, logger)
             print("✅ RAG-Anything initialized successfully!")
             return True

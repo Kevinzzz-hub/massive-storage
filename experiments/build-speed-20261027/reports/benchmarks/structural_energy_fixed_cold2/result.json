@@ -1,0 +1,158 @@
+{
+  "success": true,
+  "arm": "structural",
+  "cold_start": true,
+  "wall_seconds": 3.8248390260014276,
+  "runner_seconds": 4.761534311001014,
+  "counts": {
+    "chunks": 6,
+    "modal_chunks": 1,
+    "documents": 1,
+    "processed": 1,
+    "chunks_vectors": 6,
+    "entities_vectors": 5,
+    "relationships_vectors": 6
+  },
+  "input_manifest": [
+    {
+      "name": "energy_2497225",
+      "original": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/energy_2497225_content_list.json",
+      "original_sha256": "5585457951d22a71befdbce32d6ed67f63edda82be01b54d31235a3e9556eb5f",
+      "prepared": "/home/kevin/code/massive-storage/.run/final_round_20261025/inputs/energy_2497225/energy_2497225/energy_2497225_content_list.json",
+      "prepared_sha256": "c9a43fd099f34cb284cafabf25b29c6d387609c43f623c7ef48d523cb826e38d",
+      "items": 14,
+      "types": {
+        "text": 13,
+        "image": 1
+      },
+      "images": [
+        {
+          "original_reference": "mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+          "sha256": "2681c83d2372f7f915a05b9ac7dde5b773ae331f8d1eabee7efd03e9e265f721"
+        }
+      ]
+    }
+  ],
+  "models": {
+    "qwen3.5-rag:latest": "45e07c67b61113f9d1885596868d4a75bde8a04bed0955b8e6ca34130988ca8f",
+    "bge-m3:latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+  },
+  "profile_sha256": "396df48736af8e54656b69bbffdcf92e1d25f70217448cd99f21b95d09e2bf94",
+  "source_root": "/home/kevin/code/massive-storage/.run/final_round_20261025/candidate_source/baseline",
+  "source_manifest_sha256": "0fe7fba2fe2c9b3d7a11cb8ef13a3de2eac32d4dcc42ee05e8d3be6c62edb526",
+  "logical_metrics": {
+    "run_id": "7be6127bd1ec421a9f4799a3259484d8",
+    "wall_seconds": 3.836414404999232,
+    "logical_calls": {
+      "embedding": {
+        "count": 3,
+        "success": 3,
+        "errors": 0,
+        "cancelled": 0,
+        "input_texts": 17,
+        "input_chars": 10258,
+        "input_images": 0,
+        "output_chars": 0,
+        "sum_call_seconds": 2.983130317999894,
+        "union_busy_seconds": 2.983130317999894,
+        "observed_usage_calls": 0,
+        "observed_usage": {}
+      }
+    },
+    "pending_logical_calls": 0,
+    "explicit_retry_events": 0,
+    "all_calls_union_busy_seconds": 2.983130317999894,
+    "stages": {
+      "structural_chunk_storage": {
+        "count": 1,
+        "sum_seconds": 2.6205543860014586,
+        "union_seconds": 2.6205543860014586
+      },
+      "structural_graph": {
+        "count": 1,
+        "sum_seconds": 0.36681948700061184,
+        "union_seconds": 0.36681948700061184
+      },
+      "structural_document_commit": {
+        "count": 1,
+        "sum_seconds": 0.004672484999900917,
+        "union_seconds": 0.004672484999900917
+      }
+    },
+    "count_semantics": "logical wrapper attempts; not provider HTTP requests or cache misses",
+    "time_semantics": "wall is elapsed; sums overlap; unions are busy intervals including waits, not GPU time",
+    "token_semantics": "only usage explicitly exposed by return values; absent usage is unknown, not zero usage"
+  },
+  "actual_provider_calls": [
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "structural_chunk_storage",
+      "document_at_start": "energy_2497225.pdf",
+      "start_seconds": 1.9687411910017545,
+      "request_sha256": "e76fa5e0b2f1b600fe9be7fcb0ab1f4612e9dad3596b48dfdd034cba81b5d6c7",
+      "kind": "embedding",
+      "input_texts": 6,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1147,
+        "total_tokens": 1147
+      },
+      "duration_seconds": 2.411863205001282
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "structural_graph",
+      "document_at_start": "energy_2497225.pdf",
+      "start_seconds": 4.408665367001959,
+      "request_sha256": "ce051f43ef65d9a303354bdd8ea247553fe959ebce9bcc747083ce8259474abd",
+      "kind": "embedding",
+      "input_texts": 5,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1254,
+        "total_tokens": 1254
+      },
+      "duration_seconds": 0.17090866199941956
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "structural_graph",
+      "document_at_start": "energy_2497225.pdf",
+      "start_seconds": 4.605024430002231,
+      "request_sha256": "484a90fc48c48b4bf9b60971eee8beb275b994cd51991911bc1c77044df96550",
+      "kind": "embedding",
+      "input_texts": 6,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 252,
+        "total_tokens": 252
+      },
+      "duration_seconds": 0.14349725899955956
+    }
+  ],
+  "structural_profile": {
+    "schema": 1,
+    "mode": "structural_graph",
+    "generation_calls": 0,
+    "graph_semantics": "observable document/page/item/next-page topology only",
+    "semantic_graph_equivalence": false,
+    "requires_separate_accuracy_validation": true,
+    "chunk_identity": "source_scoped",
+    "raw_items_preserved": true,
+    "graph_string_encoding": "xml_controls_backslash_v1"
+  },
+  "grouped_stats": null,
+  "grouped_profile": null,
+  "source_paths_verified": true,
+  "graph_reopened": true,
+  "paid_provider_calls": 0,
+  "limitations": [
+    "Matched model-cold local sample; not official competition timing.",
+    "No answer accuracy measured. Experimental graph modes change extraction, graph semantics or provenance.",
+    "Phase labels use the serial document stage active at request start."
+  ]
+}

@@ -1,0 +1,2 @@
+# Optional original-PDF page evidence renderer used by the final cloud profile.
+pymupdf==1.26.7

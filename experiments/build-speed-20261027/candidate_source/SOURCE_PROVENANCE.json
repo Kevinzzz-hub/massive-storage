@@ -1,0 +1,10 @@
+{
+  "APIKeysIncluded": false,
+  "UploadChangedInference": false,
+  "Model": "qwen3.8-max-0902",
+  "EnvExampleHasSameBytes": true,
+  "FrozenVersion": "2026-10-07",
+  "LargeFilesLocation": "Private repository release fixed-20261007",
+  "OriginalCompletePackageSHA256": "40ba247cf00b2d5ba7c9227745f3ff07d1ea0433b7c4da4d56fa562ecd825421",
+  "OriginalOfficialPackageSHA256": "8be06b2f5dff907585747c8e3a06dde0f2a354a6a1aa8e919fe5527b118dec81"
+}
