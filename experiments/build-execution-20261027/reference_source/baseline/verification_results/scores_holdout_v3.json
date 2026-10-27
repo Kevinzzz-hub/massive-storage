@@ -1,0 +1,66 @@
+{
+  "phase": "holdout_v3",
+  "question_set": "holdout",
+  "correct": 9,
+  "total": 10,
+  "rows": [
+    {
+      "sample_id": "refine_commerce_manufacturing_0162_02333bb1",
+      "score": 1,
+      "reason": "Prediction covers all key points: HX pots with intricate fins, 20%+ fuel efficiency improvement, wind protection, works above 7.5 mph, field tested at 15 mph, JetBoil Stash non-functional beyond 4 mph. Extra information does not contradict."
+    },
+    {
+      "sample_id": "refine_crm_0113_742dec49",
+      "score": 1,
+      "reason": "Prediction correctly identifies 02/17/96 as the earliest job commencement for department ID=20 (Marketing), matching the ground truth."
+    },
+    {
+      "sample_id": "refine_construction_0059_ccf58e6c",
+      "score": 1,
+      "reason": "Prediction mentions BBSA in connection with the Perfect Fit roller blind, which matches the ground truth. The additional mention of LOUVOLITE is extra RAG information that doesn't contradict the BBSA association."
+    },
+    {
+      "sample_id": "refine_finance_0179_de16ee6d",
+      "score": 1,
+      "reason": "Prediction accurately describes how South Africa's economic weakness weighed down on neighbors' economies, dampened demographic benefits, caused rising debt and declining living standards with spill-over effects, and mentions unemployment, inequality, and HIV."
+    },
+    {
+      "sample_id": "refine_education_0106_bd376676",
+      "score": 1,
+      "reason": "All four values match exactly: C(beer, context)=0.005, C(publishing, context)=1.196, P(beer|context)=0.000535, P(publishing|context)=0.001462."
+    },
+    {
+      "sample_id": "refine_energy_0001_e189459e",
+      "score": 1,
+      "reason": "Prediction correctly identifies S1, S2, S3 as internal sources used in the integration process (selection, transformation, cleansing) feeding the CRM database, matching the ground truth."
+    },
+    {
+      "sample_id": "refine_education_0189_47a7ed01",
+      "score": 1,
+      "reason": "Prediction correctly states correlation of 0.23 for Montessori vs 0.46 for control, Z=2.46, p=0.01, indicating significantly weaker income-achievement link for Montessori children."
+    },
+    {
+      "sample_id": "refine_commerce_manufacturing_0082_ef22a1e1",
+      "score": 1,
+      "reason": "Prediction correctly identifies $100-150 million as the annual sales range for Despensa Familiar with 63 stores, matching the ground truth."
+    },
+    {
+      "sample_id": "refine_healthcare_0042_010d20e3",
+      "score": 0,
+      "reason": "Ground truth specifies MR-sequence, BOLD sequence, and Morphometry sequence. The prediction lists eight sub-sequences under MR-sequence but does not mention BOLD sequence, which is a key component of the ground truth answer."
+    },
+    {
+      "sample_id": "refine_legal_0000_a4c09fba",
+      "score": 1,
+      "reason": "Prediction correctly states 35% of U.S. adolescents favor Snapchat, matching the ground truth exactly."
+    }
+  ],
+  "judge_model": "qwen3.8-max-0902",
+  "judge_prompt": "RELAXED_PROMPT unchanged",
+  "judge_prompt_sha256": "c2bff300a6f166b7758975955bf58ed1fb0fbeddaeeecdd439b2fd12c4d06222",
+  "reference_answers_modified": false,
+  "grading_only_no_generation": true,
+  "cloud_call_ids": [
+    "call_0195"
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "date": "2026-10-27",
+  "frozen_commit": "2ffe49769f91ab1889502fcddd8a1df44454cc39",
+  "reference_seconds": 432.46383559199967,
+  "candidate_seconds": 372.929589091,
+  "observed_reduction_percent": 13.766294797691748,
+  "reference_commit_seconds": 67.62940589900109,
+  "candidate_commit_seconds": 9.639241404000018,
+  "first_embedding_seconds": {
+    "reference": 25.009111082000345,
+    "candidate": 1.5345817450000823
+  },
+  "checkpoints": {
+    "mode": "deferred_structural_checkpoints",
+    "schema": 1,
+    "checkpoint_documents": 10,
+    "requested_flushes": 100,
+    "checkpoint_attempts": 10,
+    "completed_checkpoints": 10,
+    "committed_documents": 100,
+    "failed_documents": 0,
+    "pending_documents": 0,
+    "closed": true,
+    "failed": false,
+    "cleanup_error_type": null,
+    "checkpoints": [
+      {
+        "documents": 10,
+        "seconds": 0.14055751099999725
+      },
+      {
+        "documents": 10,
+        "seconds": 0.26320612200004234
+      },
+      {
+        "documents": 10,
+        "seconds": 0.43408917500005373
+      },
+      {
+        "documents": 10,
+        "seconds": 0.5797137150000253
+      },
+      {
+        "documents": 10,
+        "seconds": 0.8384596099999726
+      },
+      {
+        "documents": 10,
+        "seconds": 1.1428479009998682
+      },
+      {
+        "documents": 10,
+        "seconds": 1.192307226000139
+      },
+      {
+        "documents": 10,
+        "seconds": 1.3150625910000144
+      },
+      {
+        "documents": 10,
+        "seconds": 1.6204716019999523
+      },
+      {
+        "documents": 10,
+        "seconds": 1.6388395779999883
+      }
+    ],
+    "plan_changes": false,
+    "embedding_input_changes": false,
+    "crash_recovery": "Only fully persisted checkpoints are processed."
+  },
+  "counts": {
+    "chunks": 5067,
+    "modal_chunks": 1469,
+    "documents": 100,
+    "processed": 100,
+    "chunks_vectors": 5067,
+    "entities_vectors": 2861,
+    "relationships_vectors": 4035
+  },
+  "provider_request_count": 1331,
+  "request_bodies_and_models_identical": true,
+  "vector_row_order_equal": {
+    "vdb_chunks.json": true,
+    "vdb_entities.json": true,
+    "vdb_relationships.json": true
+  },
+  "vector_metrics": {
+    "vdb_chunks.json": {
+      "matrix_float32": {
+        "passed": true,
+        "compared_vectors": 5067,
+        "reference_vectors": 5067,
+        "candidate_vectors": 5067,
+        "total_vector_ids": 5067,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 5067,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_vector_float16": {
+        "passed": true,
+        "compared_vectors": 5067,
+        "reference_vectors": 5067,
+        "candidate_vectors": 5067,
+        "total_vector_ids": 5067,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 5067,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      }
+    },
+    "vdb_entities.json": {
+      "matrix_float32": {
+        "passed": true,
+        "compared_vectors": 2861,
+        "reference_vectors": 2861,
+        "candidate_vectors": 2861,
+        "total_vector_ids": 2861,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 2861,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_vector_float16": {
+        "passed": true,
+        "compared_vectors": 2861,
+        "reference_vectors": 2861,
+        "candidate_vectors": 2861,
+        "total_vector_ids": 2861,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 2861,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      }
+    },
+    "vdb_relationships.json": {
+      "matrix_float32": {
+        "passed": true,
+        "compared_vectors": 4035,
+        "reference_vectors": 4035,
+        "candidate_vectors": 4035,
+        "total_vector_ids": 4035,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 4035,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_vector_float16": {
+        "passed": true,
+        "compared_vectors": 4035,
+        "reference_vectors": 4035,
+        "candidate_vectors": 4035,
+        "total_vector_ids": 4035,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 4035,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      }
+    }
+  },
+  "index_content_equivalent": true,
+  "timestamp_exceptions": {
+    "kv_store_*.json": [
+      "$[record_id].create_time",
+      "$[record_id].update_time"
+    ],
+    "kv_store_doc_status.json": [
+      "$[document_id].created_at",
+      "$[document_id].updated_at",
+      "$[document_id].metadata.processing_start_time",
+      "$[document_id].metadata.processing_end_time"
+    ],
+    "vdb_*.json": [
+      "$.data[*].__created_at__"
+    ],
+    "*.graphml": [
+      "node/edge attribute created_at"
+    ],
+    "structured_evidence_index_v1.json.gz": [
+      "$.storage_signature.mtime_ns"
+    ]
+  },
+  "offline_tests": 208,
+  "offline_network_attempts": [],
+  "standalone_entry_smoke_passed": true,
+  "paid_cloud_api_calls": 0,
+  "answer_accuracy_tested": false,
+  "official_or_shared_github_changed": false,
+  "single_paired_trial": true
+}
