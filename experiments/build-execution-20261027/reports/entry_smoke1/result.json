@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "documents": 3,
+  "answer_generation_attempts": 0,
+  "paid_api_calls": 0,
+  "equivalence_passed": true,
+  "purpose": "standalone_entry_smoke_not_a_speed_benchmark"
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-07",
+  "release_variant": "v8 with persistent approved RMB60 guard",
+  "original_generation_code_sha256": {
+    "raganything/query.py": "442d7431d92fb8560c9e1319f2a42ec940b224cc110ca55360e2fcaf493ee952",
+    "raganything/evidence_selection.py": "f57b6f84872f0e5b8749f0438505264653f8f919945cfcb5e35df565fba4d700",
+    "raganything/visual_recall.py": "570de21ecbed15e3c88a1b6d58eb062e446d7ef12ec28fb69a0b5c3ae9939fc0",
+    "raganything/page_evidence.py": "f05f525a73e4ac7ccef346f3ed850d01521c5f6bf74949651b9a77bb64bb2c72",
+    "local_services/cloud_generation.py": "ff9f6fdf07ef4f3128aabd5161430b1a3efacd91b7e8945d6760a9baf653549e",
+    "rag-anything-experiments/rag_scripts/rag_uvicorn_server_vllm.py": "063eb9945d71f527fa1b08ab09337562e39c58f054c2fcc70a83e0424bf2efb2",
+    "requirements-page-evidence.txt": "feb33d7bb571afeeffd6792b4be1c0ece6dd831e7788af7d757299232dc0ca10"
+  },
+  "release_code_sha256": {
+    "raganything/query.py": "442d7431d92fb8560c9e1319f2a42ec940b224cc110ca55360e2fcaf493ee952",
+    "raganything/evidence_selection.py": "f57b6f84872f0e5b8749f0438505264653f8f919945cfcb5e35df565fba4d700",
+    "raganything/visual_recall.py": "570de21ecbed15e3c88a1b6d58eb062e446d7ef12ec28fb69a0b5c3ae9939fc0",
+    "raganything/page_evidence.py": "f05f525a73e4ac7ccef346f3ed850d01521c5f6bf74949651b9a77bb64bb2c72",
+    "local_services/cloud_generation.py": "61d860490cb47783c874d19dd627a838f1da332a3e75376bb65f19cbe904a868",
+    "rag-anything-experiments/rag_scripts/rag_uvicorn_server_vllm.py": "063eb9945d71f527fa1b08ab09337562e39c58f054c2fcc70a83e0424bf2efb2",
+    "requirements-page-evidence.txt": "feb33d7bb571afeeffd6792b4be1c0ece6dd831e7788af7d757299232dc0ca10"
+  },
+  "profile_sha256": "fec0d9b8c70cbdb2ebf1f8b53ef5c71d46371e6edb6c7b546eacc02bd5844224",
+  "only_production_difference": "Authorized cumulative budget constant and its error text:50 to60; all generation, retrieval and model settings unchanged",
+  "model_system_sha256": "9d3f21a740a908dc0002c77ec22b50bbb73971633c9136340b62c5607732084b",
+  "model_system_preserved": true,
+  "score_data_modified": false
+}

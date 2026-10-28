@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-07",
+  "release_profile_sha256": "fec0d9b8c70cbdb2ebf1f8b53ef5c71d46371e6edb6c7b546eacc02bd5844224",
+  "only_change_from_scored_inference": "Persistent authorized budget ceiling and its error text 50 to 60",
+  "production_inference_matches_frozen_v8": true,
+  "historical_scores_verified_and_retained": {
+    "holdout_v3": {
+      "correct": 9,
+      "total": 10,
+      "score_file_sha256": "b2bcaad5d697e23c25e1505d985b6f59e371cbe756fcf7e4cd6b45e7d9b55ee1"
+    },
+    "refine_v5": {
+      "correct": 9,
+      "total": 10,
+      "score_file_sha256": "2ad9c68e676f037558e77eec474c8f5e797e720f24cbb514d6119128effd171f"
+    },
+    "hierarchy_v6": {
+      "correct": 0,
+      "total": 1,
+      "score_file_sha256": "006468eeb702028f33f94a720e2e2105456450aa46515594b1f99b68a1f4efef"
+    },
+    "hierarchy_v7": {
+      "correct": 1,
+      "total": 1,
+      "score_file_sha256": "aebd87525537e4ac938955fd1bd3367b832dd6afd7c3530ea68982bac2878cb5"
+    },
+    "confirmation_v7": {
+      "correct": 4,
+      "total": 6,
+      "score_file_sha256": "59e7e04f3ce7ac12dc76621a38b9ae07f28cb0e940665227997ea71d046ed109"
+    }
+  },
+  "original_question_reference_judge_audit_sha256": "c969667d5c6845f87d8015cd8bd0d86b4f1175621d5f4c9a9738390693207142",
+  "offline_tests_release_sha256": "55e3856e8e2be180c257171ac29e096175f7516935866738a8fa23bd43174d2a",
+  "score_files_sha256": {
+    "scores_confirmation_v7.json": "59e7e04f3ce7ac12dc76621a38b9ae07f28cb0e940665227997ea71d046ed109",
+    "scores_diagnostic_v1.json": "2db38616437a8d63a376d2c8cba013c1d2a5fb34f8743347f0689a2124753f1b",
+    "scores_diagnostic_v3.json": "a4300f03c872219c1f63202e107691e344bfc05ff4e0bf2b9085d919a9a210f4",
+    "scores_hierarchy_v6.json": "006468eeb702028f33f94a720e2e2105456450aa46515594b1f99b68a1f4efef",
+    "scores_hierarchy_v7.json": "aebd87525537e4ac938955fd1bd3367b832dd6afd7c3530ea68982bac2878cb5",
+    "scores_holdout_v3.json": "b2bcaad5d697e23c25e1505d985b6f59e371cbe756fcf7e4cd6b45e7d9b55ee1",
+    "scores_public_v8.json": "01154e1146d51cc5c56d1436f58d1be678789a50e778e1c7fcbfc2c1937d3f4a",
+    "scores_refine_v5.json": "2ad9c68e676f037558e77eec474c8f5e797e720f24cbb514d6119128effd171f",
+    "scores_verification_v8.json": "6d1e5a7501919169c33d33a0ea651595f1818a74c8f5a634981613583a2b9d5b"
+  },
+  "old_package_sha256": {
+    "final_submission_20261006.zip": "9bb9a73ab3912bf08afc6c701bb8d2ec318c73d3bc7f900e2985e0f3010f6d47",
+    "refinement_candidate_waiting_20261006.zip": "6b498680d039b0036b2dff1d2ec0debf045620a51c9d2792df8ded18326f46d5"
+  },
+  "old_profile_sha256": {
+    "baseline.cloud-final.env": "454227c1cdca030fa7aaad7ffec71df487beabb27cf4844044b6f9340c24eeaf",
+    "baseline.cloud-refined-candidate.env": "7ef8c01da40d15d32a460f03f5ad111dcfb3df8a0cf76f428e28925a96416125"
+  },
+  "budget_estimate_plus_reserve_rmb": 53.598408,
+  "no_pending_calls": true,
+  "no_arbitrary_unseen_accuracy_guarantee": true
+}

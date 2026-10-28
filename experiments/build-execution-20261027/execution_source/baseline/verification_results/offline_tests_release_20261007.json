@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-07",
+  "command": ".venv/bin/python -m unittest discover -s tests -p test_*.py",
+  "source": "Observed completed unittest invocation in this chat after persistent RMB60 guard change",
+  "tests_run": 139,
+  "elapsed_seconds": 3.343,
+  "result": "OK",
+  "actual_cloud_calls": 0,
+  "test_files_sha256": {
+    "tests/test_calculate_final_score.py": "e9da0ff2679205ca7f5f22001eb7eb8481dd44f3a7e381266ed161b0065492d1",
+    "tests/test_cloud_calibration.py": "019a3101c0b16bd37e562d1140fc197ee16e43f785f08df5907c9a75ef55d79d",
+    "tests/test_cloud_http_diagnostics.py": "4b01a945b314470ad8372382af88693626f1541c9aca808374df929c6c8a1d81",
+    "tests/test_cloud_visual_review.py": "dde13411b3b134bc6695bf399a6ec8843d916d60238b8c8cbe7dab8fe0d5b1e9",
+    "tests/test_evidence_selection.py": "615c8606b14a4dd7d86fdbd7a0c5926b814971b694d1ea0cf6d2b199261a5647",
+    "tests/test_final_cloud_limits.py": "1b3ffe9488860aae810811a89d751b1272bf9c1d7e109a585eec0a03ab82963e",
+    "tests/test_judger_json.py": "4a22d54eb39686cc980776b90da6eca1249cc0f4a3e0a6f271a6e1dd66b59bca",
+    "tests/test_multidiagram_enhancement.py": "0abc8593f4e2bb34fb079c29de6dcc4ed992f41c989f89a591d883b6743e852b",
+    "tests/test_page_evidence.py": "b5fce8b6962f8c912466cc323553fc5bfc1b5756893df83e5145fb66368ac226",
+    "tests/test_processor_fallback.py": "25f83cfad514c48543b953ad3ff6817017297dceff71b3a5c04fb11dc6fe911a",
+    "tests/test_query_early_image_guard.py": "e2eaad4aada33a6b116aea7f5d480423d6f205b8e66efea70616bc2f9c8db215",
+    "tests/test_query_modal_sanitization.py": "c1880955527ab4e84d70169482f4d3c8f98e03a7b80d93df30ab68fdfc321e70",
+    "tests/test_query_relevant_text_windows.py": "ae9a0b5a4c905c0521f84dd93266997e191d618ee891d3655d3f1621f7470e2f",
+    "tests/test_query_scope_integration.py": "9ffd362105d6f74605d732156fdd200bdfecb211a8035aa4184e2b8b9ef7850e",
+    "tests/test_query_source_fact_repair.py": "41e3847eccd5c623eeee5a131efabe146e3234ece7292c8ca665afc53bf1e65c",
+    "tests/test_rag_server_rerank.py": "ec19f07b69ac96a8c083df910712d3bbeb0450acd2ca8dfd4ef44cf181d98d9c",
+    "tests/test_rag_server_warmup.py": "5cba349e6fb2841314b71643a21ef28d11284370d5846eaadc10abb3e5053259",
+    "tests/test_stage_telemetry.py": "68ee7c1ecf4678f7efa0055c2f9e50977f6fbd0960a7ec281826eb3510059874",
+    "tests/test_startup_config.py": "f7def6f53a022355c3ac247eea98896c43558c80873cf10dddd62cfcd255c2d5",
+    "tests/test_visual_recall.py": "94fcc42018726eab96bdd81dce9d807ade7b1984ebe3862c2c36544ac03c5dfd"
+  },
+  "release_code_sha256": {
+    "raganything/query.py": "442d7431d92fb8560c9e1319f2a42ec940b224cc110ca55360e2fcaf493ee952",
+    "raganything/evidence_selection.py": "f57b6f84872f0e5b8749f0438505264653f8f919945cfcb5e35df565fba4d700",
+    "raganything/visual_recall.py": "570de21ecbed15e3c88a1b6d58eb062e446d7ef12ec28fb69a0b5c3ae9939fc0",
+    "raganything/page_evidence.py": "f05f525a73e4ac7ccef346f3ed850d01521c5f6bf74949651b9a77bb64bb2c72",
+    "local_services/cloud_generation.py": "61d860490cb47783c874d19dd627a838f1da332a3e75376bb65f19cbe904a868",
+    "rag-anything-experiments/rag_scripts/rag_uvicorn_server_vllm.py": "063eb9945d71f527fa1b08ab09337562e39c58f054c2fcc70a83e0424bf2efb2",
+    "requirements-page-evidence.txt": "feb33d7bb571afeeffd6792b4be1c0ece6dd831e7788af7d757299232dc0ca10"
+  }
+}
