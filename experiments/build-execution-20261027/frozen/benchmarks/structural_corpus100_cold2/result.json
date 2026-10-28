@@ -1,0 +1,1 @@
+{"models": {"qwen3.5-rag:latest": "45e07c67b61113f9d1885596868d4a75bde8a04bed0955b8e6ca34130988ca8f", "bge-m3:latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"}, "note": "Frozen model digests, not a benchmark result."}

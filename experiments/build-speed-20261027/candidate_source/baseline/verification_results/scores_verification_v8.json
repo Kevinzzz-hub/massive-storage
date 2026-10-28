@@ -1,0 +1,36 @@
+{
+  "phase": "verification_v8",
+  "question_set": "verification",
+  "correct": 4,
+  "total": 4,
+  "rows": [
+    {
+      "sample_id": "verify_crm_0111_0df1218a",
+      "score": 1,
+      "reason": "The prediction correctly states the index rose from 49.58 to 55.69, 57% completely agreed about money worries causing emotional stress, 94% total experienced stress, and 26% for financially resilient households, matching the ground truth. Additional intermediate data points do not contradict the answer."
+    },
+    {
+      "sample_id": "verify_commerce_manufacturing_0032_9ba462ca",
+      "score": 1,
+      "reason": "The prediction covers all key milestones from 2018 Q2 inception through 2020 Q3 Uniswap launch, including product development, compatibility development, Alpha testing, and the final launch with Android app, new token, and V2.0 whitepaper. Minor differences in which phase introduced movies/games do not fundamentally contradict the ground truth."
+    },
+    {
+      "sample_id": "verify_education_0056_94151cff",
+      "score": 1,
+      "reason": "The prediction correctly states performers had 15.90 ± 4.31 years of experience compared to 12.30 ± 2.31 years for non-performers, exactly matching the ground truth."
+    },
+    {
+      "sample_id": "verify_finance_0002_04da6c1e",
+      "score": 1,
+      "reason": "The prediction correctly identifies EAFE at 164% as the asset class with the highest percentage variance in exposure levels, matching the ground truth."
+    }
+  ],
+  "judge_model": "qwen3.8-max-0902",
+  "judge_prompt": "RELAXED_PROMPT unchanged",
+  "judge_prompt_sha256": "c2bff300a6f166b7758975955bf58ed1fb0fbeddaeeecdd439b2fd12c4d06222",
+  "reference_answers_modified": false,
+  "grading_only_no_generation": true,
+  "cloud_call_ids": [
+    "call_0246"
+  ]
+}

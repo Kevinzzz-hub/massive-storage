@@ -1,0 +1,364 @@
+{
+  "reference": "/home/kevin/code/massive-storage/.run/final_round_20261025/benchmarks/structural_representative_cold3/storage",
+  "candidate": "/home/kevin/code/massive-storage/.run/build_execution_20261027/benchmarks/execution_representative_cold1/storage",
+  "atol": 1e-06,
+  "rtol": 1e-05,
+  "ignored_timestamp_paths": {
+    "kv_store_*.json": [
+      "$[record_id].create_time",
+      "$[record_id].update_time"
+    ],
+    "kv_store_doc_status.json": [
+      "$[document_id].created_at",
+      "$[document_id].updated_at",
+      "$[document_id].metadata.processing_start_time",
+      "$[document_id].metadata.processing_end_time"
+    ],
+    "vdb_*.json": [
+      "$.data[*].__created_at__"
+    ],
+    "*.graphml": [
+      "node/edge attribute created_at"
+    ],
+    "structured_evidence_index_v1.json.gz": [
+      "$.storage_signature.mtime_ns"
+    ]
+  },
+  "missing_files": [],
+  "extra_files": [],
+  "absent_required_vector_files": {
+    "reference": [],
+    "candidate": []
+  },
+  "files": {
+    "graph_chunk_entity_relation.graphml": {
+      "kind": "graphml",
+      "nodes": {
+        "passed": true,
+        "reference_count": 40,
+        "candidate_count": 40,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "edges": {
+        "passed": true,
+        "reference_count": 48,
+        "candidate_count": 48,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "graph": {
+        "passed": true,
+        "reference_count": 2,
+        "candidate_count": 2,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "passed": true,
+      "strict_file_bytes_identical": false
+    },
+    "kv_store_doc_status.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 3,
+      "candidate_count": 3,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": false
+    },
+    "kv_store_entity_chunks.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 40,
+      "candidate_count": 40,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": false
+    },
+    "kv_store_full_docs.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 3,
+      "candidate_count": 3,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": false
+    },
+    "kv_store_full_entities.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 3,
+      "candidate_count": 3,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": false
+    },
+    "kv_store_full_relations.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 3,
+      "candidate_count": 3,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": false
+    },
+    "kv_store_relation_chunks.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 48,
+      "candidate_count": 48,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": false
+    },
+    "kv_store_text_chunks.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 50,
+      "candidate_count": 50,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": false
+    },
+    "structural_graph.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 9,
+      "candidate_count": 9,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": true
+    },
+    "structural_source_inventory/doc-4f9bedbd13a3b5f7e801af33dea38ee6.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 2,
+      "candidate_count": 2,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": true
+    },
+    "structural_source_inventory/doc-87f0f6f1643c03fa8dfaadcc64dc64a8.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 2,
+      "candidate_count": 2,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": true
+    },
+    "structural_source_inventory/doc-c8bea75d839b5cfa597ac4177fc9591e.json": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 2,
+      "candidate_count": 2,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": true
+    },
+    "structured_evidence_index_v1.json.gz": {
+      "kind": "json",
+      "passed": true,
+      "reference_count": 4,
+      "candidate_count": 4,
+      "missing_ids": [],
+      "extra_ids": [],
+      "changed_count": 0,
+      "changed": [],
+      "strict_file_bytes_identical": false
+    },
+    "vdb_chunks.json": {
+      "kind": "nanovectordb",
+      "metadata": {
+        "passed": true,
+        "reference_count": 50,
+        "candidate_count": 50,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "storage_metadata": {
+        "passed": true,
+        "reference_count": 1,
+        "candidate_count": 1,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "matrix_float32": {
+        "passed": true,
+        "compared_vectors": 50,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 50,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_vector_float16": {
+        "passed": true,
+        "compared_vectors": 50,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 50,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_encoded_byte_identical_rate": 1.0,
+      "passed": true,
+      "strict_file_bytes_identical": false
+    },
+    "vdb_entities.json": {
+      "kind": "nanovectordb",
+      "metadata": {
+        "passed": true,
+        "reference_count": 40,
+        "candidate_count": 40,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "storage_metadata": {
+        "passed": true,
+        "reference_count": 1,
+        "candidate_count": 1,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "matrix_float32": {
+        "passed": true,
+        "compared_vectors": 40,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 40,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_vector_float16": {
+        "passed": true,
+        "compared_vectors": 40,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 40,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_encoded_byte_identical_rate": 1.0,
+      "passed": true,
+      "strict_file_bytes_identical": false
+    },
+    "vdb_relationships.json": {
+      "kind": "nanovectordb",
+      "metadata": {
+        "passed": true,
+        "reference_count": 48,
+        "candidate_count": 48,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "storage_metadata": {
+        "passed": true,
+        "reference_count": 1,
+        "candidate_count": 1,
+        "missing_ids": [],
+        "extra_ids": [],
+        "changed_count": 0,
+        "changed": []
+      },
+      "matrix_float32": {
+        "passed": true,
+        "compared_vectors": 48,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 48,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_vector_float16": {
+        "passed": true,
+        "compared_vectors": 48,
+        "missing_ids": [],
+        "extra_ids": [],
+        "different_vector_ids": [],
+        "strict_byte_identical_vectors": 48,
+        "strict_byte_identical_rate": 1.0,
+        "strict_component_byte_identical_rate": 1.0,
+        "max_abs_error": 0.0,
+        "max_relative_error": 0.0,
+        "worst_abs_error_id": null,
+        "min_cosine": 0.9999999999999998,
+        "mean_cosine": 1.0
+      },
+      "row_encoded_byte_identical_rate": 1.0,
+      "passed": true,
+      "strict_file_bytes_identical": false
+    }
+  },
+  "strict_file_bytes_identical_count": 4,
+  "strict_file_bytes_identical_rate": 0.25,
+  "passed": true
+}

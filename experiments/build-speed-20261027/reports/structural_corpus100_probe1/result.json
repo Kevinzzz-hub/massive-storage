@@ -1,0 +1,365 @@
+{
+  "success": true,
+  "purpose": "interface_and_original_evidence_probe",
+  "answer_accuracy_measured": false,
+  "source_index": "/home/kevin/code/massive-storage/.run/final_round_20261025/benchmarks/structural_corpus100_cold2/storage",
+  "disposable_index": "/home/kevin/code/massive-storage/.run/final_round_20261025/probes/structural_corpus100_probe1/storage_copy",
+  "source_root": "/home/kevin/code/massive-storage/.run/final_round_20261025/candidate_source/baseline",
+  "generation_attempts": 0,
+  "paid_provider_calls": 0,
+  "results": [
+    {
+      "query_number": 1,
+      "representative": {
+        "file_ref": "energy_2497225.pdf",
+        "query": "Locate source evidence in Control Co-design of Horizontal Floating Offshore Wind Turbines Using A Simplified Low-Order Model. FIGURE 1. System Components",
+        "title": "Control Co-design of Horizontal Floating Offshore Wind Turbines Using A Simplified Low-Order Model",
+        "caption": "FIGURE 1. System Components",
+        "hl_keywords": [
+          "source document page contains",
+          "FIGURE 1. System Components"
+        ],
+        "ll_keywords": [
+          "Control Co-design of Horizontal Floating Offshore Wind Turbines Using A Simplified Low-Order Model",
+          "FIGURE 1. System Components",
+          "energy_2497225.pdf"
+        ],
+        "expected_image_path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg"
+      },
+      "source_paths": [
+        "construction_6799387.pdf",
+        "education_3106261.pdf",
+        "education_7932805.pdf",
+        "energy_0648106.pdf",
+        "energy_2342156.pdf",
+        "energy_2357218.pdf",
+        "energy_2497225.pdf",
+        "energy_4971670.pdf",
+        "energy_5387778.pdf",
+        "legal_7691267.pdf"
+      ],
+      "chunks": 24,
+      "graph_entities": 22,
+      "graph_relationships": 84,
+      "vector_searches": [
+        {
+          "kind": "entities",
+          "count": 24
+        },
+        {
+          "kind": "relationships",
+          "count": 24
+        },
+        {
+          "kind": "chunks",
+          "count": 24
+        }
+      ],
+      "retrieved_images": [
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_5387778/auto/images/672f97835d36c5c081e10740201d4155cc4b3282b88ab3f44361122d20dc7994.jpg",
+          "original_sha256": "681c99c0f42783142696538c867653fd8046c0143b325cd9399cbdcbee5a6a93",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/legal_7691267/auto/images/4bbedf2ccf572a609a6b840408ce2b1da54173f88f9f09c41bebf25c1d36e4f1.jpg",
+          "original_sha256": "0523b7a02103a88ebbe0ec743d6c346c3d52df20663d23a9a9eec51f6975c215",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/construction_6799387/auto/images/b3ed5d865bf8e3810667cb86c45319ef69754ee219de7b8b819204da9eab476c.jpg",
+          "original_sha256": "5a5dc1ea5828316c906097088bf2b0acb7ff8616786b906e8e73a16bccb21784",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_0648106/auto/images/c146d11e984f846877ddc69e7943b82d12d0c31db528699c7cb926d0a0688e25.jpg",
+          "original_sha256": "3f3e6403e36ec0c38813203261823bd414dd7e195876caf2ea6978e889c57d26",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+          "original_sha256": "2681c83d2372f7f915a05b9ac7dde5b773ae331f8d1eabee7efd03e9e265f721",
+          "present_in_message_payload": true
+        }
+      ],
+      "representative_image_in_payload": true,
+      "expected_image_sha256": "2681c83d2372f7f915a05b9ac7dde5b773ae331f8d1eabee7efd03e9e265f721",
+      "image_payloads": 5,
+      "payload_sha256": [
+        "681c99c0f42783142696538c867653fd8046c0143b325cd9399cbdcbee5a6a93",
+        "0523b7a02103a88ebbe0ec743d6c346c3d52df20663d23a9a9eec51f6975c215",
+        "5a5dc1ea5828316c906097088bf2b0acb7ff8616786b906e8e73a16bccb21784",
+        "3f3e6403e36ec0c38813203261823bd414dd7e195876caf2ea6978e889c57d26",
+        "2681c83d2372f7f915a05b9ac7dde5b773ae331f8d1eabee7efd03e9e265f721"
+      ],
+      "compatibility_only": true
+    },
+    {
+      "query_number": 2,
+      "representative": {
+        "file_ref": "healthcare_7083619.pdf",
+        "query": "Locate source evidence in IWK Oncology/Hematology service clinical guidance on COVID-19 vaccines for children with cancer (both hematologic and solid tumors) at any stage of treatment and/or who have undergone hematopoietic stem cell transplant o. Table 1. Suggested timing of COViD-19 vaccination in patients with hematologic malignancies Therapy Suggested timing of COvID-19 vaccine Cyclical chemotherapy- prior to starting (i",
+        "title": "IWK Oncology/Hematology service clinical guidance on COVID-19 vaccines for children with cancer (both hematologic and solid tumors) at any stage of treatment and/or who have undergone hematopoietic stem cell transplant or CAR-T cell therapy in the past 6 months AND children with immunosuppression not related to a cancer diagnosis.",
+        "caption": "Table 1. Suggested timing of COViD-19 vaccination in patients with hematologic malignancies Therapy Suggested timing of COvID-19 vaccine Cyclical chemotherapy- prior to starting (i",
+        "hl_keywords": [
+          "source document page contains",
+          "Table 1. Suggested timing of COViD-19 vaccination in patients with hematologic malignancies Therapy Suggested timing of "
+        ],
+        "ll_keywords": [
+          "IWK Oncology/Hematology service clinical guidance on COVID-19 vaccines for children with cancer (both hematologic and solid tumors) at any stage of treatment and/or who have undergone hematopoietic stem cell transplant o",
+          "Table 1. Suggested timing of COViD-19 vaccination in patients with hematologic malignancies Therapy Suggested timing of COvID-19 vaccine Cyclical chemotherapy- prior to starting (i",
+          "healthcare_7083619.pdf"
+        ],
+        "expected_image_path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/healthcare_7083619/auto/images/3f94dcd9b1b33ac555bb59388d7b11918862361f9089e452f25afd13037587c4.jpg"
+      },
+      "source_paths": [
+        "education_3501298.pdf",
+        "education_5138607.pdf",
+        "energy_2357218.pdf",
+        "healthcare_4476277.pdf",
+        "healthcare_7083619.pdf"
+      ],
+      "chunks": 24,
+      "graph_entities": 11,
+      "graph_relationships": 69,
+      "vector_searches": [
+        {
+          "kind": "entities",
+          "count": 24
+        },
+        {
+          "kind": "relationships",
+          "count": 24
+        },
+        {
+          "kind": "chunks",
+          "count": 24
+        }
+      ],
+      "retrieved_images": [
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/healthcare_7083619/auto/images/3f94dcd9b1b33ac555bb59388d7b11918862361f9089e452f25afd13037587c4.jpg",
+          "original_sha256": "e5330edc27321925ae04e0bceaaa1cb4e8326fa1f7050732065d64c672d477ee",
+          "present_in_message_payload": true
+        }
+      ],
+      "representative_image_in_payload": true,
+      "expected_image_sha256": "e5330edc27321925ae04e0bceaaa1cb4e8326fa1f7050732065d64c672d477ee",
+      "image_payloads": 1,
+      "payload_sha256": [
+        "e5330edc27321925ae04e0bceaaa1cb4e8326fa1f7050732065d64c672d477ee"
+      ],
+      "compatibility_only": true
+    },
+    {
+      "query_number": 3,
+      "representative": {
+        "file_ref": "commerce_manufacturing_0501317.pdf",
+        "query": "Locate source evidence in Ocelot HX Kit Revision 2: Overall summary. Fire Maple 300T",
+        "title": "Ocelot HX Kit Revision 2: Overall summary",
+        "caption": "Fire Maple 300T",
+        "hl_keywords": [
+          "source document page contains",
+          "Fire Maple 300T"
+        ],
+        "ll_keywords": [
+          "Ocelot HX Kit Revision 2: Overall summary",
+          "Fire Maple 300T",
+          "commerce_manufacturing_0501317.pdf"
+        ],
+        "expected_image_path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/67a6a9d1667d7cb4a1e95886eee6dec10391a1110631f49167fea216b4e3718e.jpg"
+      },
+      "source_paths": [
+        "commerce_manufacturing_0501317.pdf",
+        "commerce_manufacturing_1927393.pdf",
+        "commerce_manufacturing_2290435.pdf",
+        "commerce_manufacturing_6066619.pdf",
+        "energy_0648106.pdf",
+        "energy_2497225.pdf",
+        "energy_4971670.pdf"
+      ],
+      "chunks": 20,
+      "graph_entities": 10,
+      "graph_relationships": 74,
+      "vector_searches": [
+        {
+          "kind": "entities",
+          "count": 24
+        },
+        {
+          "kind": "relationships",
+          "count": 24
+        },
+        {
+          "kind": "chunks",
+          "count": 24
+        }
+      ],
+      "retrieved_images": [
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_4971670/auto/images/7a5387b571052bda4f73c2211c3cb11a873c8cdd695d5f0d27ab8566a7609474.jpg",
+          "original_sha256": "b355c9c28c0a3d22a1110a00a6973134f0548088d50c821aa1fc598a8c37295b",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/8e64af591ea78acb32700061145d6f74e026bed96c5883eba79de540b41bc8cd.jpg",
+          "original_sha256": "8d3ba543d92f3bf65d14fa47efac314db296c65a76e843bab98ddbad44d614fe",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_0648106/auto/images/33be16c99be85f480dfa0a5915790dfcde39885c0bf6c2d9a87cf06d030680f6.jpg",
+          "original_sha256": "8c13d9533925edaaf1b15c0b61b5c70ddc77e514c587926424c6e78f672a56db",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/b97c23d420e250be66dbf5fe33c2182c83d4a1d0b379d2e098a7dc03e19cdfe9.jpg",
+          "original_sha256": "9b8346fc9f11f25a33f0f219604e4b958b10bca9a63acdfe99011b771feabbc3",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/67a6a9d1667d7cb4a1e95886eee6dec10391a1110631f49167fea216b4e3718e.jpg",
+          "original_sha256": "4f722de3d5955e11333407ef64b3e116f465bb0a633c71091ec881d8991f4aef",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_2290435/auto/images/f9dc78c214b689b72040d31f9d05d374466c9f8ad934321ec8f161f24d3b8c4e.jpg",
+          "original_sha256": "fab0a1d027778180a4bad0f490c8a757a45038aa4aad6f366dfab103a5691a2e",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/29adce759c9f86629bedfd6c3bd49afeccbc5ec0179c8833a781b912d4c085a2.jpg",
+          "original_sha256": "9cc9bfa60270002346c6229b4dfcc3ebe3e17066100f7d3afc036d7e3baddbc6",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/ff5f5c99afb4310aecaacd64149c302524a6a8037d00f3ef580ee8e435edbcc9.jpg",
+          "original_sha256": "0c6ffc5549e11e921b41bddd87d78f22bd3a9d5fc4987e70b30d0fb8e5776677",
+          "present_in_message_payload": true
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+          "original_sha256": "2681c83d2372f7f915a05b9ac7dde5b773ae331f8d1eabee7efd03e9e265f721",
+          "present_in_message_payload": false
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/c0169348b06798325da42360f1b419048cfda7c3aab752326e27c912e2199d2f.jpg",
+          "original_sha256": "babea59df11f35091cb550148b7efd2cbe7b33e899194a667a05985d95295acb",
+          "present_in_message_payload": false
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/97ff9b83a1488beb1ccde5c128481683c079977f25dcf993785d70c2e17b07bc.jpg",
+          "original_sha256": "f6f5815e14452f5367fe19796b69799b7680cb45083c733d1d91d76b0c9a9230",
+          "present_in_message_payload": false
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_2290435/auto/images/618ebf52c0f61128a13fcbe7ab5f05040dc44bda96e7d1356b04001b8f6e1125.jpg",
+          "original_sha256": "8be82b9255c70a6c48a2180a338437480e8fe467e747dfb4f3621ddf232f9a2b",
+          "present_in_message_payload": false
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/e3760371dce96bd0044ec891f30de64e60a1604b94d94a9680a4518a68ab33aa.jpg",
+          "original_sha256": "69ba8a268d1d05cbcf308569890a431e4662571e777dd16a7e739248db37e3ad",
+          "present_in_message_payload": false
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_1927393/auto/images/b3a024255ce45635e1090fbb321f06561178ce12d8565ef258211664ae7676af.jpg",
+          "original_sha256": "4c1c3c1786fa0f30b3f8f57772709e64266f10e2ce19fe898baaefa928fefa84",
+          "present_in_message_payload": false
+        },
+        {
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_2290435/auto/images/e78d4dfa0922be2003c3bb5ff6d7d29709c038d62318c49a3e95c35983edabb4.jpg",
+          "original_sha256": "d70ee937049da9cbe07be08294471aba3bb394f911f2fb79e059a145183fb901",
+          "present_in_message_payload": false
+        }
+      ],
+      "representative_image_in_payload": true,
+      "expected_image_sha256": "4f722de3d5955e11333407ef64b3e116f465bb0a633c71091ec881d8991f4aef",
+      "image_payloads": 8,
+      "payload_sha256": [
+        "b355c9c28c0a3d22a1110a00a6973134f0548088d50c821aa1fc598a8c37295b",
+        "8d3ba543d92f3bf65d14fa47efac314db296c65a76e843bab98ddbad44d614fe",
+        "8c13d9533925edaaf1b15c0b61b5c70ddc77e514c587926424c6e78f672a56db",
+        "9b8346fc9f11f25a33f0f219604e4b958b10bca9a63acdfe99011b771feabbc3",
+        "4f722de3d5955e11333407ef64b3e116f465bb0a633c71091ec881d8991f4aef",
+        "fab0a1d027778180a4bad0f490c8a757a45038aa4aad6f366dfab103a5691a2e",
+        "9cc9bfa60270002346c6229b4dfcc3ebe3e17066100f7d3afc036d7e3baddbc6",
+        "0c6ffc5549e11e921b41bddd87d78f22bd3a9d5fc4987e70b30d0fb8e5776677"
+      ],
+      "compatibility_only": true
+    }
+  ],
+  "candidate_code_sha256": {
+    "raganything/query.py": "442d7431d92fb8560c9e1319f2a42ec940b224cc110ca55360e2fcaf493ee952",
+    "rag-anything-experiments/rag_scripts/structural_graph.py": "17532f80ac01531558858f144b3cc68d50d899989aba59b1bdad7c60adad244f"
+  },
+  "runtime_sources": {
+    "raganything": "/home/kevin/code/massive-storage/.run/final_round_20261025/candidate_source/baseline/raganything/__init__.py",
+    "raganything.processor": "/home/kevin/code/massive-storage/.run/final_round_20261025/candidate_source/baseline/raganything/processor.py",
+    "raganything.query": "/home/kevin/code/massive-storage/.run/final_round_20261025/candidate_source/baseline/raganything/query.py"
+  },
+  "source_storage_unchanged": true,
+  "generation_attempt_details": [],
+  "actual_embedding_requests": [
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 4.180783396004699
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 0.09374148499773582
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 0.14108561600005487
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 0.08626883299439214
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 0.10641184599808184
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 0.10450027200568002
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 0.08427077499800362
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 0.08052139500068733
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "status": 200,
+      "seconds": 0.10566340100194793
+    }
+  ],
+  "embedding_request_count": 9,
+  "limitations": [
+    "Uses a byte-identical disposable index copy to preserve source bytes.",
+    "Keywords supplied explicitly; no answer generation or accuracy measured.",
+    "Queries use source titles/captions for generic interface checks.",
+    "No reranking, model unloading or source-index insertion is performed."
+  ]
+}

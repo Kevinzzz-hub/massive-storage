@@ -1,0 +1,21 @@
+[
+  {
+    "name": "energy_2497225",
+    "original": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/energy_2497225_content_list.json",
+    "original_sha256": "5585457951d22a71befdbce32d6ed67f63edda82be01b54d31235a3e9556eb5f",
+    "prepared": "/home/kevin/code/massive-storage/.run/final_round_20261025/inputs/energy_2497225/energy_2497225/energy_2497225_content_list.json",
+    "prepared_sha256": "c9a43fd099f34cb284cafabf25b29c6d387609c43f623c7ef48d523cb826e38d",
+    "items": 14,
+    "types": {
+      "text": 13,
+      "image": 1
+    },
+    "images": [
+      {
+        "original_reference": "mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+        "sha256": "2681c83d2372f7f915a05b9ac7dde5b773ae331f8d1eabee7efd03e9e265f721"
+      }
+    ]
+  }
+]

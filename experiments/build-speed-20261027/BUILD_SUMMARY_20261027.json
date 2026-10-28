@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-27",
+  "build_measurement_date": "2026-10-26",
+  "handoff_date": "2026-10-27",
+  "answer_accuracy_tested": false,
+  "paid_cloud_api_calls": 0,
+  "offline_tests": 162,
+  "integrity_gate": true,
+  "retrieval_probe_success": true,
+  "official_main_changed": false,
+  "source_tree": "7e2decd0e9d7cccd3b83eefafcbb3c2360f4d0ba",
+  "measured_runs": {
+    "baseline_energy_cold1": {
+      "seconds": 257.88164637999944,
+      "counts": {
+        "chunks": 4,
+        "modal_chunks": 1,
+        "documents": 1,
+        "processed": 1,
+        "chunks_vectors": 4,
+        "entities_vectors": 69,
+        "relationships_vectors": 59
+      }
+    },
+    "grouped_energy_cold2": {
+      "seconds": 160.16245975200218,
+      "counts": {
+        "chunks": 4,
+        "modal_chunks": 1,
+        "documents": 1,
+        "processed": 1,
+        "chunks_vectors": 4,
+        "entities_vectors": 39,
+        "relationships_vectors": 42
+      }
+    },
+    "structural_representative_cold3": {
+      "seconds": 7.102761052999995,
+      "counts": {
+        "chunks": 50,
+        "modal_chunks": 24,
+        "documents": 3,
+        "processed": 3,
+        "chunks_vectors": 50,
+        "entities_vectors": 40,
+        "relationships_vectors": 48
+      }
+    },
+    "structural_corpus100_cold2": {
+      "seconds": 380.20220828600213,
+      "counts": {
+        "chunks": 5067,
+        "modal_chunks": 1469,
+        "documents": 100,
+        "processed": 100,
+        "chunks_vectors": 5067,
+        "entities_vectors": 2861,
+        "relationships_vectors": 4035
+      }
+    },
+    "structural_energy_fixed_cold2": {
+      "seconds": 3.8248390260014276,
+      "counts": {
+        "chunks": 6,
+        "modal_chunks": 1,
+        "documents": 1,
+        "processed": 1,
+        "chunks_vectors": 6,
+        "entities_vectors": 5,
+        "relationships_vectors": 6
+      }
+    }
+  },
+  "single_doc_structural_speedup": 67.42287574115105,
+  "source_item_types": {
+    "text": 13494,
+    "image": 854,
+    "equation": 236,
+    "table": 297
+  },
+  "full_corpus_input_documents": 100
+}

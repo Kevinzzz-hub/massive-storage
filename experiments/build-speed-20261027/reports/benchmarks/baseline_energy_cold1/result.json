@@ -1,0 +1,2310 @@
+{
+  "success": true,
+  "arm": "baseline",
+  "cold_start": true,
+  "wall_seconds": 257.88164637999944,
+  "runner_seconds": 258.8100777960026,
+  "counts": {
+    "chunks": 4,
+    "modal_chunks": 1,
+    "documents": 1,
+    "processed": 1,
+    "chunks_vectors": 4,
+    "entities_vectors": 69,
+    "relationships_vectors": 59
+  },
+  "input_manifest": [
+    {
+      "name": "energy_2497225",
+      "original": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/energy_2497225_content_list.json",
+      "original_sha256": "5585457951d22a71befdbce32d6ed67f63edda82be01b54d31235a3e9556eb5f",
+      "prepared": "/home/kevin/code/massive-storage/.run/final_round_20261025/inputs/energy_2497225/energy_2497225/energy_2497225_content_list.json",
+      "prepared_sha256": "c9a43fd099f34cb284cafabf25b29c6d387609c43f623c7ef48d523cb826e38d",
+      "items": 14,
+      "types": {
+        "text": 13,
+        "image": 1
+      },
+      "images": [
+        {
+          "original_reference": "mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+          "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+          "sha256": "2681c83d2372f7f915a05b9ac7dde5b773ae331f8d1eabee7efd03e9e265f721"
+        }
+      ]
+    }
+  ],
+  "models": {
+    "qwen3.5-rag:latest": "45e07c67b61113f9d1885596868d4a75bde8a04bed0955b8e6ca34130988ca8f",
+    "bge-m3:latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+  },
+  "profile_sha256": "4f8f98c42abcdbbaa0705640ed869e5871c16cb3aea61b71b6d54e995aa2e2f7",
+  "source_root": "/home/kevin/code/massive-storage/.run/final_round_20261025/baseline_source/baseline",
+  "logical_metrics": {
+    "run_id": "f6b0c5a7358244d59c521b0e0ec98f09",
+    "wall_seconds": 257.8946086799988,
+    "logical_calls": {
+      "embedding": {
+        "count": 130,
+        "success": 130,
+        "errors": 0,
+        "cancelled": 0,
+        "input_texts": 132,
+        "input_chars": 25757,
+        "input_images": 0,
+        "output_chars": 0,
+        "sum_call_seconds": 23.974925731006806,
+        "union_busy_seconds": 15.693815356000414,
+        "observed_usage_calls": 0,
+        "observed_usage": {}
+      },
+      "llm": {
+        "count": 4,
+        "success": 4,
+        "errors": 0,
+        "cancelled": 0,
+        "input_texts": 8,
+        "input_chars": 62022,
+        "input_images": 0,
+        "output_chars": 18009,
+        "sum_call_seconds": 210.9183023359983,
+        "union_busy_seconds": 210.9183023359983,
+        "observed_usage_calls": 0,
+        "observed_usage": {}
+      },
+      "vlm": {
+        "count": 1,
+        "success": 1,
+        "errors": 0,
+        "cancelled": 0,
+        "input_texts": 2,
+        "input_chars": 2624,
+        "input_images": 1,
+        "output_chars": 2861,
+        "sum_call_seconds": 27.098034128001018,
+        "union_busy_seconds": 27.098034128001018,
+        "observed_usage_calls": 0,
+        "observed_usage": {}
+      }
+    },
+    "pending_logical_calls": 0,
+    "explicit_retry_events": 0,
+    "all_calls_union_busy_seconds": 253.71015181999974,
+    "stages": {
+      "text_insert": {
+        "count": 1,
+        "sum_seconds": 180.4427717590006,
+        "union_seconds": 180.4427717590006
+      },
+      "modality_description": {
+        "count": 1,
+        "sum_seconds": 27.118754048999108,
+        "union_seconds": 27.118754048999108
+      },
+      "modality_chunk_storage": {
+        "count": 1,
+        "sum_seconds": 0.1266033950014389,
+        "union_seconds": 0.1266033950014389
+      },
+      "modality_main_entities": {
+        "count": 1,
+        "sum_seconds": 0.09891829199841595,
+        "union_seconds": 0.09891829199841595
+      },
+      "modality_entity_relation_extraction": {
+        "count": 1,
+        "sum_seconds": 42.60525228299957,
+        "union_seconds": 42.60525228299957
+      },
+      "modality_merge": {
+        "count": 1,
+        "sum_seconds": 3.4778006660017127,
+        "union_seconds": 3.4778006660017127
+      },
+      "document_status": {
+        "count": 2,
+        "sum_seconds": 0.000456604000646621,
+        "union_seconds": 0.000456604000646621
+      },
+      "modality_pipeline": {
+        "count": 1,
+        "sum_seconds": 73.43381269800011,
+        "union_seconds": 73.43381269800011
+      }
+    },
+    "count_semantics": "logical wrapper attempts; not provider HTTP requests or cache misses",
+    "time_semantics": "wall is elapsed; sums overlap; unions are busy intervals including waits, not GPU time",
+    "token_semantics": "only usage explicitly exposed by return values; absent usage is unknown, not zero usage"
+  },
+  "actual_provider_calls": [
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 5.325822060000064,
+      "request_sha256": "4f790793f9d4a8696cbd18499a3812697e360d0ad4c61dfb9ea338f9d3bbb3cb",
+      "kind": "embedding",
+      "input_texts": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1037,
+        "total_tokens": 1037
+      },
+      "duration_seconds": 3.746692926000833
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "qwen3.5-rag:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 9.116315630002646,
+      "request_sha256": "2b7213c77d34624e4ae56fe538954b78cd7c5f9197b13aedb20e5d75d8cb2f07",
+      "kind": "llm",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3524,
+        "completion_tokens": 1133,
+        "total_tokens": 4657
+      },
+      "duration_seconds": 63.78093162699952
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "qwen3.5-rag:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 72.93953758700081,
+      "request_sha256": "db5b605117535c038637c187555c760f626baa1f78a275fccdb6de08f7296147",
+      "kind": "llm",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3520,
+        "completion_tokens": 1276,
+        "total_tokens": 4796
+      },
+      "duration_seconds": 57.838208796998515
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "qwen3.5-rag:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 130.80785013400236,
+      "request_sha256": "a42aea385e50573183f8044bb1983f2f7157b4f746c612d66abfea4e09ef7f83",
+      "kind": "llm",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3532,
+        "completion_tokens": 1029,
+        "total_tokens": 4561
+      },
+      "duration_seconds": 46.604432352
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 177.46866459900048,
+      "request_sha256": "4d5db1e0ec5414468a1c6ec3fb013f4fd4328313b2a03f8bfc3cb357e91108b1",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 74,
+        "total_tokens": 74
+      },
+      "duration_seconds": 2.813250961000449
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 177.46606647000226,
+      "request_sha256": "4d679af7f07ba747ccee809924e3451fe6af10fb9e0dbf8f0011513d7e374ea0",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 37,
+        "total_tokens": 37
+      },
+      "duration_seconds": 2.8262300959977438
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.34712634000243,
+      "request_sha256": "a7e97b23a25690201d711e3aa8957904bc686a047942eeaee0624e413269d5a1",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.08342247999826213
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.34663946600267,
+      "request_sha256": "469a407e1c0f9bb9a621e4154ef215484e3de61c5c26516f4e3de6f4e797f6e5",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 31
+      },
+      "duration_seconds": 0.11858180799754336
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.45612247499957,
+      "request_sha256": "881e40e00877afa63092a206f93e6e08d64cd538abc9a795d0067b9c8928c724",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 34,
+        "total_tokens": 34
+      },
+      "duration_seconds": 0.07589958700191346
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.4919144600026,
+      "request_sha256": "16617a3e7ce830dd4d2006f95a5c66b31455215536249c3a2e1e11149a3f2b3a",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 36
+      },
+      "duration_seconds": 0.09920588299792144
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.55989528300051,
+      "request_sha256": "5afc76859654bac284d0d950a79964f0a81283d1922c3f78dd6891d2ad2dfdcb",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 31
+      },
+      "duration_seconds": 0.09484664100091322
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.62163783800133,
+      "request_sha256": "d2fbc47ca78ac140ced9a517ffa3382ebc83ac79d257d14cf054cf6ad9eee94a",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 31
+      },
+      "duration_seconds": 0.07771248900098726
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.68103947499912,
+      "request_sha256": "fb4bb718de5579a60c9292dd5bcb270418bd501e066d967f3bd2408f43d3a85b",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 35,
+        "total_tokens": 35
+      },
+      "duration_seconds": 0.06795661300202482
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.72600394999972,
+      "request_sha256": "6ff42d0c06a35f48283dcd66cd87abe00b17330a86e05168caff6eb390ced1a4",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33
+      },
+      "duration_seconds": 0.0746007230009127
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.7752985010011,
+      "request_sha256": "784318386c89b6f0424ba14a038c81a72183d50ec858a893fc9e0aad48ed4981",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 25,
+        "total_tokens": 25
+      },
+      "duration_seconds": 0.1518848009982321
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.82655834899924,
+      "request_sha256": "7fd0c73673446f32dc57a7862f1a24eae2e7e302259e7dec3143f451ac4109dd",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 30,
+        "total_tokens": 30
+      },
+      "duration_seconds": 0.17042273000333807
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 180.95305320600164,
+      "request_sha256": "af3b3848b80571d4cea6728d490f0f00ea6188afcbf7ec971e2598d5b2b7a630",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 31
+      },
+      "duration_seconds": 0.07215417499901378
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.02344398400237,
+      "request_sha256": "cbd4444becbeb36296c59be66c59f0146477ae150a2f8b214ae2c7120a37fa4e",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 26,
+        "total_tokens": 26
+      },
+      "duration_seconds": 0.0722701220001909
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.0508433319992,
+      "request_sha256": "b636611a64261653393ebd8fd226b0bbd482f43f2be3c48d2365b2df2120b71d",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 35,
+        "total_tokens": 35
+      },
+      "duration_seconds": 0.0767241270004888
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.12091827400218,
+      "request_sha256": "4dfc72e528130bd1880f47b2560b9471dd37819a9b9f247163d612c032da1467",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 31
+      },
+      "duration_seconds": 0.06931834100032574
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.1532755690023,
+      "request_sha256": "44b6c0957ba611780544e1e2f8ce6356fccdd0bedc76491c6b31da851df4ea6f",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 32,
+        "total_tokens": 32
+      },
+      "duration_seconds": 0.08708839300015825
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.21619061100137,
+      "request_sha256": "809ae707a10880644633704de2504b57ebf04f7f2e63e63e03e8bab0142e2762",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 39
+      },
+      "duration_seconds": 0.07533927899930859
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.26547470700098,
+      "request_sha256": "ec79548fbaadc70867fc21ae76363f76e4eaff51f852b519a843e1e7c8f38c4c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 50,
+        "total_tokens": 50
+      },
+      "duration_seconds": 0.07164303999888944
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.31744013900243,
+      "request_sha256": "66be6a9661226493370b916f4283ad32d28444a15e98738380f8b5f19bdf9517",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 30,
+        "total_tokens": 30
+      },
+      "duration_seconds": 0.07088916399879963
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.3631240600007,
+      "request_sha256": "091ef8068bfa262ea71e41231726ea2d8465d14b6647eb3a197b8b81bdc79a28",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 29,
+        "total_tokens": 29
+      },
+      "duration_seconds": 0.07629393499883008
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.4138403729994,
+      "request_sha256": "4dbb285759ae5eb992525309c5e0b00cff92baf0b21d46d943b675060f64c2da",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28,
+        "total_tokens": 28
+      },
+      "duration_seconds": 0.07811516400033724
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.46515733600245,
+      "request_sha256": "27303f31639c64e818a058af630c7aeff7a8a4f5bef9393c5d03dee3328fda33",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 31
+      },
+      "duration_seconds": 0.09315317899745423
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.51793324400205,
+      "request_sha256": "babe77235a868193d04d0975696eedd976a8cf3e2ef3e77a100769fbe7b5f9bb",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 30,
+        "total_tokens": 30
+      },
+      "duration_seconds": 0.07370260899915593
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.58400563000032,
+      "request_sha256": "f04f12f3e68d8e5aaabcbf14d719d5c1941db5a0b26e89b0b6ebe4cdabb34d7c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 32,
+        "total_tokens": 32
+      },
+      "duration_seconds": 0.0738575800023682
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.61836758700156,
+      "request_sha256": "156b9f0580da6ea60e2062ec38d4b4f446f07289461069ca79f6d4c881b61663",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 31
+      },
+      "duration_seconds": 0.07360984099796042
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.68443630299953,
+      "request_sha256": "2e9957700807344d6fef507135d984d52aae73dc184550a6acaa0836821bf4f6",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28,
+        "total_tokens": 28
+      },
+      "duration_seconds": 0.06779214500056696
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.71894790400256,
+      "request_sha256": "c32e3e0214267b0ce9f52d5f69bb148c001c61d8e802e4cb520e39a42cb2dc39",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 39
+      },
+      "duration_seconds": 0.08710444199823542
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.7779581270006,
+      "request_sha256": "08ef402ed61496786cd886cb6402bdc6c59e43e239b7b77988f474cb23eef805",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33
+      },
+      "duration_seconds": 0.07727399700161186
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.8325077920017,
+      "request_sha256": "89957ef2631d5e76ca92182043c43a8d7e6eb8be3bc12acb6a57674cca5b2018",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 37,
+        "total_tokens": 37
+      },
+      "duration_seconds": 0.07686212299813633
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.88190327900156,
+      "request_sha256": "cc30050b17e3e38d7831d95e106f02085c739a153df358e31e7aa14149cde6a8",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 36
+      },
+      "duration_seconds": 0.07693755599757424
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.93541140800153,
+      "request_sha256": "085b598b538d6e3bba8f7abb35579d4e52f0c451e7b9515070cd4b63ee914a3a",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 36
+      },
+      "duration_seconds": 0.07518394499857095
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 181.9853976710001,
+      "request_sha256": "4bf63e584104674c3ca348b2cb352ef76b9b2f6995480be92df9883b64d4f60f",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 29,
+        "total_tokens": 29
+      },
+      "duration_seconds": 0.07096152200028882
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.03597298800014,
+      "request_sha256": "b1888c8e2649eeaab4f02af5fa806f4772ec960e7c9c9c783d25823ad9156143",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 36
+      },
+      "duration_seconds": 0.07250586300142459
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.08260666500064,
+      "request_sha256": "f39d7a9148842d872596b809dfc879cab91e3a8f836cc17e04e2b51b0dc83efb",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 49,
+        "total_tokens": 49
+      },
+      "duration_seconds": 0.08570605500062811
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.13424961499913,
+      "request_sha256": "659e8b209e8a47837c84b82b5aaee117ac4f98891aac3e1744c9aed35558b88a",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 42
+      },
+      "duration_seconds": 0.07910381600231631
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.19409925100263,
+      "request_sha256": "b6f840d9811a612e3617b7bfc6c8bbafd46cfd42b65726c3cc1cd2c0a0d02429",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33
+      },
+      "duration_seconds": 0.07226548699691193
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.23881497600087,
+      "request_sha256": "5f7d0896756219c85c5194aa5e984ad15d6eebec56b4c73c5430f9f96077eb14",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 42
+      },
+      "duration_seconds": 0.07805563000147231
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.2928475890003,
+      "request_sha256": "a7764267e97bf5e9f869f7f34ff132293f02073e2446b5e9af99195c9d0f1c39",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 29,
+        "total_tokens": 29
+      },
+      "duration_seconds": 0.09614807300022221
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.34307703100058,
+      "request_sha256": "a62c31b7b61fcd7b1f00aebbe21e3828b821ee965a16c2e7a9191df9cdda6437",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 37,
+        "total_tokens": 37
+      },
+      "duration_seconds": 0.07506970400208957
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.47198085100172,
+      "request_sha256": "e2e8d67e07aa74a99fac78557aae94a7c1cf1700bd422340b0cc06b25d550324",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.06887826199817937
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.47392042000138,
+      "request_sha256": "08620d6cf01dc00e96172d12486d51bdd14b02fe6f510a7872784fbbbfdd1905",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 40,
+        "total_tokens": 40
+      },
+      "duration_seconds": 0.07880466899950989
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.57881866699972,
+      "request_sha256": "6ac2ae4d35f93320664a7446ee062ba10664a35fccab27d4210ffb233dfb92b6",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 43
+      },
+      "duration_seconds": 0.06967705100032617
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.67443574100253,
+      "request_sha256": "18e6517be0d2be3b62624bf2a2e7d9295042f866fecf9fc89cfd9d7da6669950",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 42
+      },
+      "duration_seconds": 0.0704096009976638
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.7955823930024,
+      "request_sha256": "718cdb268fd8f8afec441b6eb98325f7c4b20cd0a85e89e4a620fc88bfcd6b4c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 40,
+        "total_tokens": 40
+      },
+      "duration_seconds": 0.08194567600003211
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.79838012500113,
+      "request_sha256": "48b02e5c32c8a21871189adb667c8f32f18c4b2fbcc30c69aaa987cf4ae6d0c1",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33
+      },
+      "duration_seconds": 0.10530239199943026
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.90335686500111,
+      "request_sha256": "6973302cba9bc85382f200a7b026abb9e91cff5be5fe15b7c4e4e6a0c619f1bc",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 43
+      },
+      "duration_seconds": 0.0750788779987488
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 182.9294860129994,
+      "request_sha256": "691da10db310333d0d82c4f457ba20ff1c63fe07f36750f1b892c0f5dc3dd245",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 46,
+        "total_tokens": 46
+      },
+      "duration_seconds": 0.07550282700321986
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.00459260700154,
+      "request_sha256": "256109755bbc64aaed3d5d2ec01feedb30dbf034d4ea8b24fc7aefc370b9143c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 39
+      },
+      "duration_seconds": 0.08403219300089404
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.14127600199936,
+      "request_sha256": "3d916d1fe937f67133c993561406af76798c29acbb4e1ad4e995293b911e2a27",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 47,
+        "total_tokens": 47
+      },
+      "duration_seconds": 0.07100300200181664
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.13870925100127,
+      "request_sha256": "044114ef0e6b6522c81d19d0267d6526f727d45ab51964a9a6a5e5f4602327bf",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 37,
+        "total_tokens": 37
+      },
+      "duration_seconds": 0.10046040700035519
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.2388446549994,
+      "request_sha256": "d2ba60b55d3f9e264d88f9b1745c5cf41f3e59c732a682bcc4f9733e05942182",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.12156586300261552
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.4094107480014,
+      "request_sha256": "0384309824c927d02a07372e4ebf00e78405ef4642bc63d4a728b7904eefe2fe",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 42
+      },
+      "duration_seconds": 0.10535392699966906
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.40857762000087,
+      "request_sha256": "7c43bd76604f837051b11a81122b60e14cc3a1e749b21e6519a10afc4ece467d",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 31,
+        "total_tokens": 31
+      },
+      "duration_seconds": 0.10675830599939218
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.567100561002,
+      "request_sha256": "e212c9698735e374bb741544a7098fbaa368e94f80849a7aace9e90c249cc72b",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.06697777099907398
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.5681968429999,
+      "request_sha256": "00ff29fc4a7bcf4c095175e670ba378e30259c81d22f69c9fcaf2474afadebb3",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 40,
+        "total_tokens": 40
+      },
+      "duration_seconds": 0.09331341500001145
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.6613323240017,
+      "request_sha256": "90e65bea1e819d0b2270abd840695b3fe1328e21e956f0d0dcb6d0c4513f089e",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 39
+      },
+      "duration_seconds": 0.07203680900056497
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.68811559499954,
+      "request_sha256": "bb8c22e6a31d27a619ba0a88d1df14cce76bc65674d71b5ba95dd9536421a45c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.07634773900281289
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.81404983600078,
+      "request_sha256": "d18ce6f36beb0cf659df6acde980cd7d6d2a7b6bd4195cd730fd87de4cf53015",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 48,
+        "total_tokens": 48
+      },
+      "duration_seconds": 0.0817276519992447
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.814347001,
+      "request_sha256": "b266314e0fee0139046be8e6c5b0c21ef7d8945e402690239de93b795fd5a8c0",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.09543932200176641
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 183.93605193999974,
+      "request_sha256": "c9efdee22402f42348116f9b390d34ba5818085814e8880f66da991b68c191e5",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 36
+      },
+      "duration_seconds": 0.07715117500265478
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.06218056299986,
+      "request_sha256": "1125cf512785ada6d8abecddb60c0ea1e35b90c5ae6e10992411495bea56733d",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 48,
+        "total_tokens": 48
+      },
+      "duration_seconds": 0.06609944100273424
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.06257624700083,
+      "request_sha256": "9ea79bf1b89ab61429981cfdd04bd9ed20b80c1b084f02e8c094653102cc3813",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 30,
+        "total_tokens": 30
+      },
+      "duration_seconds": 0.0931888049999543
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.1554474370023,
+      "request_sha256": "77ca86324ba15f32a741ecdf34b412caacdcf8055c0aacaf077e3a698936d018",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 34,
+        "total_tokens": 34
+      },
+      "duration_seconds": 0.06762386899936246
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.1826134920011,
+      "request_sha256": "d1449a925631622396a4f0f46e37579a400ad7edd0ef556af2c2aba214809081",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 41,
+        "total_tokens": 41
+      },
+      "duration_seconds": 0.06761010699847247
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.25099518999923,
+      "request_sha256": "4811be8fd046c036587f751e94100cfcd29e15ec71f6758f3ab765667c42c6f9",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 34,
+        "total_tokens": 34
+      },
+      "duration_seconds": 0.07257799300350598
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.27751602500211,
+      "request_sha256": "72bc3990003dd3f4fa767b401d4e63e8f3f5b3e9d8ed04ee204686fcca253ec4",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33
+      },
+      "duration_seconds": 0.07520402299996931
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.35239036500207,
+      "request_sha256": "0490dd92d8c8a5c43c25fdf234c68ddf3936196475e9f7de49bd920d7f2dc635",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.07278617799966014
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.38026025600266,
+      "request_sha256": "606a4581cd7b2c4d565cf423edb2cc007778c3fb4c1e80441007e42b3762a872",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 36
+      },
+      "duration_seconds": 0.07909475899941754
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.45210670000233,
+      "request_sha256": "413dad3f18462539c90658730a9f49a1071e38f0049f7460f0225b64e2a6b784",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 24,
+        "total_tokens": 24
+      },
+      "duration_seconds": 0.07647902899770997
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.55491415300276,
+      "request_sha256": "7720883ef677cb93e879c1d248f9b1e51b292cc40a59fe22b7a33178d62a9a00",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 42
+      },
+      "duration_seconds": 0.13163700299992342
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.48669657100254,
+      "request_sha256": "d8d9a6acadbfcb7021fcba12b3a7c2f1b461d0d352863bbf7544ef32cd6b18c7",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28,
+        "total_tokens": 28
+      },
+      "duration_seconds": 0.20059732599838753
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.73666817000048,
+      "request_sha256": "04f3c7c569be7cb83e5641dc4bce889e4a941d2d0638b8961f8d62ec419d26c3",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 39
+      },
+      "duration_seconds": 0.07587615200100117
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.73758868000004,
+      "request_sha256": "9163cf93a0cdb6b4c8242b61e80eec54548a355a44238d7fbf92e179bb925d14",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 37,
+        "total_tokens": 37
+      },
+      "duration_seconds": 0.10188416600067285
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.83914145200106,
+      "request_sha256": "239136dd1bb0099c30f4ecb70dc8290de0c2e666419221c913e6f9b09cc99af1",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 30,
+        "total_tokens": 30
+      },
+      "duration_seconds": 0.0832174600000144
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.86726090600132,
+      "request_sha256": "eb078bc6132a295e65e3009bd1130f19a230dcf448229c5fae3164cc9437a725",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 54,
+        "total_tokens": 54
+      },
+      "duration_seconds": 0.08241969200025778
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.94935054000234,
+      "request_sha256": "5d5111d4011b624e7b7e49e7329d236ee2786b49af5e508742deda3e819371c2",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 46,
+        "total_tokens": 46
+      },
+      "duration_seconds": 0.07763518299907446
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 184.97541265399923,
+      "request_sha256": "189fcfbf9a41e221c3c5465d837fbf31011d4616a41e0521508772ff73a1e787",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28,
+        "total_tokens": 28
+      },
+      "duration_seconds": 0.0771740160016634
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 185.0532565320027,
+      "request_sha256": "d8794f2dd18f478a49ef8a5d577d27f4b70b58c2601a64588c4f1019022a565e",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 43
+      },
+      "duration_seconds": 0.0709136999976181
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 185.07839225800126,
+      "request_sha256": "4d9315d61ad7b2ede2d8bf892981fae434ee544cf184bfe0558872e4bbcbaf0b",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 44,
+        "total_tokens": 44
+      },
+      "duration_seconds": 0.07770866899954854
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 185.1499225410007,
+      "request_sha256": "f61e22e4b58c5ae79bf380e5b1ffb0d1f67b61de0af09d13c978fc71933e5699",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 54,
+        "total_tokens": 54
+      },
+      "duration_seconds": 0.06997858400063706
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 185.18211339700065,
+      "request_sha256": "a57ec3fe1069c0806fdd427db8410657b888bf8d0fbcca49be766120616e2af5",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 58,
+        "total_tokens": 58
+      },
+      "duration_seconds": 0.07409601399922394
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 185.2568708079998,
+      "request_sha256": "62e612a7f61960d5dfd57f87fba6adb9f21930b219643fa94ca12fe8aed36603",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 38,
+        "total_tokens": 38
+      },
+      "duration_seconds": 0.0714193490020989
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "text_insert",
+      "document_at_start": null,
+      "start_seconds": 185.28304172500066,
+      "request_sha256": "82d47e7125f0a7e932b9db152399cca13865c0e83b9b20822db93cc837734870",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 50,
+        "total_tokens": 50
+      },
+      "duration_seconds": 0.07011253200107603
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "qwen3.5-rag:latest",
+      "phase_at_start": "modality_description",
+      "document_at_start": null,
+      "start_seconds": 185.41455675500038,
+      "request_sha256": "63ed33b8afd10932d826aa8037f1874156a0d44b4951a6164984b887087c8911",
+      "kind": "vlm",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1087,
+        "completion_tokens": 578,
+        "total_tokens": 1665
+      },
+      "duration_seconds": 27.071971501001826
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_chunk_storage",
+      "document_at_start": null,
+      "start_seconds": 212.51799565500187,
+      "request_sha256": "8f65c92bb7006e9db408cf6f95ba0d31f16617f2f405f7de970f096f6af53876",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 672,
+        "total_tokens": 672
+      },
+      "duration_seconds": 0.10088573699977132
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_main_entities",
+      "document_at_start": null,
+      "start_seconds": 212.64376350800012,
+      "request_sha256": "3f982458cc4742f925eedbfbe80249b55cd174df6860ee1175eb6d6e90719032",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 85,
+        "total_tokens": 85
+      },
+      "duration_seconds": 0.06916652799918666
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "qwen3.5-rag:latest",
+      "phase_at_start": "modality_entity_relation_extraction",
+      "document_at_start": null,
+      "start_seconds": 212.7443653040027,
+      "request_sha256": "3769afbb0056786f2278ce684d6e1d9e0282cfc35030026384ca777ec58636f4",
+      "kind": "llm",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3783,
+        "completion_tokens": 945,
+        "total_tokens": 4728
+      },
+      "duration_seconds": 42.577165784998215
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.37398681800187,
+      "request_sha256": "c0f1e2db1b96d70d0b73f484315e7be744df3d8f13199c78ae485dd690cf2a3c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 24,
+        "total_tokens": 24
+      },
+      "duration_seconds": 0.06545643599747564
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.3743927960022,
+      "request_sha256": "04f50883c16321fb18d465257e5b636cc5677fae3a7a449f6bb1b728e80bc6bd",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 34,
+        "total_tokens": 34
+      },
+      "duration_seconds": 0.09168815199882374
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.46576942500178,
+      "request_sha256": "e3ca0bdb792d1835d8e5c5541e765dfeacc832b7554ed767c3d8833fc31d3656",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 29,
+        "total_tokens": 29
+      },
+      "duration_seconds": 0.061975626998901134
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.4922430350016,
+      "request_sha256": "c4ba36053e1daaee60afe42b009f3e33c00963709d4ce149e3b5428e50bcadff",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 22,
+        "total_tokens": 22
+      },
+      "duration_seconds": 0.25373711499923957
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.55581687599988,
+      "request_sha256": "04beefa4084f0f857699e670072ae80cf359be8cd8200120efa6e22c96afb512",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 39
+      },
+      "duration_seconds": 0.1908864180004457
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.79618610000034,
+      "request_sha256": "557c34635e94798a64e4cc13bfba932316a6cc73365e32f766960b7223e8734b",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 21,
+        "total_tokens": 21
+      },
+      "duration_seconds": 0.07749584799967124
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.7965895310008,
+      "request_sha256": "491778703aabc6a0b2378b0ad0b526ae0f48977704eabb8f1cb77cb3afa305a6",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 21,
+        "total_tokens": 21
+      },
+      "duration_seconds": 0.07805183099844726
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.92297430700273,
+      "request_sha256": "5c839b37afe9a303c797b4e8a4529231f7f0e7df7624b075ebe4b02f297bb21d",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19
+      },
+      "duration_seconds": 0.06921912499819882
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 255.93129596500148,
+      "request_sha256": "9d65fe747109c624b9ae54daebadc8ce8625b1bca0e7745ab626baf532668967",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 29,
+        "total_tokens": 29
+      },
+      "duration_seconds": 0.08834111399846734
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.0192961690009,
+      "request_sha256": "ef5290f4b9009a33b6326fc78d88d81f32c2e2baaf29dcb3e6632dea1a1e56d7",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33
+      },
+      "duration_seconds": 0.06902462500147521
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.04572227800236,
+      "request_sha256": "7791cceccafc42299c1eb3aae2faa233ef58a4b92ef5d2dc09d695e26c329530",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 26,
+        "total_tokens": 26
+      },
+      "duration_seconds": 0.06844564099810668
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.11498344600113,
+      "request_sha256": "e302da31d04d66c53b4204132e582d363c9b57f406a76133e9c9f83be15acb4c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19
+      },
+      "duration_seconds": 0.0679193750002014
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.1410425760005,
+      "request_sha256": "aacfc0753760b8654ff6c1e764f77ad7e6675446a8d2824de326bad9151e7c5e",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 26,
+        "total_tokens": 26
+      },
+      "duration_seconds": 0.0699464480021561
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.21162937400004,
+      "request_sha256": "378feed8a48afd36f78da247d3743b599bbe03cb9e1f12d179959991003075d3",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 28,
+        "total_tokens": 28
+      },
+      "duration_seconds": 0.06635595600164379
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.23768525000196,
+      "request_sha256": "39d8642d4740a53729b58d817461cc3385508242488f4de38b166ec137261e95",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 26,
+        "total_tokens": 26
+      },
+      "duration_seconds": 0.0634582530001353
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.3262139260005,
+      "request_sha256": "05f4bde8693103fe1f0673a91a854ec1fa1ceb3242244385d921dc44b360aa72",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 23,
+        "total_tokens": 23
+      },
+      "duration_seconds": 0.06998732799911522
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.4466306739996,
+      "request_sha256": "b34019c8432fe02586c88f196cc739f483f70e6d1bb24c5a2c11459607d7658a",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 22,
+        "total_tokens": 22
+      },
+      "duration_seconds": 0.07205909299955238
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.44584233299975,
+      "request_sha256": "3be55d3058dce34acb9b0e5a1b86f96878efe7f6f0885240c9753cdbca6dfeef",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 23,
+        "total_tokens": 23
+      },
+      "duration_seconds": 0.08650539200243657
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.55772382000214,
+      "request_sha256": "3860b216634ed16813c1d4bb1b13510d4f530b25cf3558e6038ad65deedf758f",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 21,
+        "total_tokens": 21
+      },
+      "duration_seconds": 0.07364861099995323
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.65623116700226,
+      "request_sha256": "1664816d16cc704fb5990a711edd20bce461e7c77a91acbaa763577c6e8dcb17",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 29,
+        "total_tokens": 29
+      },
+      "duration_seconds": 0.07006279800043558
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.75122845200167,
+      "request_sha256": "8b2005e44bd8c53893739e3287cd6fdc2db96a09aa81934f1bac034a6848cce5",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 32,
+        "total_tokens": 32
+      },
+      "duration_seconds": 0.071045945998776
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.8740601490026,
+      "request_sha256": "cd58eb26f4bb344e08c9c505f4312e79a9c0fd0c853c93a967bc7f82ec015f1c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 26,
+        "total_tokens": 26
+      },
+      "duration_seconds": 0.06228674199883244
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.8745082810019,
+      "request_sha256": "733ef1886fdd41edea39768089e609d19bfcda000c428f10ed055abdf1d0b24b",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 23,
+        "total_tokens": 23
+      },
+      "duration_seconds": 0.08802534499773174
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.9633382739994,
+      "request_sha256": "9dbe05d51008d2b51495b7341458ba057e95d70acf96e1e88a39affc96ee7429",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 18,
+        "total_tokens": 18
+      },
+      "duration_seconds": 0.07149471000229823
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 256.98942990700016,
+      "request_sha256": "18b05a7be18046486458eb1ff6cb3fd0fdf1ba4f5547cf04ff5a43cd8d1810c2",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33
+      },
+      "duration_seconds": 0.07295938300012494
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.0620711570009,
+      "request_sha256": "1fc784d26596ffbaf01255372cbe750ec9e9ada5cacb0919061af17b3628ee7c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 22,
+        "total_tokens": 22
+      },
+      "duration_seconds": 0.06845192300170311
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.18013914699986,
+      "request_sha256": "d92f18425ab1752642f0c97d1fed12fd8de733f9ac047126d860caf0b4a7ba2c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 27,
+        "total_tokens": 27
+      },
+      "duration_seconds": 0.0630207270005485
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.1798403130015,
+      "request_sha256": "2f97f632c52a02bc4c142b429ca362c93b74c99d5ad7d629cf6cd68bb2f732d3",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 29,
+        "total_tokens": 29
+      },
+      "duration_seconds": 0.08994122199874255
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.2693957690026,
+      "request_sha256": "0467a158f8bc66d1ee11d5f00de7f24db62b267283abe7edeb56f45fdcdfb6c8",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 43
+      },
+      "duration_seconds": 0.08846513699973002
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.38238512500175,
+      "request_sha256": "2845775a24800821acd348a76ed13272d1e19ebc77f4efb2ba7457aaabb2d92c",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.07741638500010595
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.4843690180023,
+      "request_sha256": "ba1d27ad4d82649eb278ec6b4ae403ac3a3bfe826fd23bacdc6283d5ad10be7e",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.08151629399799276
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.59069255600116,
+      "request_sha256": "116985a7302f7e0167a114fe5560bb725fae5a24399ffc9de9e6e6bec20eb265",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.07606649800072773
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.6913190930027,
+      "request_sha256": "201e0ddf19cbc8148eab36a1402a036e15dedaf04eaad296002445f55703e7a6",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 55,
+        "total_tokens": 55
+      },
+      "duration_seconds": 0.07339020599829382
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.7892803870018,
+      "request_sha256": "15a5e092e04baec6e660ab818478a8c866faf75c761bb83dcdc54e1f49ad9713",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 43
+      },
+      "duration_seconds": 0.08218718599891872
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 257.8962538980013,
+      "request_sha256": "f3582d3cfd86a1e8b891acfe5ca518779bbec782488bf20ce3451fde262d39d4",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 43
+      },
+      "duration_seconds": 0.08166729699951247
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 258.00322006900024,
+      "request_sha256": "d50894ebba64007701de35080e7eab159eb4b24b13a06ec18fdf64d54ead8b05",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 43
+      },
+      "duration_seconds": 0.07610805200238246
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 258.1043869620007,
+      "request_sha256": "6407b4166dddd37ff13f2f61efda6f1e4c63d7176c43c6fae409771d4b1a4b64",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.07676507100040908
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 258.2056702930022,
+      "request_sha256": "f9e0a98609e6b58e03eb92354f109261701c3012f92fe2ba4b808d997bc7146d",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 49,
+        "total_tokens": 49
+      },
+      "duration_seconds": 0.07311345400012215
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 258.3027563050018,
+      "request_sha256": "614e0fe2a3a830b93fb3b4ee8516c394812c544b4ddb4327cdc003b41031de4e",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 49,
+        "total_tokens": 49
+      },
+      "duration_seconds": 0.0763021189995925
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 258.4041457759995,
+      "request_sha256": "432a2f5743c8056ba79958319b1849c2ce4105928922815757df36e5c9a454a4",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.07612882200191962
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 258.5049195249994,
+      "request_sha256": "76ca6bed09b15426ad80dee2ada69916ba8c68297e07d5d1a6602943c00276e8",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 53,
+        "total_tokens": 53
+      },
+      "duration_seconds": 0.07537779500125907
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 258.6051655520023,
+      "request_sha256": "8f87667fa07a1e7bd2042f2a859e50b38da2b66ec97a0da7f2d7aa6aab6636d3",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 45,
+        "total_tokens": 45
+      },
+      "duration_seconds": 0.07684683399929781
+    },
+    {
+      "path": "/v1/embeddings",
+      "model": "bge-m3:latest",
+      "phase_at_start": "modality_merge",
+      "document_at_start": null,
+      "start_seconds": 258.7065286020006,
+      "request_sha256": "08d04be147b7cc8a3526a7e8bf67879b85edd57f5474e5c8c805ca3b8880394e",
+      "kind": "embedding",
+      "input_texts": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 49,
+        "total_tokens": 49
+      },
+      "duration_seconds": 0.07239342100001522
+    }
+  ],
+  "grouped_stats": null,
+  "grouped_profile": null,
+  "source_paths_verified": true,
+  "paid_provider_calls": 0,
+  "limitations": [
+    "Matched model-cold local sample; not official competition timing.",
+    "No answer accuracy measured. Grouped graph changes extraction and provenance.",
+    "Phase labels use the serial document stage active at request start."
+  ]
+}

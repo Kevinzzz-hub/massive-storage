@@ -1,0 +1,931 @@
+{
+  "success": false,
+  "candidate_gate": true,
+  "active_candidate_gate_runs": [
+    "baseline_energy_cold1",
+    "grouped_energy_cold2",
+    "structural_corpus100_cold2",
+    "structural_energy_fixed_cold1",
+    "structural_energy_fixed_cold2",
+    "structural_representative_cold2",
+    "structural_representative_cold3"
+  ],
+  "excluded_with_passing_replacement": [
+    "structural_corpus100_cold1",
+    "structural_energy_cold1"
+  ],
+  "inherited_issues_present": true,
+  "strict_all_items_pass": false,
+  "source": {
+    "success": true,
+    "errors": [],
+    "baseline_commit": "255d02ef0fd5ee53e736a0b3dfbbd86be6a1ec9d",
+    "baseline_verified_files": 85,
+    "candidate_changed_original_files": [
+      "baseline/rag-anything-experiments/rag_scripts/rag_build_index_vllm.py"
+    ],
+    "candidate_missing_original_files": [],
+    "candidate_added_files": [
+      "baseline/.env",
+      "baseline/rag-anything-experiments/rag_scripts/calculate_final_score.py",
+      "baseline/rag-anything-experiments/rag_scripts/grouped_graph_extraction.py",
+      "baseline/rag-anything-experiments/rag_scripts/structural_graph.py",
+      "baseline/rag-anything-experiments/utils/judger.py",
+      "baseline/raganything/build_metrics.py",
+      "baseline/tests/test_build_metrics.py",
+      "baseline/tests/test_grouped_graph_extraction.py",
+      "baseline/tests/test_structural_graph.py"
+    ],
+    "unchanged_frozen_files": [
+      "baseline/.env.example",
+      "baseline/baseline.cloud-optimized.env",
+      "baseline/local_services/cloud_generation.py",
+      "baseline/local_services/reranker_server.py",
+      "baseline/rag-anything-experiments/rag_scripts/rag_uvicorn_server_vllm.py",
+      "baseline/raganything/__init__.py",
+      "baseline/raganything/base.py",
+      "baseline/raganything/batch.py",
+      "baseline/raganything/batch_parser.py",
+      "baseline/raganything/config.py",
+      "baseline/raganything/enhanced_markdown.py",
+      "baseline/raganything/evidence_selection.py",
+      "baseline/raganything/modalprocessors.py",
+      "baseline/raganything/page_evidence.py",
+      "baseline/raganything/parser.py",
+      "baseline/raganything/processor.py",
+      "baseline/raganything/prompt.py",
+      "baseline/raganything/query.py",
+      "baseline/raganything/raganything.py",
+      "baseline/raganything/telemetry.py",
+      "baseline/raganything/utils.py",
+      "baseline/raganything/visual_recall.py",
+      "baseline/tests/test_cloud_calibration.py",
+      "baseline/tests/test_cloud_http_diagnostics.py",
+      "baseline/tests/test_cloud_visual_review.py",
+      "baseline/tests/test_final_cloud_limits.py",
+      "baseline/tests/test_rag_server_rerank.py",
+      "baseline/tests/test_rag_server_warmup.py"
+    ],
+    "frozen_source_changes": []
+  },
+  "benchmark_runs": [
+    {
+      "success": true,
+      "candidate_gate": true,
+      "recommendation": "pending_answer_accuracy",
+      "name": "baseline_energy_cold1",
+      "arm": "baseline",
+      "wall_seconds": 257.88164637999944,
+      "errors": [],
+      "warnings": [],
+      "inherited_issues": [
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "FOWT System Components (image)",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Image",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Towers",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Complete System",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Floating Offshore Wind Turbine",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Blue",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Green",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Red",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Light Blue",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Blue Rectangle",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Brown Rectangle",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Blades",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Cylindrical Component",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Draft",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Mooring Chains",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Red Lines",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Tower",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FOWT System Components (image)<SEP>Image",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FOWT System Components (image)<SEP>Towers",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FOWT System Components (image)<SEP>Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Complete System<SEP>FOWT System Components (image)",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FOWT System Components (image)<SEP>Floating Offshore Wind Turbine",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Blue<SEP>FOWT System Components (image)",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FOWT System Components (image)<SEP>Green",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FOWT System Components (image)<SEP>Red",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FOWT System Components (image)<SEP>Light Blue",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Blue Rectangle<SEP>FOWT System Components (image)",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Brown Rectangle<SEP>FOWT System Components (image)",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Blades<SEP>FOWT System Components (image)",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Cylindrical Component<SEP>FOWT System Components (image)",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Draft<SEP>FOWT System Components (image)",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FOWT System Components (image)<SEP>Mooring Chains",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Image<SEP>Towers",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Image<SEP>Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Complete System<SEP>Towers",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Spar Platform<SEP>Towers",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Complete System<SEP>Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Blue Rectangle<SEP>Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Brown Rectangle<SEP>Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Draft<SEP>Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine<SEP>Red Lines",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Blades<SEP>Tower",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Cylindrical Component<SEP>Tower",
+          "missing_chunk_ids": [
+            "chunk-7378a55d9975fef4c94f52c567f6cc07"
+          ]
+        }
+      ],
+      "inherited_issue_counts": {
+        "missing_modal_entity_chunk_mapping": 18,
+        "missing_modal_relation_chunk_mapping": 26
+      },
+      "documents": 1,
+      "chunks": 4,
+      "chunk_vectors": 4,
+      "nodes": 69,
+      "edges": 59,
+      "source_images_checked": 1,
+      "all_source_files_and_images_unchanged": true,
+      "structural": null,
+      "excluded_from_candidate_gate": false
+    },
+    {
+      "success": true,
+      "candidate_gate": true,
+      "recommendation": "pending_answer_accuracy",
+      "name": "grouped_energy_cold2",
+      "arm": "grouped",
+      "wall_seconds": 160.16245975200218,
+      "errors": [],
+      "warnings": [],
+      "inherited_issues": [
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Floating Offshore Wind Turbine System Breakdown (image)",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "FIGURE 1",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "System Components",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Tower",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Complete System",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Variable Ballast",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Permanent Ballast",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Wind Turbine Nacelle",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Mooring Lines",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Seabed",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "b_base",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "d_tip",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "t_top",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "l",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_entity_chunk_mapping",
+          "entity": "Steel Tower Structure",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FIGURE 1<SEP>Floating Offshore Wind Turbine System Breakdown (image)",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>System Components",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>Tower",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Complete System<SEP>Floating Offshore Wind Turbine System Breakdown (image)",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>Variable Ballast",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>Permanent Ballast",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>Wind Turbine Nacelle",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>Mooring Lines",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>Seabed",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>b_base",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>d_tip",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>t_top",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>l",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Floating Offshore Wind Turbine System Breakdown (image)<SEP>Steel Tower Structure",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "FIGURE 1<SEP>System Components",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Tower<SEP>b_base",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Tower<SEP>d_tip",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Tower<SEP>t_top",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Tower<SEP>l",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Tower<SEP>Wind Turbine Nacelle",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Spar Platform<SEP>Variable Ballast",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Permanent Ballast<SEP>Spar Platform",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Complete System<SEP>Mooring Lines",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        },
+        {
+          "kind": "missing_modal_relation_chunk_mapping",
+          "relation": "Complete System<SEP>Seabed",
+          "missing_chunk_ids": [
+            "chunk-01f40bc782e1db9f95bc48c2443ce70b"
+          ]
+        }
+      ],
+      "inherited_issue_counts": {
+        "missing_modal_entity_chunk_mapping": 16,
+        "missing_modal_relation_chunk_mapping": 25
+      },
+      "documents": 1,
+      "chunks": 4,
+      "chunk_vectors": 4,
+      "nodes": 39,
+      "edges": 42,
+      "source_images_checked": 1,
+      "all_source_files_and_images_unchanged": true,
+      "structural": null,
+      "excluded_from_candidate_gate": false
+    },
+    {
+      "name": "structural_corpus100_cold1",
+      "arm": "structural",
+      "success": false,
+      "candidate_gate": false,
+      "recommendation": "superseded_do_not_use",
+      "audit_exception_type": "ParseError",
+      "errors": [
+        "audit failed: ParseError: not well-formed (invalid token): line 4587, column 141"
+      ],
+      "excluded_from_candidate_gate": true,
+      "supersession": {
+        "known_defect": "GraphML_ParseError",
+        "required_replacement": "structural_corpus100_cold2",
+        "replacement_present": true,
+        "exact_input_match": true,
+        "replacement_integrity_passed": true
+      }
+    },
+    {
+      "success": true,
+      "candidate_gate": true,
+      "recommendation": "pending_answer_accuracy",
+      "name": "structural_corpus100_cold2",
+      "arm": "structural",
+      "wall_seconds": 380.20220828600213,
+      "errors": [],
+      "warnings": [],
+      "inherited_issues": [],
+      "inherited_issue_counts": {},
+      "documents": 100,
+      "chunks": 5067,
+      "chunk_vectors": 5067,
+      "nodes": 2861,
+      "edges": 4035,
+      "source_images_checked": 1375,
+      "all_source_files_and_images_unchanged": true,
+      "structural": {
+        "raw_modal_items": 1387,
+        "registered_modal_items": 1387,
+        "inventory_documents": 100,
+        "incompatible_image_header_chunks": [],
+        "semantic_equivalence": false,
+        "requires_answer_validation": true
+      },
+      "excluded_from_candidate_gate": false
+    },
+    {
+      "success": true,
+      "candidate_gate": false,
+      "recommendation": "superseded_do_not_use",
+      "name": "structural_energy_cold1",
+      "arm": "structural",
+      "wall_seconds": 10.417314176000218,
+      "errors": [],
+      "warnings": [
+        "Frozen query cannot inject images from legacy Image: header; experimental run superseded after fix"
+      ],
+      "inherited_issues": [],
+      "inherited_issue_counts": {},
+      "documents": 1,
+      "chunks": 6,
+      "chunk_vectors": 6,
+      "nodes": 5,
+      "edges": 6,
+      "source_images_checked": 1,
+      "all_source_files_and_images_unchanged": true,
+      "structural": {
+        "raw_modal_items": 1,
+        "registered_modal_items": 1,
+        "inventory_documents": 1,
+        "incompatible_image_header_chunks": [
+          "chunk-069a80f44daaa8e958d90c4fd81d55c8"
+        ],
+        "semantic_equivalence": false,
+        "requires_answer_validation": true
+      },
+      "excluded_from_candidate_gate": true,
+      "supersession": {
+        "known_defect": "incompatible_image_header",
+        "required_replacement": "structural_energy_fixed_cold1",
+        "replacement_present": true,
+        "exact_input_match": true,
+        "replacement_integrity_passed": true
+      }
+    },
+    {
+      "success": true,
+      "candidate_gate": true,
+      "recommendation": "pending_answer_accuracy",
+      "name": "structural_energy_fixed_cold1",
+      "arm": "structural",
+      "wall_seconds": 5.190889170000446,
+      "errors": [],
+      "warnings": [],
+      "inherited_issues": [],
+      "inherited_issue_counts": {},
+      "documents": 1,
+      "chunks": 6,
+      "chunk_vectors": 6,
+      "nodes": 5,
+      "edges": 6,
+      "source_images_checked": 1,
+      "all_source_files_and_images_unchanged": true,
+      "structural": {
+        "raw_modal_items": 1,
+        "registered_modal_items": 1,
+        "inventory_documents": 1,
+        "incompatible_image_header_chunks": [],
+        "semantic_equivalence": false,
+        "requires_answer_validation": true
+      },
+      "excluded_from_candidate_gate": false
+    },
+    {
+      "success": true,
+      "candidate_gate": true,
+      "recommendation": "pending_answer_accuracy",
+      "name": "structural_energy_fixed_cold2",
+      "arm": "structural",
+      "wall_seconds": 3.8248390260014276,
+      "errors": [],
+      "warnings": [],
+      "inherited_issues": [],
+      "inherited_issue_counts": {},
+      "documents": 1,
+      "chunks": 6,
+      "chunk_vectors": 6,
+      "nodes": 5,
+      "edges": 6,
+      "source_images_checked": 1,
+      "all_source_files_and_images_unchanged": true,
+      "structural": {
+        "raw_modal_items": 1,
+        "registered_modal_items": 1,
+        "inventory_documents": 1,
+        "incompatible_image_header_chunks": [],
+        "semantic_equivalence": false,
+        "requires_answer_validation": true
+      },
+      "excluded_from_candidate_gate": false
+    },
+    {
+      "success": true,
+      "candidate_gate": true,
+      "recommendation": "pending_answer_accuracy",
+      "name": "structural_representative_cold2",
+      "arm": "structural",
+      "wall_seconds": 9.020528255998215,
+      "errors": [],
+      "warnings": [],
+      "inherited_issues": [],
+      "inherited_issue_counts": {},
+      "documents": 3,
+      "chunks": 50,
+      "chunk_vectors": 50,
+      "nodes": 40,
+      "edges": 48,
+      "source_images_checked": 22,
+      "all_source_files_and_images_unchanged": true,
+      "structural": {
+        "raw_modal_items": 23,
+        "registered_modal_items": 23,
+        "inventory_documents": 3,
+        "incompatible_image_header_chunks": [],
+        "semantic_equivalence": false,
+        "requires_answer_validation": true
+      },
+      "excluded_from_candidate_gate": false
+    },
+    {
+      "success": true,
+      "candidate_gate": true,
+      "recommendation": "pending_answer_accuracy",
+      "name": "structural_representative_cold3",
+      "arm": "structural",
+      "wall_seconds": 7.102761052999995,
+      "errors": [],
+      "warnings": [],
+      "inherited_issues": [],
+      "inherited_issue_counts": {},
+      "documents": 3,
+      "chunks": 50,
+      "chunk_vectors": 50,
+      "nodes": 40,
+      "edges": 48,
+      "source_images_checked": 22,
+      "all_source_files_and_images_unchanged": true,
+      "structural": {
+        "raw_modal_items": 23,
+        "registered_modal_items": 23,
+        "inventory_documents": 3,
+        "incompatible_image_header_chunks": [],
+        "semantic_equivalence": false,
+        "requires_answer_validation": true
+      },
+      "excluded_from_candidate_gate": false
+    }
+  ],
+  "grouped_text_comparisons": [
+    {
+      "baseline": "baseline_energy_cold1",
+      "grouped": "grouped_energy_cold2",
+      "text_chunk_ids_and_content_equal": true,
+      "text_chunks": 3,
+      "all_modal_descriptions_equal": null,
+      "explanation": "Generated modal descriptions and semantic graph may differ."
+    }
+  ],
+  "incomplete_or_failed_runs_excluded": [
+    "grouped_energy_cold1"
+  ],
+  "model_api_calls": 0,
+  "interpretation": "Artifact integrity only; candidate_gate excludes known historical defects only after exact-input corrected artifacts pass integrity; inherited reverse-map defects remain explicit. It is not answer accuracy, semantic equivalence, or permission to submit."
+}

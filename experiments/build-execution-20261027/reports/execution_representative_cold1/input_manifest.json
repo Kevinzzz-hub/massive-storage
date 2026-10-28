@@ -1,0 +1,154 @@
+[
+  {
+    "name": "energy_2497225",
+    "original": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/energy_2497225_content_list.json",
+    "original_sha256": "5585457951d22a71befdbce32d6ed67f63edda82be01b54d31235a3e9556eb5f",
+    "prepared": "/home/kevin/code/massive-storage/.run/final_round_20261025/inputs/commerce_manufacturing_0501317+energy_2497225+healthcare_7083619/energy_2497225/energy_2497225_content_list.json",
+    "prepared_sha256": "c9a43fd099f34cb284cafabf25b29c6d387609c43f623c7ef48d523cb826e38d",
+    "items": 14,
+    "types": {
+      "text": 13,
+      "image": 1
+    },
+    "images": [
+      {
+        "original_reference": "mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/energy_2497225/auto/images/95e96dfe2ba4b1359730d6a37867833828a50a5644e9a30879d5dee4a4401b42.jpg",
+        "sha256": "2681c83d2372f7f915a05b9ac7dde5b773ae331f8d1eabee7efd03e9e265f721"
+      }
+    ]
+  },
+  {
+    "name": "healthcare_7083619",
+    "original": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/healthcare_7083619/auto/healthcare_7083619_content_list.json",
+    "original_sha256": "da378327ef165babb2d491728b97d0af034fb11b44fada82f9faf92c3e2cffce",
+    "prepared": "/home/kevin/code/massive-storage/.run/final_round_20261025/inputs/commerce_manufacturing_0501317+energy_2497225+healthcare_7083619/healthcare_7083619/healthcare_7083619_content_list.json",
+    "prepared_sha256": "e3288c672be27ebb6d7c31b5a9a7e4d79a8b0276b261ac4eecf3433c508fe239",
+    "items": 58,
+    "types": {
+      "text": 56,
+      "table": 2
+    },
+    "images": [
+      {
+        "original_reference": "mineru-parsed/healthcare_7083619/auto/images/3f94dcd9b1b33ac555bb59388d7b11918862361f9089e452f25afd13037587c4.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/healthcare_7083619/auto/images/3f94dcd9b1b33ac555bb59388d7b11918862361f9089e452f25afd13037587c4.jpg",
+        "sha256": "e5330edc27321925ae04e0bceaaa1cb4e8326fa1f7050732065d64c672d477ee"
+      }
+    ]
+  },
+  {
+    "name": "commerce_manufacturing_0501317",
+    "original": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/commerce_manufacturing_0501317_content_list.json",
+    "original_sha256": "bc57a613807d3baa631407ecc6bc2fc539406c3c4cd51bb2f0549c008b07045a",
+    "prepared": "/home/kevin/code/massive-storage/.run/final_round_20261025/inputs/commerce_manufacturing_0501317+energy_2497225+healthcare_7083619/commerce_manufacturing_0501317/commerce_manufacturing_0501317_content_list.json",
+    "prepared_sha256": "02462af472553aa55f9786a2d1604553e72a319b33d3df0c9d1154a7d7b190ee",
+    "items": 55,
+    "types": {
+      "text": 35,
+      "image": 20
+    },
+    "images": [
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/8e64af591ea78acb32700061145d6f74e026bed96c5883eba79de540b41bc8cd.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/8e64af591ea78acb32700061145d6f74e026bed96c5883eba79de540b41bc8cd.jpg",
+        "sha256": "8d3ba543d92f3bf65d14fa47efac314db296c65a76e843bab98ddbad44d614fe"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/67a6a9d1667d7cb4a1e95886eee6dec10391a1110631f49167fea216b4e3718e.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/67a6a9d1667d7cb4a1e95886eee6dec10391a1110631f49167fea216b4e3718e.jpg",
+        "sha256": "4f722de3d5955e11333407ef64b3e116f465bb0a633c71091ec881d8991f4aef"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/ff5f5c99afb4310aecaacd64149c302524a6a8037d00f3ef580ee8e435edbcc9.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/ff5f5c99afb4310aecaacd64149c302524a6a8037d00f3ef580ee8e435edbcc9.jpg",
+        "sha256": "0c6ffc5549e11e921b41bddd87d78f22bd3a9d5fc4987e70b30d0fb8e5776677"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/e3760371dce96bd0044ec891f30de64e60a1604b94d94a9680a4518a68ab33aa.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/e3760371dce96bd0044ec891f30de64e60a1604b94d94a9680a4518a68ab33aa.jpg",
+        "sha256": "69ba8a268d1d05cbcf308569890a431e4662571e777dd16a7e739248db37e3ad"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/c0169348b06798325da42360f1b419048cfda7c3aab752326e27c912e2199d2f.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/c0169348b06798325da42360f1b419048cfda7c3aab752326e27c912e2199d2f.jpg",
+        "sha256": "babea59df11f35091cb550148b7efd2cbe7b33e899194a667a05985d95295acb"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/a50f079ec902d437b749c8ced4f8b86ad27246e47d7b05d3489d7899c6a71779.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/a50f079ec902d437b749c8ced4f8b86ad27246e47d7b05d3489d7899c6a71779.jpg",
+        "sha256": "2495328f33c66e10a4be10c1a99223f3e93b068c28b41394cbbdf3256fc6b348"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/97ff9b83a1488beb1ccde5c128481683c079977f25dcf993785d70c2e17b07bc.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/97ff9b83a1488beb1ccde5c128481683c079977f25dcf993785d70c2e17b07bc.jpg",
+        "sha256": "f6f5815e14452f5367fe19796b69799b7680cb45083c733d1d91d76b0c9a9230"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/29adce759c9f86629bedfd6c3bd49afeccbc5ec0179c8833a781b912d4c085a2.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/29adce759c9f86629bedfd6c3bd49afeccbc5ec0179c8833a781b912d4c085a2.jpg",
+        "sha256": "9cc9bfa60270002346c6229b4dfcc3ebe3e17066100f7d3afc036d7e3baddbc6"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/de9efbfe3dc578010a5d025f5d7d597ba32a62f2a7e7850330ad143aefef4eca.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/de9efbfe3dc578010a5d025f5d7d597ba32a62f2a7e7850330ad143aefef4eca.jpg",
+        "sha256": "f4d1d848795f08f4ca88d4b472614fdc3b81ca4e75564073c78a0788c429897c"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/37ac704c34d25769b14d295d249e483fbef97383280b3fa4bff8566402a53e9e.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/37ac704c34d25769b14d295d249e483fbef97383280b3fa4bff8566402a53e9e.jpg",
+        "sha256": "3185ba037f627381753a71b4ba3ec994615e5a37fc5315459a7be2913017224d"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/032a68249aa9ce91d69a5c07ca527592de02d60f4f558f3009e45318a71f7b24.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/032a68249aa9ce91d69a5c07ca527592de02d60f4f558f3009e45318a71f7b24.jpg",
+        "sha256": "418bd7a63e1962e37da171ebef84f718a030f7d36aef793007b7f829afab3386"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/1177fd7f6e7d3d29d9540cdada0db521d553614e6cd9997cba6a3ab55f5d385b.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/1177fd7f6e7d3d29d9540cdada0db521d553614e6cd9997cba6a3ab55f5d385b.jpg",
+        "sha256": "f674d9a266b43015571c5c43512f04334a22846229640633a47b0188d8a34271"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/7902bec05076093c1632028135bc2ae9d614171cb9a8044c63858acaa21f92a2.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/7902bec05076093c1632028135bc2ae9d614171cb9a8044c63858acaa21f92a2.jpg",
+        "sha256": "17f508ca4f6a088f8d56c14c2813d6582e35bfd0f98c627ab8a11fb92192a770"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/c034925208c2eef5632d004d180dffe70da00d07a0833f25a968e0c798128aed.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/c034925208c2eef5632d004d180dffe70da00d07a0833f25a968e0c798128aed.jpg",
+        "sha256": "4d6d89db259a7683a934832eb2b7d0402c670b76fad70bdaca667f424d9b214d"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/45fd686d72bfdde47c3341d123f850456c10e186ff5cc3f28b0211ad116f221e.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/45fd686d72bfdde47c3341d123f850456c10e186ff5cc3f28b0211ad116f221e.jpg",
+        "sha256": "27d8214453e61af3cac91a6122f09dcee68949b26204d646fb67ab75691bb356"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/b19a87bdf8fbe7161afd0580ec3109a80a42a3bf2ec7ca3f52acf986135e2e51.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/b19a87bdf8fbe7161afd0580ec3109a80a42a3bf2ec7ca3f52acf986135e2e51.jpg",
+        "sha256": "cfec33def30513afc3317104ee0dfa793acca0dc39548adf11594099b10e158f"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/b97c23d420e250be66dbf5fe33c2182c83d4a1d0b379d2e098a7dc03e19cdfe9.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/b97c23d420e250be66dbf5fe33c2182c83d4a1d0b379d2e098a7dc03e19cdfe9.jpg",
+        "sha256": "9b8346fc9f11f25a33f0f219604e4b958b10bca9a63acdfe99011b771feabbc3"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/6a2234d3ff20f22212e7e9a7d82af0f1559b614e69f93dcaed055ab500b868ed.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/6a2234d3ff20f22212e7e9a7d82af0f1559b614e69f93dcaed055ab500b868ed.jpg",
+        "sha256": "423b6b173b16c0da04cf3b16e84caaacc38968126424d56db4149a0cf86489da"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/7dad64ba9a9142c2f4d675aa6d51d78781079e97b21b8fdd86c27af6ef493720.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/7dad64ba9a9142c2f4d675aa6d51d78781079e97b21b8fdd86c27af6ef493720.jpg",
+        "sha256": "301e00ffea41d24d7cc3d5f6c786be872763c640251b07735b4f6f1c7f059a6a"
+      },
+      {
+        "original_reference": "mineru-parsed/commerce_manufacturing_0501317/auto/images/6d25d00e7e06c09ed55afc319d91d6f19d59228dac6043e92456f8258b0deadb.jpg",
+        "path": "/mnt/d/storage/massive-storage-runtime/mineru-parsed/commerce_manufacturing_0501317/auto/images/6d25d00e7e06c09ed55afc319d91d6f19d59228dac6043e92456f8258b0deadb.jpg",
+        "sha256": "93eb7c63b24500610a460bdee5fb7b34aebeacb896cd22d994328ad02c1c3c58"
+      }
+    ]
+  }
+]

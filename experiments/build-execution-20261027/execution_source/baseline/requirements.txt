@@ -1,0 +1,19 @@
+huggingface_hub
+# LightRAG packages
+lightrag-hku==1.4.9.11
+fastapi==0.139.0
+httpx==0.28.1
+openai==2.44.0
+python-dotenv==1.2.2
+# MinerU is optional when pre-parsed content lists are already available.
+# Install it only when PDF parsing is required: pip install '.[parse]'
+# Progress bars for batch processing
+tqdm
+uvicorn==0.50.0
+# Note: Optional dependencies are now defined in setup.py extras_require:
+# - [image]: Pillow>=10.0.0 (for BMP, TIFF, GIF, WebP format conversion)
+# - [text]: reportlab>=4.0.0 (for TXT, MD to PDF conversion)
+# - [office]: requires LibreOffice (external program, not Python package)
+# - [all]: includes all optional dependencies
+#
+# Install with: pip install raganything[image,text] or pip install raganything[all]
