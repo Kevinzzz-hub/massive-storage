@@ -9,4 +9,14 @@ baseline/mineru-parsed/
 **/credentials.json
 **/cloud_calls/
 **/all_logs/
-*.zip
+*.zip__pycache__/
+*.pyc
+.env
+.run/
+RAG_STORAGE*/
+runtime/
+all_logs/
+mineru-parsed-*/
+*_results/
+lightrag/
+tiktoken_cache/
