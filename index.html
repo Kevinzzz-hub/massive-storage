@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张宸恺 · 个人主页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Noto+Serif+SC:wght@500;700;900&family=Anton&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bold, theatrical, a little absurd, never sloppy.
+   IDEA: an illuminated manuscript that a comic artist got hold of — gold leaf and vellum, cut into tilted panels.
+   PICTURE: the portrait in a gilded gothic arch on a magenta panel, a tooled halo turning behind it, sound effects around it.
+   COLOUR and TYPE: vellum, iron-gall ink, gold, magenta, lapis, a flash of acid green; blackletter, heavy Chinese serif, Cinzel labels, Anton numbers.
+   LAYOUT: hero panel, four seals, three chapters of work, chronicle, notes, about with photos, colophon. */
+:root{--vel:#f1e6cf;--vel2:#e8d9b8;--ink:#1b1218;--mut:#5d4b3f;--gold:#c9a227;--goldd:#7a560c;--mag:#e5007d;--lap:#1d3b8f;--acid:#c6e400;--teal:#0fa39b;
+--g:linear-gradient(135deg,#f8e597,#c9a227 38%,#7a560c 66%,#ecd06c);
+--serif:'Noto Serif SC',serif;--fell:'IM Fell English','Noto Serif SC',serif;--cap:'Cinzel','Noto Serif SC',serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--vel);color:var(--ink);font:17px/1.75 var(--fell);overflow-x:clip;background-image:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(120,80,30,.18)),radial-gradient(rgba(27,18,24,.05) 1px,transparent 1.3px);background-size:auto,9px 9px}
+img{display:block;max-width:100%}
+a{color:inherit}
+html[data-lang=zh] [lang=en],html[data-lang=en] [lang=zh]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:30;background:rgba(241,230,207,.92);backdrop-filter:blur(8px);border-bottom:3px double var(--goldd)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;padding-block:8px}
+.logo{font:400 32px/1 'UnifrakturMaguntia',serif;color:var(--mag);text-decoration:none}
+nav.links{display:flex;flex-wrap:wrap;gap:2px 22px;font:500 13px/1 var(--cap);letter-spacing:.12em}
+nav.links a{text-decoration:none;padding:10px 0}nav.links a:hover{color:var(--mag)}
+.langsw{display:inline-flex;align-items:center;gap:2px;border:2px solid var(--ink);border-radius:999px;padding:3px;background:var(--vel);box-shadow:3px 3px 0 var(--ink)}
+.langsw svg{margin:0 6px}
+.langsw button{font:700 13px/1 var(--cap);border:0;background:none;color:var(--ink);min-height:36px;min-width:52px;border-radius:999px;cursor:pointer}
+.langsw button[aria-pressed=true]{background:var(--mag);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--mag);color:#fff;border-bottom:6px solid var(--ink);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(rgba(27,18,24,.22) 1.5px,transparent 1.8px) 0 0/12px 12px}
+.speed{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.28}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,100px) clamp(64px,8vw,120px)}
+.tag{display:inline-block;font:700 13px/1.3 var(--cap);letter-spacing:.1em;background:var(--ink);color:var(--acid);padding:7px 12px;transform:rotate(-2deg)}
+h1.name{margin:.25em 0 0;font:900 clamp(78px,12vw,160px)/.95 var(--serif);letter-spacing:-.04em;color:transparent;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:3px var(--ink);filter:drop-shadow(7px 7px 0 var(--ink)) drop-shadow(6px 6px 0 var(--lap));transform:skewX(-7deg);transform-origin:left bottom}
+.latin{font:400 clamp(34px,4.4vw,58px)/1 'UnifrakturMaguntia',serif;color:var(--ink);margin-top:.15em;text-shadow:2px 2px 0 rgba(255,255,255,.35)}
+.bubble{position:relative;max-width:34em;margin:26px 0 0;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px 26px 26px 6px;padding:16px 20px;font:500 17px/1.7 var(--serif);box-shadow:6px 6px 0 var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;font:700 14px/1 var(--cap);letter-spacing:.06em;text-decoration:none;border:3px solid var(--ink);background:var(--vel);color:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn.gold{background:var(--g);}
+.btn.ink{background:var(--ink);color:#fff}
+.altar{position:relative;justify-self:center;width:min(100%,380px);margin-top:40px}
+.halo{position:absolute;left:50%;top:-58px;width:132%;translate:-50% 0;z-index:0;animation:spin 60s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.arch:hover{transform:rotate(0) scale(1.02)}
+.arch .in{border-radius:190px 190px 2px 2px;overflow:hidden;aspect-ratio:3/4;border:3px solid var(--ink);background:var(--lap)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.plaque{position:relative;z-index:2;margin:-18px auto 0;width:max-content;max-width:100%;background:var(--ink);color:var(--gold);font:700 12px/1 var(--cap);letter-spacing:.2em;padding:10px 16px;border:2px solid var(--gold)}
+.sfx{position:absolute;z-index:3;font:900 clamp(40px,5vw,66px)/1 var(--serif);color:var(--acid);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink);animation:jolt 1.3s steps(2) infinite;pointer-events:none}
+@keyframes jolt{50%{translate:2px -3px}}
+.border-vine{display:block;width:100%;height:28px;background:var(--ink)}
+
+/* seals */
+.seals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-46px;position:relative;z-index:2}
+.seal{background:var(--vel);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px 18px 16px;text-align:center;position:relative}
+.seal::before{content:"";position:absolute;inset:5px;border:1px solid var(--gold);pointer-events:none}
+.seal:nth-child(odd){transform:rotate(-1.2deg)}.seal:nth-child(even){transform:rotate(1deg)}
+.seal b{display:block;font:400 clamp(28px,4vw,46px)/1.05 'Anton',var(--serif);color:var(--ink);white-space:nowrap}
+.seal:nth-child(2) b{color:var(--mag)}.seal:nth-child(4) b{color:var(--lap)}
+.seal span{font:500 13px/1.4 var(--serif);color:var(--mut)}
+
+/* section heads */
+section.band{padding-top:clamp(64px,8vw,120px)}
+.head{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.head .num{font:700 13px/1 var(--cap);letter-spacing:.3em;color:var(--mag)}
+.head h2{margin:.35em 0 0;font:900 clamp(34px,5vw,58px)/1.1 var(--serif);text-wrap:balance}
+.head h2 i{font:400 .78em/1 'UnifrakturMaguntia',serif;color:var(--lap);font-style:normal;margin-left:.2em}
+.orn{display:block;width:180px;height:18px;margin:12px auto 0}
+
+/* chapters */
+.chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,36px);margin-bottom:clamp(40px,5vw,64px);align-items:start}
+.chapter.flip .text{order:2}
+.panel{background:#fffaf0;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);position:relative;transition:transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .3s}
+.panel::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);pointer-events:none}
+.text.panel{padding:clamp(24px,3vw,38px);transform:rotate(-.6deg)}
+.chapter.flip .text.panel{transform:rotate(.6deg)}
+.panel:hover{transform:rotate(0) translate(-3px,-3px)!important;box-shadow:12px 12px 0 var(--ink)}
+.meta{font:700 12px/1.5 var(--cap);letter-spacing:.12em;color:var(--mag)}
+.chapter h3{margin:.4em 0 .5em;font:900 clamp(26px,3vw,36px)/1.2 var(--serif)}
+.chapter p{margin:0 0 .9em}
+.drop::first-letter{float:left;font:900 66px/.9 var(--serif);color:#fff;background:var(--lap);padding:10px 12px 8px;margin:6px 12px 0 0;border:3px solid var(--ink);box-shadow:0 0 0 3px var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tags>span{font:700 12px/1.4 var(--cap);border:2px solid var(--ink);padding:4px 10px;background:var(--vel)}
+.diff{font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;border:3px solid var(--ink);margin:14px 0}
+.diff div{padding:6px 12px}.diff .h{background:var(--ink);color:var(--gold)}.diff .m{background:#ffd3e8;color:#7a0040}.diff .p{background:#e6f7b0;color:#2c4a00}
+details{border-top:2px dashed var(--goldd);margin-top:14px;padding-top:10px}
+summary{cursor:pointer;font:700 13px/1 var(--cap);letter-spacing:.08em;color:var(--lap);min-height:40px;display:flex;align-items:center}
+details ul{margin:8px 0 0;padding-left:1.2em}details li{margin-bottom:.5em}
+.big{font:400 clamp(56px,7vw,92px)/1 'Anton',sans-serif;color:var(--mag);-webkit-text-stroke:2px var(--ink);margin:8px 0}
+.big s{font-size:.42em;color:var(--mut);-webkit-text-stroke:0;margin-right:.25em}
+
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shot{all:unset;cursor:zoom-in;position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#000;aspect-ratio:4/3;transition:transform .3s cubic-bezier(.2,1.3,.4,1)}
+.shot:nth-child(3n+1){transform:rotate(-1.4deg)}.shot:nth-child(3n+2){transform:rotate(1deg)}.shot:nth-child(3n){transform:rotate(-.6deg)}
+.shot:hover{transform:rotate(0) scale(1.04);z-index:2}
+.shot.hero-shot{grid-column:1/-1;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.hero-shot img{object-position:50% 42%}
+.shot span{position:absolute;left:8px;bottom:8px;font:700 12px/1.3 var(--cap);background:var(--ink);color:var(--gold);padding:4px 8px}
+.shot.contain{background:#fff;aspect-ratio:auto}.shot.contain img{object-fit:contain}
+.shot .sfx{font-size:40px;right:10px;top:8px}
+
+.pipe{display:grid;gap:12px;font:700 13px/1.35 var(--cap);text-align:center}
+.pipe>div{border:3px solid var(--ink);background:#fffaf0;padding:14px;box-shadow:5px 5px 0 var(--ink)}
+.pipe .lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border:0;background:none;padding:0;box-shadow:none}
+.pipe .lanes div{border:3px solid var(--ink);background:var(--vel);padding:16px 6px;display:flex;flex-direction:column;gap:4px;box-shadow:4px 4px 0 var(--ink)}
+.pipe .lanes .hi{background:var(--mag);color:#fff;transform:rotate(-3deg) scale(1.06)}
+.pipe small{font:500 11px/1.3 var(--serif)}
+.pipe .arrow{border:0;box-shadow:none;background:none;padding:0;font:900 22px/1 var(--serif);color:var(--mag)}
+.pipe .out{background:var(--ink);color:var(--gold)}
+
+/* photo piles: overlapping, draggable */
+.pile{position:relative;aspect-ratio:var(--ar,1.2);touch-action:pan-y}
+.ph{all:unset;position:absolute;left:var(--x);top:var(--y);width:var(--w);cursor:grab;border:6px solid #fffaf0;outline:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#fffaf0;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .3s;user-select:none;-webkit-user-select:none;touch-action:none}
+.ph img{width:100%;aspect-ratio:var(--a,4/5);object-fit:cover;object-position:var(--p,50% 40%);pointer-events:none;-webkit-user-drag:none}
+.ph:hover{transform:translate(var(--dx,0px),var(--dy,0px)) rotate(0deg) scale(1.04);box-shadow:14px 14px 0 var(--ink)}
+.ph.drag{cursor:grabbing;transition:none;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(0deg) scale(1.06);box-shadow:18px 18px 0 var(--ink)}
+.ph.gold{border-color:#e9cf6a}
+.ph .sfx{font-size:38px;right:-14px;top:-22px;rotate:-10deg}
+.hint{font:italic 15px/1.4 var(--fell);color:var(--mut);text-align:center;margin:10px 0 0}
+
+
+/* hero bubble, stand */
+.bubble p{margin:0 0 .55em}.bubble p:last-child{margin:0}.bubble .l1{font-weight:700;color:var(--mag)}
+.altar{cursor:default;isolation:isolate}.altar .halo{z-index:-1}
+.arch{all:unset;display:block;cursor:pointer;position:relative;z-index:2;padding:12px;background:var(--g);border-radius:200px 200px 6px 6px;box-shadow:0 0 0 3px var(--ink),14px 14px 0 var(--ink);transform:rotate(2deg);transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.arch:focus-visible{outline:4px solid var(--acid);outline-offset:6px}
+.arch .in{display:block}
+.stand{position:absolute;z-index:1;left:50%;bottom:10%;height:118%;width:auto;max-width:none;translate:-50% 0;opacity:0;scale:.6;filter:drop-shadow(0 0 18px rgba(140,60,220,.9)) drop-shadow(0 0 40px rgba(140,60,220,.6));transition:translate .9s cubic-bezier(.2,1.4,.3,1),scale .9s cubic-bezier(.2,1.4,.3,1),opacity .4s,rotate .9s;pointer-events:none}
+.altar.on .stand{opacity:1;scale:1;translate:-142% -4%;rotate:-5deg}
+.altar.on .halo{filter:hue-rotate(230deg) saturate(1.4)}
+.summon-hint{position:relative;z-index:3;width:max-content;margin:18px auto 0;font:900 26px/1 var(--serif);color:var(--acid);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink);rotate:-4deg;animation:jolt 1.3s steps(2) infinite}
+.stand-card{position:absolute;z-index:4;right:-34%;bottom:16%;width:min(260px,60vw);background:#1b1218;color:#efe6ff;border:3px solid #b78cff;box-shadow:6px 6px 0 #6c2bd9;padding:14px 16px;opacity:0;translate:0 14px;transition:opacity .4s .35s,translate .5s .35s;pointer-events:none;font:500 14px/1.6 var(--serif)}
+.stand-card p{margin:6px 0 0}
+.altar.on .stand-card{opacity:1;translate:0 0}
+.sc-name{font:400 34px/1 'Anton',sans-serif;letter-spacing:.06em;color:#d8b8ff}
+.sc-abil{font:700 12px/1.3 var(--cap);letter-spacing:.1em;color:var(--acid);margin-top:4px}
+/* prose, abilities, skills, languages */
+.prose{max-width:880px;margin:0 auto;padding:clamp(26px,4vw,48px);font-size:18px}
+.prose p{margin:0 0 1em}.prose p:last-child{margin:0}
+.abils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.abil{padding:30px 28px 26px}
+.abil:nth-child(odd){transform:rotate(-.5deg)}.abil:nth-child(even){transform:rotate(.5deg)}
+.abil h3{margin:6px 0 10px;font:900 24px/1.3 var(--serif)}
+.abil p{margin:0}
+.rn2{font:400 40px/1 'UnifrakturMaguntia',serif;color:var(--mag)}
+.turn{margin:14px 0;background:var(--ink);color:#f1e6cf;padding:14px 16px;border-left:8px solid var(--acid)}
+.turn b{display:block;font:700 12px/1 var(--cap);letter-spacing:.2em;color:var(--acid);margin-bottom:6px}
+.turn p{margin:0;font-size:16px;line-height:1.7}
+.small-note{margin:0 0 .6em;font-style:italic}
+.more{margin:12px 0 0;font:700 13px/1.4 var(--cap)}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.skcol{padding:26px 26px 18px}
+.skcol h3{margin:0 0 10px;font:900 22px/1.3 var(--serif)}
+.skcol ul{list-style:none;margin:0;padding:0}
+.skcol li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-top:1px dashed var(--goldd)}
+.skcol li b{display:block;font:700 16px/1.4 var(--serif)}
+.skcol li small{display:block;font:13px/1.5 var(--fell);color:var(--mut)}
+.skcol li em{flex:none;font:700 11px/1.4 var(--cap);font-style:normal;color:var(--mag);text-align:right;max-width:42%}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lg{padding:24px}
+.lg-big{font:900 30px/1.1 var(--serif)}
+.lg:nth-child(2) .lg-big{font-family:'UnifrakturMaguntia',serif;font-weight:400;font-size:38px;color:var(--lap)}
+.lg-lvl{font:700 13px/1.4 var(--cap);letter-spacing:.1em;color:var(--mag);margin:6px 0 8px}
+.lg p{margin:0;font-size:15px}
+@media (max-width:900px){.abils,.skills,.langs{grid-template-columns:minmax(0,1fr)}.altar{margin-top:130px}.altar.on .stand{translate:-50% 0;rotate:0deg}.stand-card{right:-4%;bottom:-6%}}
+/* chronicle */
+.chron{max-width:860px;margin:0 auto;position:relative;padding-left:96px}
+.chron::before{content:"";position:absolute;left:38px;top:10px;bottom:10px;width:4px;background:var(--ink)}
+.ev{position:relative;margin-bottom:22px;background:#fffaf0;border:3px solid var(--ink);padding:14px 18px;box-shadow:5px 5px 0 var(--ink)}
+.ev .rn{position:absolute;left:-96px;top:4px;width:80px;height:80px;border-radius:50%;background:var(--g);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 14px/1.1 var(--cap);text-align:center;color:var(--ink)}
+.ev.now .rn{background:var(--mag);color:#fff}
+.ev p{margin:0}
+.ev time{font:700 12px/1 var(--cap);letter-spacing:.12em;color:var(--mag)}
+
+/* notes, about */
+.folios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.folio{display:flex;flex-direction:column;gap:12px;text-decoration:none;padding:26px 24px}
+.folio:nth-child(1){transform:rotate(-1deg)}.folio:nth-child(2){transform:rotate(.8deg)}.folio:nth-child(3){transform:rotate(-.4deg)}
+.folio h4{margin:0;font:900 21px/1.4 var(--serif)}
+.folio .meta{color:var(--lap)}
+.folio .soon{margin-top:auto;font:italic 15px/1.4 var(--fell);color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.box{padding:28px}
+.box h3{margin:0 0 12px;font:900 22px/1.3 var(--serif)}
+.box ul{margin:0;padding-left:1.15em}.box li{margin-bottom:.55em}
+.sub{font:900 24px/1.3 var(--serif);margin:52px 0 18px;display:flex;align-items:center;gap:14px}
+.sub::after{content:"";flex:1;height:3px;background:var(--ink)}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .shot{aspect-ratio:3/2}
+.life{grid-template-columns:repeat(4,minmax(0,1fr))}.life .shot{aspect-ratio:3/4}
+
+/* colophon */
+footer{margin-top:clamp(72px,9vw,128px);background:var(--ink);color:var(--vel);border-top:6px solid var(--gold)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding-block:48px;align-items:end}
+footer h2{margin:0;font:400 clamp(36px,5vw,60px)/1 'UnifrakturMaguntia',serif;color:var(--gold)}
+footer p{margin:.6em 0 0;color:#cbbfa8}
+footer .contact{font:700 13px/2 var(--cap);letter-spacing:.06em;text-align:right}
+footer .contact a{color:var(--acid)}
+.knight{display:block;width:96px;height:64px;margin-top:20px;animation:ride 10s linear infinite}
+@keyframes ride{0%{translate:0 0}48%{translate:min(60vw,560px) 0;scale:1 1}50%{translate:min(60vw,560px) 0;scale:-1 1}98%{translate:0 0;scale:-1 1}100%{scale:1 1}}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1200px)}
+dialog::backdrop{background:rgba(27,18,24,.88)}
+dialog img{max-height:80vh;width:auto;margin:0 auto;border:4px solid var(--gold)}
+dialog p{color:#fff;text-align:center;font:500 15px/1.5 var(--serif)}
+dialog .x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--acid);font:900 22px/1 var(--serif);cursor:pointer}
+
+.reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s cubic-bezier(.2,1,.3,1)}
+.reveal.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0 0}}
+@media (max-width:900px){.hero .wrap,.chapter,footer .wrap{grid-template-columns:minmax(0,1fr)}.chapter.flip .text{order:0}.seals{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-30px}.folios,.cols,.duo{grid-template-columns:minmax(0,1fr)}.life{grid-template-columns:repeat(2,minmax(0,1fr))}footer .contact{text-align:left}.altar{width:min(78%,340px)}}
+@media (max-width:600px){.pile{aspect-ratio:var(--arm,1)}.ph{width:min(calc(var(--w) * 1.25),100%);left:min(var(--x),calc(100% - var(--w) * 1.25));border-width:4px;box-shadow:5px 5px 0 var(--ink)}.ph .sfx{font-size:28px;right:-2px;top:-18px}}
+@media (max-width:560px){nav.links{display:none}.chron{padding-left:72px}.chron::before{left:26px}.ev .rn{left:-72px;width:58px;height:58px;font-size:11px}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe .lanes{grid-template-columns:repeat(2,minmax(0,1fr))}h1.name{-webkit-text-stroke:2px var(--ink)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#top" aria-label="回到顶部">C·Z</a>
+<nav class="links" aria-label="页面导航">
+<a href="#prologue"><span lang="zh">序章</span><span lang="en">PROLOGUE</span></a>
+<a href="#abilities"><span lang="zh">能力</span><span lang="en">ABILITIES</span></a>
+<a href="#work"><span lang="zh">作品</span><span lang="en">WORK</span></a>
+<a href="#skills"><span lang="zh">技能</span><span lang="en">SKILLS</span></a>
+<a href="#chronicle"><span lang="zh">编年</span><span lang="en">CHRONICLE</span></a>
+<a href="#about"><span lang="zh">台前</span><span lang="en">ABOUT</span></a>
+</nav>
+<div class="langsw" role="group" aria-label="语言 / Language">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+<button data-l="zh" aria-pressed="true">中文</button><button data-l="en" aria-pressed="false">EN</button>
+</div>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<svg class="speed" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><g stroke="#1b1218" stroke-width="5"><line x1="1200" y1="0" x2="0" y2="800"/><line x1="1200" y1="110" x2="120" y2="800"/><line x1="1200" y1="240" x2="320" y2="800"/><line x1="1080" y1="0" x2="0" y2="700"/><line x1="930" y1="0" x2="0" y2="590"/><line x1="1200" y1="400" x2="560" y2="800"/><line x1="760" y1="0" x2="0" y2="470"/></g></svg>
+<div class="wrap">
+<div class="reveal">
+<span class="tag"><span lang="zh">第一卷 · 四川大学 · 软件工程</span><span lang="en">VOLUME I · SICHUAN UNIVERSITY · SOFTWARE ENGINEERING</span></span>
+<h1 class="name">张宸恺</h1>
+<div class="latin">Chenkai Zhang</div>
+<div class="bubble"><p class="l1" lang="zh">我先学过皮革与胶原，后来转身走进代码。</p><p class="l1" lang="en">I started out studying leather and collagen, then turned to code.</p><p lang="zh">我想让 AI 离开屏幕，去做一些具体的事：读懂一份 PDF 里被所有人跳过的那张图，或者走在一位老人前面，替他看清下一步路。</p><p lang="en">I want AI to leave the screen and do something specific: read the figure everyone skipped in a PDF, or walk ahead of an older person and see the next step for them.</p><p class="l3" lang="zh">现在是四川大学软件工程大二学生，做多模态 RAG 与机器人系统。我把 AI 当并肩的队友，一版一版地改，直到它真的能用。</p><p class="l3" lang="en">I am a second-year Software Engineering student at Sichuan University, working on multimodal RAG and robotics. I treat AI as a teammate and keep revising until the thing actually works.</p></div>
+<div class="cta">
+<a class="btn gold" href="#prologue"><span lang="zh">从序章读起</span><span lang="en">Start reading</span></a>
+<a class="btn" href="assets/CV_ZhangChenkai_CN.pdf" lang="zh">简历 PDF</a><a class="btn" href="assets/CV_ZhangChenkai_EN.pdf" lang="en">CV (PDF)</a>
+<a class="btn ink" href="https://github.com/Kevinzzz-hub">GitHub ↗</a>
+</div>
+</div>
+<div class="altar reveal">
+<img class="stand" src="assets/stand_zero.png" alt="张宸恺设计的替身 ZERO" aria-hidden="true">
+<svg class="halo" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="146" fill="#f8e597" stroke="#1b1218" stroke-width="3"/><circle cx="150" cy="150" r="132" fill="none" stroke="#7a560c" stroke-width="4" stroke-dasharray="2 9"/><circle cx="150" cy="150" r="118" fill="none" stroke="#1b1218" stroke-width="1.5"/><g stroke="#c9a227" stroke-width="3"><path d="M150 6v26M150 268v26M6 150h26M268 150h26M48 48l18 18M234 234l18 18M48 252l18-18M234 66l18-18"/></g></svg>
+<div class="sfx" style="left:-46px;top:2%;rotate:-14deg" aria-hidden="true">嗡——</div>
+<button class="arch" id="summon" aria-pressed="false" aria-label="点击照片，召唤替身"><span class="in"><img src="assets/portrait.jpg" alt="张宸恺的证件照"></span></button>
+<div class="plaque">SANCTUS · INGENIARIUS</div>
+<p class="summon-hint" aria-hidden="true">CLICK！STAND？！</p>
+</div>
+</div>
+</section>
+
+<div class="wrap">
+<div class="seals reveal">
+<div class="seal"><b>3.81</b><span lang="zh">GPA / 4.00 · 均分 89.59</span><span lang="en">GPA / 4.00</span></div>
+<div class="seal"><b>×1250</b><span lang="zh">华为 RAG 建库提速</span><span lang="en">Huawei RAG build speed-up</span></div>
+<div class="seal"><b>v13</b><span lang="zh">LUXARA 固件改写次数</span><span lang="en">LUXARA firmware rewrites</span></div>
+<div class="seal"><b lang="zh">全国一等</b><b lang="en">1st</b><span lang="zh">全国大学生物联网设计竞赛</span><span lang="en">National IoT Design Competition</span></div>
+</div>
+<section class="band" id="prologue">
+<div class="head"><div class="num">PROLOGUS</div><h2><span lang="zh">序章：从皮革到代码</span><span lang="en">Prologue: from leather to code</span></h2></div>
+<div class="prose panel reveal">
+<p class="drop" lang="zh">2024 年秋天，我走进四川大学，专业是轻化工程。那一年我研究的是制革厂留下的含铬胶原，想弄清楚它能不能变成木材胶黏剂和叶面肥，又能不能变成一门生意。为了算清成本和回本周期，我第一次认真写 Python；为了读完一整个行业的资料，我第一次把 AI 当成研究助手。</p><p class="drop" lang="en">In autumn 2024 I arrived at Sichuan University to study light chemical engineering. That year I worked on chrome-bearing collagen left over from tanneries: could it become a wood adhesive or a foliar fertilizer, and could it become a business? To work out cost and payback I wrote Python seriously for the first time; to get through a whole industry's worth of reading I first used AI as a research assistant.</p>
+<p lang="zh">我发现自己更着迷的，是“算”和“做”的那一部分。2025 年 9 月，我转到了软件工程。</p><p lang="en">I found I cared most about the computing and the building. In September 2025 I moved to Software Engineering.</p>
+<p lang="zh">之后的一年过得很快：在新加坡国立大学带队做了一台走在老人前面的机器人，固件改到第十三版；在华为的多模态 RAG 比赛里，把建库时间从一个多小时压到 3 秒；在全国物联网设计竞赛里，用视觉识别水里的鱼。这些项目里，我写过很多代码，但更重要的是学会了三件事：先想清楚“什么情况下必须停下来”，再让机器动起来；让 AI 出初稿，由人来判断；以及，把一件事一版一版改到真的能用。</p><p lang="en">The year since went fast: at NUS I led a team building a robot that walks ahead of older adults, with firmware rewritten thirteen times; in Huawei's multimodal RAG challenge I cut index build time from over an hour to three seconds; at the national IoT design competition I taught a camera to read fish. I wrote a lot of code, but the lasting lessons were three: decide when the machine must stop before you let it move; let AI draft and let people judge; and keep revising until the thing truly works.</p>
+</div>
+</section>
+<section class="band" id="abilities">
+<div class="head"><div class="num">VIRTUTES</div><h2><span lang="zh">我能做什么</span><span lang="en">What I bring</span></h2></div>
+<div class="abils"><article class="abil panel reveal"><div class="rn2">I</div><h3><span lang="zh">把 AI 当队友</span><span lang="en">AI as a teammate</span></h3><p lang="zh">我不把 AI 当搜索框，而是当一个需要交代清楚任务的队友。做 LUXARA 时，我写结构化任务说明和交接文档，让每一轮新的 AI 会话都知道：现在做到哪一步、哪些东西绝对不能改、下一步先做什么。规则写死在文档里，比如“大模型的输出必须先变成白名单意图，永远不能直接驱动电机”。AI 给的结果我也不直接用：路径检测模型先在影子模式里只打印决策、不碰电机，确认可靠才接入；行业调研由 AI 起草，再由人逐条核验。华为比赛让我把这一点学得更透：把开发当黑盒丢给 AI 会一路报错，先弄懂原理和结构，才改得对。</p><p lang="en">I treat AI as a teammate who needs a proper brief, not a search box. On LUXARA I wrote task specs and handover notes so every new AI session knew where we were, what must never change and what to do next. Hard rules lived in the notes, such as “LLM output becomes a whitelisted intent and never drives a motor directly”. I don't take AI output on trust either: the path detector ran in shadow mode, printing decisions without touching the motors, before it was allowed to drive; AI-drafted industry research was checked line by line. The Huawei challenge drove this home: treating development as a black box handed to AI kept failing, and things only got fixed once I understood the design myself.</p><div class="tags"><span>ChatGPT</span><span>Codex</span><span>Claude</span><span>Cursor</span><span>WorkBuddy</span></div></article><article class="abil panel reveal"><div class="rn2">II</div><h3><span lang="zh">软硬结合的系统工程</span><span lang="en">Systems that touch hardware</span></h3><p lang="zh">我喜欢让代码真的去推动一个东西。LUXARA 是 Mac、树莓派、Arduino 三层系统：深度学习放在 Mac，树莓派负责推流和桥接，Arduino 永远握着最后的停车权。我设计了多级失联保护：串口握手、心跳、400 毫秒遥控租约、500 毫秒超时停车，以及 9 级运动指令优先级，保证任何一层断开，车都会安全地停下。</p><p lang="en">I like code that moves something real. LUXARA ran on three layers: deep learning on a Mac, streaming and bridging on a Raspberry Pi, and an Arduino that always keeps the last word on stopping. I designed layered fail-safes (serial handshake, heartbeats, a 400 ms control lease, a 500 ms timeout) and a 9-level motion priority, so that whichever link fails, the robot stops safely.</p><div class="tags"><span>Arduino</span><span>Raspberry Pi 5</span><span>Linux</span><span>Flask</span><span>RTSP</span></div></article><article class="abil panel reveal"><div class="rn2">III</div><h3><span lang="zh">多模态感知与检索</span><span lang="en">Multimodal perception and retrieval</span></h3><p lang="zh">无论是一份 PDF 还是一条走廊，我做的都是让机器“看见”信息。在华为比赛里，我们为文本、表格、图片和公式分别建检索链路，再用结构化证据和原图复核去纠正漏图和表格错读；在机器人和水族系统里，我训练和部署 YOLO 模型，把识别结果变成可以执行的决策。</p><p lang="en">Whether it is a PDF or a corridor, my work is helping machines see. For Huawei we built separate retrieval paths for text, tables, figures and formulas, then used structured evidence and the original images to fix missed figures and misread tables. On the robot and the aquaculture system I trained and deployed YOLO models and turned detections into decisions.</p><div class="tags"><span>RAG-Anything</span><span>LightRAG</span><span>MinerU</span><span>YOLOv8 / 11n</span><span>MediaPipe</span></div></article><article class="abil panel reveal"><div class="rn2">IV</div><h3><span lang="zh">带队与表达</span><span lang="en">Leading and speaking</span></h3><p lang="zh">我带过 5 人的机器人团队和 4 人的创业项目团队，负责分工、节奏和最后的交付；在 NUS 用英文完成整场实车演示和答辩。课堂之外，我在模拟联合国大会上代表国家发言，也做过主持人，担任校学生会宣传部副部长，主持了 2025 年校创就年会。</p><p lang="en">I have led a five-person robotics team and a four-person venture team, owning the split of work, the pace and the delivery, and I ran the full robot demo and defence in English at NUS. Outside class I have spoken for a country at Model United Nations, worked as an event host, and served as deputy head of publicity for the student union, hosting its 2025 annual event.</p><div class="tags"><span><span lang="zh">团队负责人</span><span lang="en">Team lead</span></span><span><span lang="zh">英文答辩</span><span lang="en">English defence</span></span><span><span lang="zh">模拟联合国</span><span lang="en">Model UN</span></span><span><span lang="zh">主持</span><span lang="en">Hosting</span></span></div></article></div>
+</section>
+<section class="band" id="work">
+<div class="head"><div class="num">LIBER OPERUM</div><h2><span lang="zh">四章作品</span><span lang="en">Four chapters</span><i>Opera</i></h2>
+<svg class="orn" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9h70M110 9h70" stroke="#1b1218" stroke-width="2"/><path d="M90 1l8 8-8 8-8-8z" fill="#e5007d" stroke="#1b1218" stroke-width="2"/><circle cx="74" cy="9" r="3" fill="#c9a227"/><circle cx="106" cy="9" r="3" fill="#c9a227"/></svg></div>
+<article class="chapter">
+<div class="text panel reveal">
+<div class="meta">CAPITULUM I · NUS 2026.07 · <span lang="zh">负责人 / 系统集成 · 团队一等奖</span><span lang="en">LEAD / SYSTEM INTEGRATION · FIRST PRIZE</span></div>
+<h3><span lang="zh">LUXARA：走在老人前面的机器</span><span lang="en">LUXARA: the robot that walks ahead</span></h3>
+<p class="drop" lang="zh">新加坡正在变老。很多老人不是走不动，而是不确定：前面的路安全吗？摔倒了会有人知道吗？LUXARA 想回答这两个问题。它行驶在使用者前方：后置摄像头确认老人跟上，前置视觉和超声波感知路况，老人失衡或跌倒时声光报警。</p><p class="drop" lang="en">Singapore is ageing. Many older people can still walk; what they lack is certainty: is the path ahead safe, and will anyone notice if they fall? LUXARA tries to answer both. It drives in front of the user: a rear camera checks they keep up, front vision and ultrasound watch the path, and lights and sound respond to a fall.</p>
+<p lang="zh">我负责整体架构和系统集成：深度学习放在 Mac，树莓派负责双路视频推流、测距服务和控制台，Arduino 握着最后的停车权。我设计了多级失联保护和 9 级运动指令优先级，训练了寻宝任务用的五类猫品种 YOLO 分类器，并把队友训练的路径检测模型（动作准确率 83.9%）先放进影子模式验证，再接入运动控制。</p><p lang="en">I owned the architecture and integration: deep learning on a Mac; the Raspberry Pi handling two video streams, the range service and the console; the Arduino holding final stop authority. I designed the layered fail-safes and the 9-level motion priority, trained a five-breed cat classifier for the treasure hunt, and put a teammate's path detector (83.9% action accuracy) through shadow mode before letting it steer.</p>
+<div class="turn"><b><span lang="zh">转折</span><span lang="en">The turn</span></b><p lang="zh">固件改了 13 版。三路超声波串扰误停，于是退回一路做物理硬停，把语义风险交给视觉；后置画面有 0.3–0.5 秒延迟，大角度转向必然转过头，于是改成“小脉冲、再观察、再决定”；计时转向在不同电量下转角不准，于是改用霍尔计数反馈。</p><p lang="en">The firmware went through 13 versions. Three ultrasonic sensors caused cross-talk, so we went back to one as a physical hard stop and left semantic hazards to vision. The rear camera lagged 0.3–0.5 s, so big turns always overshot; we switched to small pulses: nudge, look, decide. Timed turns drifted with battery level, so we moved to Hall-encoder feedback.</p></div>
+<div class="tags"><span>Arduino Mega</span><span>Raspberry Pi 5</span><span>YOLO11n · NCNN</span><span>Flask</span><span>DeepSeek</span></div>
+<p class="more"><a href="https://github.com/Kevinzzz-hub/RobotCar-NUS-2026">GitHub · RobotCar-NUS-2026 ↗</a></p>
+</div>
+<div><div class="pile reveal" style="--ar:0.95;--arm:0.85"><button class="ph" style="--x:2%;--y:4%;--w:46%;--r:-5deg;--a:3/4;--p:50% 30%" aria-label="放大查看：NUS 现场演示"><img src="assets/luxara_demo.jpg" alt="NUS 现场演示" loading="lazy" draggable="false"></button><button class="ph" style="--x:44%;--y:0%;--w:54%;--r:4deg;--a:16/10;--p:50% 50%" aria-label="放大查看：控制台实时识别"><img src="assets/dashboard_live_yolo.jpg" alt="控制台实时识别" loading="lazy" draggable="false"></button><button class="ph" style="--x:40%;--y:46%;--w:34%;--r:-3deg;--a:4/5;--p:50% 28%" aria-label="放大查看：调试中"><img src="assets/luxara_coding.jpg" alt="调试中" loading="lazy" draggable="false"></button><button class="ph" style="--x:0%;--y:62%;--w:38%;--r:4deg;--a:3/2;--p:50% 60%" aria-label="放大查看：NUS 暑期项目颁奖典礼"><img src="assets/nus_ceremony.jpg" alt="NUS 暑期项目颁奖典礼" loading="lazy" draggable="false"></button><button class="ph gold" style="--x:66%;--y:36%;--w:33%;--r:6deg;--a:3/4;--p:50% 40%" aria-label="放大查看：LUXARA 实车"><img src="assets/luxara_robot.jpg" alt="LUXARA 实车" loading="lazy" draggable="false"><span class="sfx" aria-hidden="true">咔嗒</span></button></div><p class="hint"><span lang="zh">照片可以拖动，点一下放大</span><span lang="en">Drag the photos around; tap one to enlarge</span></p></div>
+</article>
+<article class="chapter flip">
+<div class="text panel reveal">
+<div class="meta">CAPITULUM II · 2026.08 – 2026.12 · <span lang="zh">项目开发 · 决赛第 10</span><span lang="en">DEVELOPER · 10TH IN THE FINAL</span></div>
+<h3><span lang="zh">华为 Massive Storage：从一个多小时到 3 秒</span><span lang="en">Huawei Massive Storage: from an hour to three seconds</span></h3>
+<p class="drop" lang="zh">2026 全国大学生信息存储技术竞赛，赛题是在 RAG-Anything + LightRAG 框架上，为 188 篇图文混排的 PDF 建索引，再用主办方固定的 Qwen3-VL-8B、bge-m3 和 reranker 回答问题。模型不能换，所有提升只能来自索引结构、检索和证据组织。</p><p class="drop" lang="en">The 2026 National College Information Storage Technology Competition: on the RAG-Anything + LightRAG framework, index 188 PDFs of mixed text, tables, charts and photos, then answer questions with fixed models (Qwen3-VL-8B, bge-m3 and a reranker). The models could not change; every gain had to come from indexing, retrieval and how evidence was assembled.</p>
+<p lang="zh">初赛时，建库要逐块调用大模型抽取实体关系，小规模数据就要 3973.9 秒。决赛我们把它换成“从 MinerU 结构直接建图 + 全局批量向量化”：建库不再调用大模型，15,554 段去重文本一次并发编码，28,143 个图向量由块向量加权得到。建库时间降到 3.17 秒，约快 1250 倍，是决赛前十里最快的。</p><p lang="en">In the preliminary round, the build called an LLM on every chunk to extract entities, and the small dataset took 3,973.9 seconds. For the final we built the graph straight from MinerU's structure and embedded everything in one global batch: no LLM calls during build, 15,554 deduplicated texts encoded concurrently, 28,143 graph vectors derived from chunk vectors. The build dropped to 3.17 seconds, about 1,250 times faster and the fastest in the final top ten.</p>
+<p lang="zh">还有一个只在评测环境出现的 bug：一道期刊封面上的 ISSN 题，开发机答对、评测机答错。原因是渲染原始页面依赖的 PyMuPDF 在官方环境里不存在，功能被静默跳过。我写了一个基于 pypdfium2 的兼容层，在和评委一模一样的环境里验证，公开题从 25 题升到 27 题。</p><p lang="en">One bug only appeared on the judges' machines: a question about an ISSN printed on a journal cover was right on my laptop and wrong in evaluation. The page renderer depended on PyMuPDF, which the official environment lacked, so the feature silently switched off. I wrote a compatibility layer on pypdfium2 and verified it in an environment identical to the judges'; the public-set score went from 25 to 27.</p>
+<div class="turn"><b><span lang="zh">转折</span><span lang="en">The turn</span></b><p lang="zh">初赛准确率 86%、第 5；决赛公开题 90%，隐藏测试集却只有 76.87%，最终第 10。30 道公开题当验证集太小，很多改动只在这 30 题上有效。另一个教训在开发方式上：前期我把代码当黑盒交给 AI，屡屡报错；后来先和 AI 弄懂 RAG 的原理和整个项目的结构，再自己动手改，决赛两次失败后，第三次稳稳跑通。</p><p lang="en">Preliminary: 86% accuracy, fifth place. Final: 90% on the public questions but 76.87% on the hidden set, tenth overall. Thirty public questions were too small a validation set; many changes only helped on those thirty. The other lesson was about how I worked: early on I treated the code as a black box handed to AI, and it kept breaking. Once I worked through the RAG design and the project structure with AI and then made changes myself, the final submission ran cleanly on the third try.</p></div>
+<div class="big"><s>3973.9s</s>3.17s</div>
+<div class="tags"><span>RAG-Anything</span><span>LightRAG</span><span>MinerU</span><span>Qwen3-VL-8B</span><span>bge-m3</span><span>pypdfium2</span></div>
+<p class="more"><a href="https://github.com/Kevinzzz-hub/massive-storage">GitHub · massive-storage ↗</a></p>
+</div>
+<div><div class="pile reveal" style="--ar:0.62;--arm:0.62">
+<button class="ph gold" style="--x:0%;--y:0%;--w:92%;--r:-2deg;--a:1495/812;--p:50% 50%" aria-label="放大查看：建库：从一个多小时到 3 秒"><img src="assets/ms_build_speed.jpg" alt="建库：从一个多小时到 3 秒" loading="lazy" draggable="false"></button>
+<button class="ph" style="--x:6%;--y:22%;--w:92%;--r:2deg;--a:1419/840;--p:50% 50%" aria-label="放大查看：建库方式对比：大模型抽取换成结构直接建图"><img src="assets/ms_build_compare.jpg" alt="建库方式对比：大模型抽取换成结构直接建图" loading="lazy" draggable="false"></button>
+<button class="ph" style="--x:0%;--y:45%;--w:92%;--r:-1.5deg;--a:1374/868;--p:50% 50%" aria-label="放大查看：同一道题，开发机答对，评测环境答错"><img src="assets/ms_debug.jpg" alt="同一道题，开发机答对，评测环境答错" loading="lazy" draggable="false"></button>
+<button class="ph" style="--x:8%;--y:64%;--w:90%;--r:2.5deg;--a:1527/784;--p:50% 50%" aria-label="放大查看：决赛三个版本的准确率"><img src="assets/ms_accuracy.jpg" alt="决赛三个版本的准确率" loading="lazy" draggable="false"></button>
+<button class="ph" style="--x:2%;--y:80%;--w:88%;--r:-2deg;--a:1316/899;--p:50% 50%" aria-label="放大查看：试过的七个方向"><img src="assets/ms_experiments.jpg" alt="试过的七个方向" loading="lazy" draggable="false"></button>
+</div>
+<p class="hint"><span lang="zh">五张卡片可以拖开，点一下放大</span><span lang="en">Drag the cards apart; tap one to enlarge</span></p></div>
+</article>
+<article class="chapter">
+<div class="text panel reveal">
+<div class="meta">CAPITULUM III · 2026.05 – 2026.08 · <span lang="zh">项目成员 · 全国一等奖</span><span lang="en">TEAM MEMBER · NATIONAL FIRST PRIZE</span></div>
+<h3><span lang="zh">鱼水知擎：看得懂鱼的养殖系统</span><span lang="en">Luminous: an aquaculture system that can read the fish</span></h3>
+<p class="drop" lang="zh">一套云端智能水族养殖系统：传感器盯着水质，摄像头盯着鱼。我负责视觉这一块：用 YOLOv8 识别鱼的品种和生理状态，把结果接进团队的微信小程序，和水质的实时、历史数据放在一起，让养殖的人一眼看清“水怎么样、鱼怎么样”。</p><p class="drop" lang="en">A cloud-connected aquaculture system: sensors watch the water, cameras watch the fish. I owned the vision part, using YOLOv8 to recognise species and physical condition and feeding the results into the team's WeChat mini-program next to live and historical water data, so a farmer can see at a glance how the water and the fish are doing.</p>
+<p lang="zh">作品从华中及西南分赛区决赛一路走到全国总决赛，最终获 2026 全国大学生物联网设计竞赛（华为杯）全国一等奖。</p><p lang="en">The project went from the Central and Southwest regional final to the national final, and won National First Prize at the 2026 National Undergraduate IoT Design Competition (Huawei Cup).</p>
+<div class="tags"><span>YOLOv8</span><span><span lang="zh">微信小程序</span><span lang="en">WeChat mini-program</span></span><span>IoT</span></div>
+</div>
+<div class="pile reveal" style="--ar:1.05;--arm:0.95">
+<button class="ph" style="--x:0%;--y:0%;--w:62%;--r:-3deg;--a:1280/1220;--p:50% 50%" aria-label="放大查看：鱼水知擎作品：水族箱与监测屏，华中及西南分赛区决赛现场"><img src="assets/luminous_tank.jpg" alt="鱼水知擎作品：水族箱与监测屏，华中及西南分赛区决赛现场" loading="lazy" draggable="false"></button>
+<button class="ph gold" style="--x:34%;--y:50%;--w:64%;--r:4deg;--a:3/2;--p:50% 45%" aria-label="放大查看：全国大学生物联网设计竞赛一等奖颁奖"><img src="assets/iot_award.jpg" alt="全国大学生物联网设计竞赛一等奖颁奖" loading="lazy" draggable="false"><span class="sfx" aria-hidden="true">叮！</span></button>
+</div>
+</article>
+<article class="chapter flip">
+<div class="text panel reveal">
+<div class="meta">CAPITULUM IV · 2024.09 – 2025.09 · <span lang="zh">项目负责人 · 省级大创结项</span><span lang="en">PROJECT LEAD · PROVINCIAL PROJECT</span></div>
+<h3><span lang="zh">可控革巨变：把实验室材料算成一门生意</span><span lang="en">Collagen valorization: turning a lab material into a business</span></h3>
+<p class="drop" lang="zh">这是我还在轻化工程时带的项目。制革产生的含铬胶原，能不能做成胶原基木材胶黏剂和叶面肥？我带 4 人团队研究产业链和应用可行性，基于实验配方和原料价格建立单元经济模型，用 Python 测算单位成本、预期利润和回本周期，并结合合作企业的资源设计技术入股、授权、代工和销售路径。</p><p class="drop" lang="en">I led this project while still in light chemical engineering. Could chrome-bearing collagen from tanneries become a collagen-based wood adhesive or a foliar fertilizer? With a team of four I studied the value chain and feasibility, built unit-economics models from lab formulations and raw-material prices, worked out cost, profit and payback in Python, and designed licensing, equity, contract-manufacturing and sales pathways with our partner company.</p>
+<div class="turn"><b><span lang="zh">转折</span><span lang="en">The turn</span></b><p lang="zh">这是我第一次把 AI 用进真实项目：让它整合公开数据、起草调研报告，再由我们逐条核验、删掉不可靠的部分，并对比同类企业的商业模式来决定方向。也是在这里，我发现自己最喜欢的是建模和写代码。</p><p lang="en">This was the first time I used AI on a real project: it compiled public data and drafted the research, then we checked every line, cut what we couldn't trust and benchmarked similar companies to choose a direction. It was also where I realised that modelling and code were what I enjoyed most.</p></div>
+<div class="tags"><span>Python</span><span>Matplotlib</span><span><span lang="zh">行业研究</span><span lang="en">Industry research</span></span></div>
+</div>
+<div class="pile reveal" style="--ar:1.6;--arm:1.5"><button class="ph" style="--x:4%;--y:10%;--w:92%;--r:-2deg;--a:1280/676;--p:50% 50%" aria-label="放大查看：剪切强度测定与胶合板制备的实验记录"><img src="assets/collagen_lab.jpg" alt="剪切强度测定与胶合板制备的实验记录" loading="lazy" draggable="false"></button></div>
+</article>
+</section>
+<section class="band" id="skills">
+<div class="head"><div class="num">ARTES</div><h2><span lang="zh">技能与语言</span><span lang="en">Skills & languages</span></h2></div>
+<div class="skills"><div class="skcol panel reveal"><h3><span lang="zh">AI 与感知</span><span lang="en">AI & perception</span></h3><ul><li><div><b><span lang="zh">多模态 RAG</span><span lang="en">Multimodal RAG</span></b><small>RAG-Anything · LightRAG · MinerU</small></div><em><span lang="zh">华为</span><span lang="en">Huawei</span></em></li><li><div><b><span lang="zh">目标检测</span><span lang="en">Object detection</span></b><small>YOLOv8 · YOLO11n · NCNN</small></div><em><span lang="zh">LUXARA · 鱼水知擎</span><span lang="en">LUXARA · Luminous</span></em></li><li><div><b><span lang="zh">姿态与多传感器融合</span><span lang="en">Pose & sensor fusion</span></b><small>MediaPipe · ToF</small></div><em><span lang="zh">LUXARA</span><span lang="en">LUXARA</span></em></li><li><div><b><span lang="zh">大模型接入</span><span lang="en">LLM integration</span></b><small>DeepSeek · Qwen API</small></div><em><span lang="zh">LUXARA · 华为</span><span lang="en">LUXARA · Huawei</span></em></li></ul></div><div class="skcol panel reveal"><h3><span lang="zh">嵌入式与机器人</span><span lang="en">Embedded & robotics</span></h3><ul><li><div><b><span lang="zh">单片机固件</span><span lang="en">Microcontroller firmware</span></b><small>Arduino Mega · C/C++</small></div><em><span lang="zh">LUXARA，13 个版本</span><span lang="en">LUXARA, 13 versions</span></em></li><li><div><b><span lang="zh">边缘设备与 Linux</span><span lang="en">Edge devices & Linux</span></b><small>Raspberry Pi 5</small></div><em><span lang="zh">LUXARA</span><span lang="en">LUXARA</span></em></li><li><div><b><span lang="zh">视频与通信</span><span lang="en">Video & comms</span></b><small>RTSP · Serial · HTTP</small></div><em><span lang="zh">LUXARA</span><span lang="en">LUXARA</span></em></li><li><div><b><span lang="zh">控制台</span><span lang="en">Control consoles</span></b><small>Flask</small></div><em><span lang="zh">LUXARA</span><span lang="en">LUXARA</span></em></li></ul></div><div class="skcol panel reveal"><h3><span lang="zh">编程与工具</span><span lang="en">Code & tools</span></h3><ul><li><div><b><span lang="zh">主力语言</span><span lang="en">Main language</span></b><small>Python</small></div><em><span lang="zh">所有项目</span><span lang="en">every project</span></em></li><li><div><b><span lang="zh">其他语言</span><span lang="en">Other languages</span></b><small>C · Java<span lang=zh>（基础）</span><span lang=en> (basic)</span></small></div><em><span lang="zh">课程与固件</span><span lang="en">courses & firmware</span></em></li><li><div><b><span lang="zh">工程工具</span><span lang="en">Engineering tools</span></b><small>Git · Linux<span lang=zh> · 回归测试</span><span lang=en> · regression tests</span></small></div><em><span lang="zh">华为 · LUXARA</span><span lang="en">Huawei · LUXARA</span></em></li><li><div><b><span lang="zh">建模与可视化</span><span lang="en">Modelling & charts</span></b><small>Matplotlib<span lang=zh> · 单元经济模型</span><span lang=en> · unit economics</span></small></div><em><span lang="zh">胶原项目</span><span lang="en">Collagen</span></em></li></ul></div><div class="skcol panel reveal"><h3><span lang="zh">AI 协作</span><span lang="en">AI collaboration</span></h3><ul><li><div><b><span lang="zh">编程助手</span><span lang="en">Coding assistants</span></b><small>ChatGPT · Codex · Claude · Cursor · WorkBuddy</small></div><em><span lang="zh">日常</span><span lang="en">daily</span></em></li><li><div><b><span lang="zh">任务说明与交接文档</span><span lang="en">Specs & handover notes</span></b></div><em><span lang="zh">LUXARA</span><span lang="en">LUXARA</span></em></li><li><div><b><span lang="zh">影子模式验证</span><span lang="en">Shadow-mode validation</span></b></div><em><span lang="zh">LUXARA</span><span lang="en">LUXARA</span></em></li><li><div><b><span lang="zh">AI 起草，人工核验</span><span lang="en">AI drafts, people verify</span></b></div><em><span lang="zh">胶原项目</span><span lang="en">Collagen</span></em></li></ul></div></div>
+<h3 class="sub"><span lang="zh">语言</span><span lang="en">Languages</span></h3>
+<div class="langs reveal">
+<div class="lg panel"><div class="lg-big">中文</div><div class="lg-lvl"><span lang="zh">母语</span><span lang="en">Native</span></div><p lang="zh">写作、演讲、主持和模联发言都用它完成，也是我写这本“书”的语言。</p><p lang="en">My first language for writing, speaking, hosting and debate.</p></div>
+<div class="lg panel"><div class="lg-big">English</div><div class="lg-lvl">B2 · CET-6</div><p lang="zh">听、说、读、写五项均为欧标 B2；NUS 全英文 Robotics 课程成绩 A，用英文完成整场实车演示和答辩；在模拟联合国大会上用英文发言。</p><p lang="en">B2 across listening, reading, speaking and writing (CEFR); A in the English-taught NUS Robotics course; ran a full robot demo and defence in English; spoke at Model United Nations.</p></div>
+<div class="lg panel"><div class="lg-big">Python · C · Java</div><div class="lg-lvl"><span lang="zh">机器的语言</span><span lang="en">Machine languages</span></div><p lang="zh">Python 是主力；C/C++ 写过 Arduino 固件；Java 与 C 通过课程打下基础。</p><p lang="en">Python is my main tool; C/C++ for Arduino firmware; Java and C from coursework.</p></div>
+</div>
+</section>
+<section class="band" id="chronicle">
+<div class="head"><div class="num">CHRONICA</div><h2><span lang="zh">编年</span><span lang="en">Chronicle</span></h2></div>
+<div class="chron">
+<div class="ev now reveal"><span class="rn">XII<br>2026</span><time>2026.12</time><p lang="zh">华为 Massive Storage 决赛第 10 名；建库从 3973.9 秒降到 3.17 秒，前十最快。三次提交，最后一次跑通。</p><p lang="en">Tenth in the Huawei Massive Storage final; index build cut from 3,973.9 s to 3.17 s, fastest in the top ten. Three submissions; the last one ran clean.</p></div>
+<div class="ev reveal"><span class="rn">VIII<br>2026</span><time>2026.08</time><p lang="zh">「鱼水知擎」获全国大学生物联网设计竞赛全国一等奖；开始华为多模态 RAG 项目。</p><p lang="en">Luminous wins National First Prize at the National Undergraduate IoT Design Competition; the Huawei multimodal RAG project begins.</p></div>
+<div class="ev reveal"><span class="rn">VII<br>2026</span><time>2026.07</time><p lang="zh">新加坡国立大学暑期项目：LUXARA 获机器人与深度学习团队一等奖，Robotics 个人成绩 A。</p><p lang="en">NUS Summer Workshop: LUXARA wins Team First Prize in Robotics and Deep Learning; individual Robotics grade A.</p></div>
+<div class="ev reveal"><span class="rn">2026</span><time>2026</time><p lang="zh">获校级单项三等奖学金。</p><p lang="en">Individual Achievement Scholarship (Third Class).</p></div>
+<div class="ev reveal"><span class="rn">IX<br>2025</span><time>2025.09</time><p lang="zh">从轻化工程转入软件工程；含铬胶原项目以省级大创创业类结项。</p><p lang="en">Moved from light chemical engineering to Software Engineering; the collagen project completed at provincial level.</p></div>
+<div class="ev reveal"><span class="rn">2025</span><time>2025</time><p lang="zh">第六届华数杯数学建模竞赛三等奖；校级二等奖学金；主持 2025 年校创就年会。</p><p lang="en">Third Prize, 6th Huashu Cup Mathematical Modeling Contest; Second-Class Scholarship; hosted the 2025 annual entrepreneurship event.</p></div>
+<div class="ev reveal"><span class="rn">IX<br>2024</span><time>2024.09</time><p lang="zh">进入四川大学轻化工程专业，故事开始。</p><p lang="en">Arrived at Sichuan University to study light chemical engineering. The story begins.</p></div>
+</div>
+</section>
+<section class="band" id="notes">
+<div class="head"><div class="num">MARGINALIA</div><h2><span lang="zh">手记</span><span lang="en">Notes</span></h2></div>
+<div class="folios">
+<a class="folio panel reveal" href="#notes"><span class="meta"><span lang="zh">AI 协作</span><span lang="en">AI COLLABORATION</span></span><h4><span lang="zh">写给下一位 AI 的交接文档：三周做完一台机器人</span><span lang="en">A handover note for the next AI: a robot in three weeks</span></h4><span class="soon"><span lang="zh">正在写</span><span lang="en">Being written</span></span></a>
+<a class="folio panel reveal" href="#notes"><span class="meta"><span lang="zh">硬件</span><span lang="en">HARDWARE</span></span><h4><span lang="zh">为什么我们把三路超声波退回成一路</span><span lang="en">Why we went from three ultrasonic sensors back to one</span></h4><span class="soon"><span lang="zh">正在写</span><span lang="en">Being written</span></span></a>
+<a class="folio panel reveal" href="#notes"><span class="meta">RAG</span><h4><span lang="zh">从一个多小时到 3 秒：一次 RAG 比赛的复盘</span><span lang="en">From an hour to three seconds: a RAG challenge, looking back</span></h4><span class="soon"><span lang="zh">正在写</span><span lang="en">Being written</span></span></a>
+</div>
+</section>
+<section class="band" id="about">
+<div class="head"><div class="num">DE AUCTORE</div><h2><span lang="zh">台前与幕后</span><span lang="en">On stage and off</span></h2></div>
+<div class="chapter">
+<div class="text panel reveal">
+<h3><span lang="zh">站到台前</span><span lang="en">Stepping up</span></h3>
+<p class="drop" lang="zh">写代码之外，我也喜欢站到人前。我在模拟联合国大会上代表国家发言、和其他代表周旋；做过主持人，握着手卡把一场活动串起来；担任校学生会宣传部副部长期间，组织青创杯报名与宣传，主持了 2025 年校创就年会。</p><p class="drop" lang="en">Away from code, I like being in front of people. At Model United Nations I spoke for a country and negotiated with other delegates; as a host I held the cue cards and carried an event; as deputy head of publicity for the student union I ran registration and publicity for the Youth Innovation Cup and hosted the 2025 annual entrepreneurship event.</p>
+<p lang="zh">这些经历让我在答辩和演示时不怯场：NUS 的整场英文实车演示，就是我站在最前面讲完的。</p><p lang="en">These experiences keep me steady in demos and defences: at NUS I stood at the front and ran the whole robot demo in English.</p>
+</div>
+<div class="pile reveal" style="--ar:0.95;--arm:0.85">
+<button class="ph" style="--x:0%;--y:4%;--w:64%;--r:-4deg;--a:940/1000;--p:50% 40%" aria-label="放大查看：模拟联合国大会上代表丹麦"><img src="assets/mun_denmark.jpg" alt="模拟联合国大会上代表丹麦" loading="lazy" draggable="false"></button>
+<button class="ph gold" style="--x:50%;--y:34%;--w:48%;--r:5deg;--a:3/4;--p:50% 30%" aria-label="放大查看：担任主持人"><img src="assets/hero_host.jpg" alt="担任主持人" loading="lazy" draggable="false"></button>
+</div>
+</div>
+<h3 class="sub"><span lang="zh">实验室之外</span><span lang="en">Off the clock</span></h3>
+<div class="pile reveal" style="--ar:1.6;--arm:1.3">
+<button class="ph" style="--x:0%;--y:8%;--w:40%;--r:-6deg;--a:4/3;--p:50% 45%" aria-label="放大查看：在新加坡星耀樟宜"><img src="assets/life_jewel.jpg" alt="在新加坡星耀樟宜" loading="lazy" draggable="false"></button>
+<button class="ph gold" style="--x:30%;--y:0%;--w:30%;--r:3deg;--a:4/5;--p:58% 30%" aria-label="放大查看：黑色西装镜前自拍"><img src="assets/life_mirror.jpg" alt="黑色西装镜前自拍" loading="lazy" draggable="false"></button>
+<button class="ph" style="--x:56%;--y:12%;--w:26%;--r:-4deg;--a:3/4;--p:50% 30%" aria-label="放大查看：戴黄色墨镜的灰西装镜前自拍"><img src="assets/life_sunglasses.jpg" alt="戴黄色墨镜的灰西装镜前自拍" loading="lazy" draggable="false"></button>
+<button class="ph" style="--x:72%;--y:44%;--w:27%;--r:7deg;--a:4/5;--p:55% 40%" aria-label="放大查看：红棕色头发的自拍"><img src="assets/life_selfie_red.jpg" alt="红棕色头发的自拍" loading="lazy" draggable="false"></button>
+</div>
+</section>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<div>
+<h2>Explicit liber primus</h2>
+<p lang="zh">第一卷至此。下一卷，待续。</p><p lang="en">Here ends the first volume. The next is still being written.</p>
+<svg class="knight" viewBox="0 0 96 64" role="img" aria-label="页边小画：骑士骑着小机器车"><g stroke="#f1e6cf" stroke-width="2" fill="none"><rect x="12" y="34" width="54" height="16" rx="3" fill="#1d3b8f"/><circle cx="23" cy="54" r="7" fill="#c9a227"/><circle cx="56" cy="54" r="7" fill="#c9a227"/><path d="M38 34V16"/><circle cx="38" cy="11" r="6" fill="#f1e6cf"/><path d="M38 22l36-8 14-4"/><path d="M38 16V4l12 4-12 4" fill="#e5007d"/></g></svg>
+</div>
+<div class="contact">
+<div>© MMXXVI 张宸恺 · CHENKAI ZHANG</div>
+<div><a href="mailto:chenkaizhang26@gmail.com">chenkaizhang26@gmail.com</a></div>
+<div><a href="https://github.com/Kevinzzz-hub">github.com/Kevinzzz-hub</a></div>
+</div>
+</div>
+</footer>
+
+<dialog id="lb" aria-label="图片预览"><button class="x" id="lb-x" aria-label="关闭">×</button><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
+
+<script>
+{
+const root = document.documentElement;
+const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const langBtns = [...document.querySelectorAll('[data-l]')];
+function setLang(l, remember) {
+  root.dataset.lang = l; root.lang = l === 'zh' ? 'zh-CN' : 'en';
+  langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  document.title = l === 'zh' ? '张宸恺 · 个人主页' : 'Chenkai Zhang · Portfolio';
+  if (remember) save('cz-lang', l);
+}
+langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l, true)));
+const l0 = load('cz-lang');
+setLang(l0 === 'en' || l0 === 'zh' ? l0 : (/^zh/i.test(navigator.language || '') ? 'zh' : 'en'), false);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+
+const altar = document.querySelector('.altar'), summon = document.getElementById('summon');
+summon.addEventListener('click', () => {
+  const on = !altar.classList.contains('on');
+  altar.classList.toggle('on', on);
+  summon.setAttribute('aria-pressed', String(on));
+});
+let zTop = 10;
+document.querySelectorAll('.ph').forEach(ph => {
+  let sx = 0, sy = 0, bx = 0, by = 0, moved = false, down = false;
+  ph.addEventListener('pointerdown', e => {
+    down = true; moved = false; sx = e.clientX; sy = e.clientY;
+    bx = parseFloat(ph.style.getPropertyValue('--dx')) || 0; by = parseFloat(ph.style.getPropertyValue('--dy')) || 0;
+    ph.style.zIndex = ++zTop; ph.setPointerCapture(e.pointerId);
+  });
+  ph.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.hypot(dx, dy) > 6) { moved = true; ph.classList.add('drag'); }
+    if (moved) { ph.style.setProperty('--dx', (bx + dx) + 'px'); ph.style.setProperty('--dy', (by + dy) + 'px'); }
+  });
+  const end = () => { down = false; ph.classList.remove('drag'); };
+  ph.addEventListener('pointerup', end); ph.addEventListener('pointercancel', end);
+  ph.addEventListener('click', e => {
+    if (moved) { e.preventDefault(); moved = false; return; }
+    const img = ph.querySelector('img');
+    lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = '';
+    if (lb.showModal) lb.showModal();
+  });
+});
+document.getElementById('lb-x').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+}
+</script>
+</body>
+</html>
